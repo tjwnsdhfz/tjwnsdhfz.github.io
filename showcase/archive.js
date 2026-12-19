@@ -30,7 +30,7 @@ const studies=[
 const originalAwards=`<div class="awardlist">
     <a href="#hillu" class="honor"><span>2026</span><div><h2>2026 SVC Seoul AI 해커톤 with 현대건설</h2><p>우리 집 AI 비서, 힐루 · 집구를 지켜라 <em>작품 보기 ↗</em></p></div><strong>대상</strong></a>
     <a href="#context" class="honor"><span>2026.11.27</span><div><h2>KIBIM Student Competition</h2><p>한국BIM학회 · Context-BIM · 삼김일허 4인 공동 <em>작품 보기 ↗</em></p></div><strong>우수상</strong></a>
-    <a href="#water" class="honor"><span>연도 미상</span><div><h2>AI 건축문화경진대회</h2><p>100 Days Without Rain <em>작품 보기 ↗</em></p></div><strong>장려상</strong></a>
+    <a href="#water" class="honor"><span></span><div><h2>AI 건축문화경진대회</h2><p>100 Days Without Rain <em>작품 보기 ↗</em></p></div><strong>장려상</strong></a>
     <div class="honor"><span>2026.02.20</span><div><h2>경북대학교 우수 취업동아리</h2><p>KREIA 대체투자학회 · 교내 활동</p></div><strong>장려상</strong></div>
     <div class="honor"><span>2026.01.15</span><div><h2>Google AI 노코드 해커톤</h2><p>경북대학교 지역전략산업혁신연구소 · 11팀 · 골목상권 재고 관리와 할인 판매 앱</p></div><strong>우수상</strong></div>
   </div>

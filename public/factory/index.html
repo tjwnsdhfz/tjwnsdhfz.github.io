@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DatumGuard · 가상 조립동 설계 검토 | 김서준</title>
+<meta name="description" content="가상의 조립동 IFC 모델 두 개로 장비 반입, 배관과 철골의 간섭, 정비 공간을 검토합니다.">
+<link rel="icon" href="../favicon.png">
+<link rel="stylesheet" href="factory.css">
+<script defer src="geometry.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><a href="../#datum" class="brand"><span aria-hidden="true">←</span> DatumGuard</a><a href="#records">검토 자료 ↓</a></header>
+<main>
+<section class="hero">
+<div><div class="eyebrow">INDUSTRIAL STUDY　/　01</div><h1>조립동에 설비를 들이려면</h1></div>
+<p>장비가 출입구를 통과하더라도 배관을 설치하고 설비를 정비할 자리가 필요합니다. 가상 조립동 두 안을 같은 기준으로 비교했습니다.</p>
+</section>
+<div class="context"><b>가상 모델 · AI 제작</b><span>18 × 12 m　/　장비 2대　/　IFC 4</span><span>단위 mm</span></div>
+<section class="drawing" aria-label="가상 조립동의 설계안 비교">
+<figure>
+<div class="drawing-area">
+<img id="image" width="1600" height="1140" src="preview.svg" alt="수정안 축측도. A 반입구, B 배관, C 제어반 옆 정비 공간.">
+<small id="sheet">R01　수정안</small>
+</div>
+<figcaption>축측도는 검토 위치를 보여주는 도해입니다. 설비의 세부 형상과 외장은 설명용이며 IFC에는 검토용 외곽 치수만 담았습니다.</figcaption>
+</figure>
+<div class="inspection">
+<div class="selector" role="group" aria-label="도면 버전"><button data-ver="0" aria-pressed="false">R00　초기안</button><button data-ver="1" aria-pressed="true">R01　수정안</button></div>
+<div class="cases" role="group" aria-label="검토 부위">
+<button data-item="0" aria-pressed="false"><i>A</i><span>반입구 유효폭</span><b></b></button>
+<button data-item="1" aria-pressed="true"><i>B</i><span>배관과 보 사이</span><b></b></button>
+<button data-item="2" aria-pressed="false"><i>C</i><span>정비 통로 폭</span><b></b></button>
+</div>
+<div class="detail" aria-live="polite"><div id="tag" class="eyebrow"></div><h2 id="measure"></h2><svg id="section" aria-hidden="true" viewBox="0 0 360 96"></svg><p id="formula"></p><p id="decision"></p></div>
+<div class="control"><label for="threshold" id="prompt">가정값</label><output for="threshold" id="amount"></output>
+<input type="range" id="threshold" step="10" min="0" max="300" value="100">
+<button id="reset">기본값 복원 ↺</button><small>화면에서만 조건 변경</small></div>
+</div>
+</section>
+<noscript>계산을 보려면 자바스크립트를 허용해 주세요. 기본 비교는 아래 설계질의서에서 확인할 수 있습니다.</noscript>
+<div class="guide"><p><b>검토 방법</b>　A·B·C를 선택한 뒤 두 도면을 오가며 이격 거리를 확인하세요. 슬라이더를 움직이면 가정한 여유 치수에 따라 판정이 바뀝니다.</p>
+<p><b>예시</b>　B의 목표 이격을 100에서 200으로 늘리면 수정안도 50이 부족합니다. 배관 보온재와 지지대 치수는 별도 확인 대상입니다.</p></div>
+<section id="records">
+<div class="row"><div class="eyebrow">DG–01　 /　DESIGN QUERY</div><button id="print">설계질의서 인쇄 ↗</button></div>
+<h2>조립동 설계질의서 <span>모의 검토</span></h2>
+<p>수신　건축·구조·설비·생산기술 담당　　상태　협의 요청안　　치수 단위　mm</p>
+<p class="disclaimer">AI가 생성한 가상 모델의 초기안 R00과 수정안 R01을 비교했습니다. 아래 기준은 이 사례에서 설정한 가정입니다. 실제 공사·안전·법규 검토와 현장 승인에는 사용할 수 없습니다.</p>
+<div class="records">
+<article><h3><b>A</b> 반입구 확대</h3><h4>D-01　/　M-01</h4><p>폭 3,000인 장비를 중심에 맞추고 좌우 여유를 각각 200으로 잡았습니다. 유효폭이 3,200에서 3,600으로 바뀌면서 200 부족했던 전체 폭에 200의 여유가 생깁니다.</p><p><strong>변경 물량</strong>　높이 3,600 고정 시 개구 면적이 11.52 ㎡에서 12.96 ㎡로 1.44 ㎡ 증가합니다.</p><p><strong>건축·생산기술</strong>　실제 포장 치수와 운반 장비의 회전 반경을 고려해 출입구와 도어 프레임을 확장할 수 있습니까?</p></article>
+<article><h3><b>B</b> 배관 높이 조정</h3><h4>P-02　/　B-02</h4><p>외경 300인 배관의 중심 높이를 4,400에서 4,200으로 내렸습니다. 보 하단 4,500과 50 겹치던 배관 상단에 150의 여유가 생겨 가정한 이격 100을 충족합니다.</p><p><strong>변경 물량</strong>　직선관 10.5 m의 높이를 200 낮춥니다. 관 길이는 동일하며 연결부 물량은 제외했습니다.</p><p><strong>기계설비·구조</strong>　보온재와 지지대 설치 후에도 이격을 확보할 수 있습니까? 분기 연결 위치와 하부 작업 공간도 확인이 필요합니다.</p></article>
+<article><h3><b>C</b> 제어반 이전</h3><h4>CP-03　/　M-03</h4><p>제어반을 설비에서 600 더 떨어뜨렸습니다. 두 외곽의 정비 폭이 600에서 1,200으로 늘어 가정한 목표 1,000을 200 초과합니다.</p><p><strong>변경 물량</strong>　제어반 1대의 위치가 바뀌며 길이 4,400 구간의 바닥 여유 면적이 2.64 ㎡ 늘어납니다.</p><p><strong>전기·생산기술</strong>　제어반 문 개폐, 작업자 접근과 부품 인출 공간을 확보할 수 있습니까? 배선 연장 여부도 확인해 주세요.</p></article>
+</div>
+<p class="footnote">기본 가정값으로 작성한 질의 초안입니다. 설계팀의 답변이나 현장 확정 기록은 없습니다. 변경 수량은 형상 차이만 집계했고 비용과 공기 영향은 산정하지 않았습니다.</p>
+</section>
+<section class="sources">
+<div><div class="eyebrow">IFC　/　SOURCE FILES</div><h2>모델과 검토 데이터</h2></div>
+<div>
+<p>Codex로 두 버전의 가상 BIM 모델을 만들고 각각 19개 부재를 IFC 파일로 저장했습니다. IFC는 설계 프로그램 사이에서 부재 형상과 정보를 주고받는 파일 형식입니다.</p>
+<p>각 파일을 IfcOpenShell로 다시 열어 부재의 외곽 좌표를 읽었습니다. 화면은 이 좌표를 mm로 반올림한 뒤 각 축의 최솟값과 최댓값으로 거리를 계산합니다. 겹침 지점이 정해진 직교 부재만 다루며 임의 각도의 간섭 검출은 지원하지 않습니다.</p>
+<p>이 검토에는 거리 계산식을 사용했습니다. 신암초 배관 분류 실험과 데이터 및 판정 방식이 다릅니다.</p>
+<nav aria-label="검토 자료 다운로드"><a href="DatumGuard-R00.ifc" download>초기안 IFC ↓</a><a href="DatumGuard-R01.ifc" download>수정안 IFC ↓</a><a href="checks.csv" download>기본 검토표 CSV ↓</a><a href="coordinates.csv" download>부재 좌표 CSV ↓</a></nav>
+</div>
+</section>
+</main>
+<footer><a class="brand" href="../#datum">← DatumGuard</a><a href="../#works">프로젝트 목록 ↗</a></footer>
+</body></html>

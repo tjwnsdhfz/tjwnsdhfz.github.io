@@ -64,3 +64,20 @@ test("public cover has independent project and demo links on first render", asyn
     await assert.rejects(access(new URL("../out/" + file, import.meta.url)), { code: "ENOENT" });
   }
 });
+
+test("published case studies keep the industrial mockup separate from school evidence", async()=>{
+  const out = (file) => readFile(new URL("../out/" + file, import.meta.url), "utf8");
+  const [home, workshop, review, resume, content] = await Promise.all(["index.html","factory/index.html","review/index.html","resume/index.html","portfolio-content.json"].map(out));
+  for(const link of ["factory/","#forecast","Seojun-Kim.pdf","#datum"]) assert.ok(home.includes('href="'+link+'"'));
+  assert.match(home,/제조시설 건축/);
+  assert.match(workshop,/가상 모델/);
+  assert.match(review,/모의 설계 질의|모의 설계질의/);
+  for(const file of ["factory/DatumGuard-R00.ifc","factory/DatumGuard-R01.ifc"]){
+    const ifc=await out(file);
+    assert.match(ifc,/ISO-10303-21/);
+    assert.match(ifc,/END-ISO-10303-21/);
+  }
+  for(const file of ["assets/months.svg","factory/preview.svg","factory/initial.svg","review/angles.js","review/review.js","factory/coordinates.csv","factory/checks.csv"]) assert.ok((await out(file)).length>80);
+  assert.doesNotMatch(resume+content,/사용자 최종 확인|승인 전 공개|상장 미대조|수상 표현은|직접 설계하고 구현했습니다/);
+  assert.match(resume,/AI를 활용/);
+});

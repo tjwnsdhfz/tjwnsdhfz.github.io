@@ -3,6 +3,7 @@ import Portfolio from "./portfolio";
 import "../showcase/base.css";
 import "../showcase/small.css";
 import "../showcase/studio.css";
+import "../showcase/edition.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;

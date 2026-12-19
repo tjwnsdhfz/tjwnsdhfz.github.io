@@ -1,0 +1,119 @@
+/* Project index and the short technical summary share the same type scale. */
+#folio.home .hero{height:100svh;min-height:680px;max-height:1160px;--rail:clamp(106px,13svh,148px)}
+#folio.home .covers:after{background:linear-gradient(90deg,#0b0f12d9 0%,#090c0fa6 25%,#0c0f1326 62%,#05080829),linear-gradient(0deg,#040606e6 0%,#090b0e4d 34%,transparent 65%,#080a0c84)}
+.introCover{position:absolute;left:var(--pad);top:calc(50% - var(--rail)*0.15);transform:translateY(-50%);max-width:61%;text-shadow:0 1px 9px #080b0b33}
+.introCover .label{display:flex;align-items:center;gap:13px;font-weight:620;font-size:clamp(14px,1.08vw,20px);letter-spacing:.015em}
+.introCover h1{font-size:clamp(50px,5.24vw,104px);font-weight:670;line-height:1.115;letter-spacing:-.053em;margin:.31em 0 .34em}
+.introCover p{max-width:33em;font-size:clamp(16px,1.21vw,24px);line-height:1.67;font-weight:450;letter-spacing:-.014em;color:#f6f5f3}
+.introCover .links{margin-top:clamp(26px,4vh,50px);font-size:clamp(15px,1vw,19px);gap:26px}
+.introCover a{display:inline-flex;align-items:center;min-height:50px;gap:10px;transition:.2s}
+.introCover .readCase{background:#fbfbfa;color:var(--ink);padding:0 20px;gap:24px;text-shadow:none}
+.introCover .readCase:hover{background:#ffdecf;transform:translateY(-2px)}
+.introCover a:hover:not(.readCase){color:#ffd0bb}
+.hero .feature{top:auto;bottom:calc(var(--rail) + 42px);right:var(--pad);left:auto;text-align:right;text-shadow:0 2px 12px #03050685}
+.hero .feature .callout{display:grid;justify-items:end;line-height:1.3;transition:.2s}
+.hero .feature .callout:hover{color:#ffd8c7}
+.captionKey{font-size:13px;font-weight:600;letter-spacing:.015em}
+.stat{font-size:clamp(45px,4vw,74px);font-weight:590;letter-spacing:-.035em;display:flex;align-items:baseline;gap:9px;margin:1px 0 6px}
+.stat small{font-size:.4em}.callout strong{font-weight:550;font-size:15px}
+.callout .ico{margin-left:6px;width:15px}.mediaCaption{display:block;font-size:12px;margin-top:14px;color:#e6e6e6}
+.hero .pager{top:calc(10vh + 54px);bottom:auto}
+.hero .pager button{height:41px;width:41px}
+.greeting h2{font-size:clamp(31px,3.25vw,64px)}
+.greeting .introId p{font-size:16px}
+.exhibit{background:#f3f4f1}
+a.exhibit.x0,a.exhibit.x2{aspect-ratio:1.48}
+.exhibit.x0 img,.exhibit.x2 img{object-fit:contain}
+.workrow .links{column-gap:20px}
+.case .path{margin:26px 0 34px}
+.case .head{margin-bottom:28px;align-items:center}
+.case .head h1{font-size:clamp(56px,5.7vw,100px)}
+.case .head h2{font-size:clamp(23px,1.9vw,39px)}
+.case .head .meta{font-size:15px;line-height:1.55}
+.case .head .meta strong{font-size:18px}
+.case .head .meta .line{min-height:0}
+.case .summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%;padding:24px 0 30px;border-top:1px solid var(--ink)}
+.summary h3,.process h3{font-size:16px;font-weight:680;color:#ac351a;margin:0 0 8px}
+.summary p,.process p{font-size:clamp(15px,1.14vw,20px);line-height:1.66}
+.case .lab{padding:clamp(22px,2.7vw,56px)}
+.case #lab>.lead:first-child{padding:26px 0 20px;grid-template-columns:1fr 3.6fr}
+.case #lab>.lead:first-child h2{font-size:clamp(25px,2.16vw,40px)}
+.case #lab>.lead:first-child p{font-size:16px;max-width:60em;margin-top:12px}
+.case .note{font-size:14px;line-height:1.7}
+.case .rolelink{margin-top:10px;display:inline-block;text-decoration:underline;text-underline-offset:4px;font-size:14px;font-weight:610}
+.case .entryLinks{display:flex;align-items:center;flex-wrap:wrap;gap:12px 26px;margin:0 0 26px}
+.case .entryLinks .primary,.case .entryLinks .line{display:inline-flex;align-items:center;gap:15px}
+.case .factorySpot{align-items:center;grid-template-columns:1fr 1.15fr;gap:4%;background:var(--paper);margin-top:42px}
+.factorySpot>div{padding:44px 0 44px 9%}.factorySpot img{width:100%}
+.factorySpot h2{font-size:clamp(30px,2.9vw,53px);margin:14px 0 18px;line-height:1.2}
+.factorySpot p{font-size:clamp(16px,1.18vw,21px);line-height:1.7}
+.factorySpot .primary{margin-top:24px}
+.case .process{border-top:1px solid var(--ink);padding:36px 0 0;margin:54px 0}
+.process h2{font-size:clamp(25px,2.5vw,48px);margin:10px 0 28px}
+.process ol{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;list-style:none;padding:0;margin:0}
+.process li{border-top:1px solid var(--rule);padding-top:16px}
+.ctxZoom .image{overflow:hidden;aspect-ratio:1.1;background:#e9eae7}
+.ctxZoom .image img,.ctxZoom .image .locate{width:210%;max-width:none;position:absolute;top:50%;left:50%;transform:translate(-55.5%,-50%);height:auto}
+.ctxZoom .image .locate{bottom:auto;right:auto}
+.ctxZoom figcaption{font-size:15px}
+.audit{margin-top:48px}.audit h3{font-size:23px;margin-bottom:8px}
+.audit p{max-width:54em;margin:8px 0 16px;line-height:1.7}
+.audit table{border-spacing:0;width:100%;text-align:right;font-size:15px}
+.audit caption{text-align:left;padding:8px 0;color:var(--low);font-size:14px}
+.audit th,.audit td{padding:12px 8px;border-bottom:1px solid var(--rule)}
+.audit th:first-child,.audit td:first-child{text-align:left}
+.audit thead th{border-top:1px solid var(--ink);background:var(--paper);font-weight:600}
+.audit .winner{color:#a53118;font-weight:690}
+.audit tr.sel{background:#fdf2eb}
+.audit tr button{text-decoration:underline;text-underline-offset:4px;padding:3px}
+.audit .options{max-width:560px}
+.audit .options button{font-size:14px}
+.audit .detailLink{display:inline-block;margin-top:12px;text-decoration:underline;text-underline-offset:4px}
+.audit .summaryNum{margin:24px 0 8px;font-size:clamp(21px,1.8vw,32px);letter-spacing:-.03em}
+@media(min-width:761px) and (max-width:1020px){
+ .introCover h1{font-size:5.6vw}.introCover p{max-width:23em}.captionKey{font-size:11px}
+ .introCover{max-width:58%;top:44%}.hero .feature{max-width:33vw}.feature .callout strong{font-size:13px}
+ .case .summary{gap:22px}.case .head h1{font-size:6.8vw}.case .entryLinks{gap:12px 20px}
+}
+@media(max-width:760px){
+ #folio.home .hero{min-height:715px;max-height:1050px;--rail:100px}
+ #folio.home .covers:after{background:linear-gradient(180deg,#0b0c0eb3,transparent 18%,#0b0d0faa 54%,#090b0de3 97%),linear-gradient(60deg,#050606a8,transparent 86%)}
+ #mast .discipline b,#mast .discipline i{display:inline}
+ #mast .discipline span,#mast .discipline i{display:none}
+ #mast .discipline b{font-size:14px}
+ .hero .pager{top:86px}
+ .hero .pager button{width:37px;height:37px}
+ .introCover{max-width:none;right:var(--pad);top:46%;transform:translateY(-50%)}
+ .introCover .label{font-size:13px;gap:9px}
+ .introCover h1{font-size:clamp(27px,8.1vw,56px);line-height:1.18;margin:.47em 0}
+ .introCover p{font-size:15px;max-width:26em;line-height:1.6}
+ .introCover .links{font-size:14px;margin-top:22px;gap:20px}.introCover .readCase{padding:0 14px;gap:14px}.introCover a{min-height:44px}
+ .hero .feature{left:var(--pad);bottom:calc(var(--rail) + 20px);max-width:none}
+ .hero .feature .callout{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px}
+ .captionKey{position:absolute;top:-14px;left:0;font-size:11px}
+ .stat{font-size:32px;margin:0;gap:4px}.stat small{font-size:15px}
+ .callout strong{font-size:13px}.callout .ico{margin-left:3px}.mediaCaption{font-size:10px;margin:0;line-height:1.1}
+ .greeting{padding:52px 0}.greeting.split{gap:30px}.greeting .introId p{margin:10px 0}
+ .case .path{margin:15px 0 24px}
+ .case .head h1{font-size:clamp(41px,12vw,69px);margin:6px 0 9px}
+ .case .head h2{font-size:21px}
+ .case .head{gap:14px;margin-bottom:18px}
+ .case .head .meta{gap:3px;font-size:13px}
+ .case .head .meta strong{font-size:15px;line-height:1.4}
+ .case .summary,.case .process ol{grid-template-columns:1fr;gap:16px;padding:18px 0}
+ .summary h3,.process h3{font-size:15px;margin-bottom:4px}
+ .summary p,.process p{font-size:15px;line-height:1.56}
+ .case .entryLinks{gap:9px 17px;margin:0 0 18px;font-size:14px}
+ .entryLinks .primary{padding:11px 14px;font-size:14px}
+ .case #lab>.lead:first-child{grid-template-columns:1fr;gap:12px}
+ .case #lab>.lead:first-child h2{font-size:23px}.case #lab>.lead:first-child p{font-size:15px}
+ .case .factorySpot{grid-template-columns:1fr;gap:0}.factorySpot>div{padding:26px 22px 0}
+ .case .process{margin:35px 0 12px;padding:24px 0 0}.process h2{margin-bottom:2px}
+ .case .note{font-size:13px}
+ .audit table{font-size:13px}.audit td,.audit th{padding:9px 3px}
+ .audit .options button{font-size:12px;padding:8px 3px}
+ .audit .optional{display:none}
+ .audit tr button{padding:7px 0}
+}
+@media(max-width:370px){.introCover h1{font-size:8vw}.introCover .links{font-size:13px;gap:12px}.introCover p{font-size:14px}.hero .feature .callout strong{font-size:11px}.stat{font-size:26px}}
+@media(min-width:761px) and (max-height:720px){.hero .pager{top:100px}.introCover h1{font-size:min(5.24vw,67px)}.introCover p{font-size:16px}.introCover .links{margin-top:22px}}

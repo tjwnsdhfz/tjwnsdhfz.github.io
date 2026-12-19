@@ -1,7 +1,7 @@
 import { $, el, all, fig, out, row } from "./tools";
 import { works } from "./projects";
 import { career, activities, studies, originalAwards, waterCase, calculate } from "./archive";
-import { detail, shift, testScope, choose, predict, benchmark } from "./experiments";
+import { detail, shift, testScope, choose, predict, benchmark, monthGrid } from "./experiments";
 
 // The only interpolated content is this repository's fixed portfolio copy.
 // URL fragments only choose a known page, never supply HTML.
@@ -18,29 +18,45 @@ const buttons=`<a href="#works">프로젝트</a><a href="#about">소개와 경�
 const mast=`<a href="#works" class="skip">본문 바로가기</a>
 <header id="mast">
  <a class="name" href="#home" aria-label="김서준 포트폴리오 홈"><svg aria-hidden="true" viewBox="0 0 40 41"><path d="M2 13 20 3l18 10-9 5-9-5-9 5zm0 10 9-5 9 5 9-5 9 5-18 10zm0 0v8l18 10v-8zm18 10v8l18-10v-8z" fill="currentColor"/></svg>Seojun Kim</a>
- <div class="discipline"><b>김서준</b> <i></i> Architecture & AI</div>
+ <div class="discipline"><b>김서준</b> <i></i> <span>Architecture & AI</span></div>
  <nav id="mainlinks" aria-label="주요 메뉴">${buttons}</nav>
  <button class="hamb" aria-label="메뉴 열기" aria-controls="mobile" aria-expanded="false" aria-haspopup="dialog"><i></i><i></i></button>
 </header>`;
 const dialogs=`<dialog id="mobile" aria-label="메뉴"><div class="spread"><b>Seojun Kim</b><button data-close>닫기 ×</button></div><nav><a href="#home">홈</a>${buttons}${contact}</nav></dialog>
 <dialog id="zoom" aria-label="이미지 크게 보기"><div class="spread"><span id="caption"></span><button data-close>닫기 ×</button></div><img alt=""></dialog>`;
 const foot=`<footer id="foot"><div><div class="label">Contact　 /　 김서준</div>${contact}</div><div class="links"><a href="#works">프로젝트</a><a href="#about">소개와 경력</a><a href="#awards">수상 내역</a>${out('https://github.com/tjwnsdhfz','GitHub')}${pdf}<button data-top aria-label="맨 위로">${icon('up')}</button></div></footer>`;
-const casesMeta=[
- ['AI · BIM Coordination','배관 검토 대상 선정과 변경 전후 비교 기획'],
- ['AI · Computer Vision','사진과 모델 대조 절차, 판단 기록 방식 기획'],
- ['AI · Energy Forecasting','팀장 · 서비스 기획과 요금 계산 기준 설계']
+const coverNotes=[
+ ['신암초 설계과제','배관과 벽의 겹침','6.70','mm','배관 단면 확인','datum','배관 개념 렌더링'],
+ ['한국과학기술회관 2관','탐지 후보 11개 중 채택','3','구간','입면 경계 비교','context','외장재 개념 렌더링'],
+ ['국내 한 세대 · 2017. 04','일평균 방식의 오차가 더 작음','220','원','15일 예측 비교','hillu','가상 단지 실행 화면']
 ];
+const firstLink=(i)=>['factory/','context/index.html','#forecast'][i];
+const firstAction=(i)=>['가상 공장 검토','11개 후보 검토','15일 예측 비교'][i];
 function feature(i){
- const w=works[i], meta=casesMeta[i];
- return `<div class="label"><i></i> ${meta[0]} <span>/</span> 2026</div><h1><a href="#${w.id}">${w.title}</a></h1><p>${w.short}</p>
- <div class="byline"><b>담당</b>${meta[1]}</div>
- <div class="links"><a class="readCase" href="#${w.id}">프로젝트 보기 ${icon('up')}</a>
- <a class="demo" href="${w.demo}" target="_blank" rel="noopener">${icon('cube')} ${w.action}</a></div>`
+ const [site,caption,value,unit,act,key,media]=coverNotes[i];
+ return `<a class="callout" href="#${key}" aria-label="${works[i].title} ${act}">
+  <span class="captionKey">${works[i].title}　/　${site}</span>
+  <span class="stat">${value}<small>${unit}</small></span><strong>${caption} ${icon('up')}</strong></a>
+  <small class="mediaCaption">${media}</small>`
+}
+function intro(i){
+ const [title,line,explanation,cta,href]=[
+  ['도면을 읽고<br>AI의 판단을 검토합니다.','같은 벽에서 왜 한 배관만 옮겼을까요?','두 배관의 단면을 열어 AI가 놓친 차이를 설계 기록과 비교합니다.','가상 공장 검토','factory/'],
+  ['사진에서 찾은 창을<br>도면과 대조합니다.','유리에 비친 창도 건물의 창일까요?','설계자가 AI의 제안을 보고 반영할 경계를 정하도록 검토 절차를 기획했습니다.','입면 검토 보기','#context'],
+  ['한 달의 전기요금을<br>보름 만에 예측합니다.','AI는 단순한 일평균 계산보다 얼마나 정확할까요?','팀장으로 예산과 요금 기준을 기획하고, 후속 실험에서 두 예측을 비교했습니다.','15일 예측 비교','#forecast']
+ ][i];
+ return `<div class="label"><i></i> 김서준　 /　 제조시설 건축 · BIM 설계 검토</div>
+ <h1>${title}</h1>
+ <p>${line}<br>${explanation}</p>
+ <div class="links"><a class="readCase" href="${href}">${cta} ${icon('up')}</a><a href="#${works[i].id}">${works[i].title} ${icon('right')}</a></div>`
 }
 function hero(n=0){
  return `<section class="hero" aria-label="대표 프로젝트" aria-roledescription="슬라이드 쇼">
  <div class="covers">${works.map((w,i)=>`<div class="slide panel${i} ${i===n?'current':''}" aria-hidden="true">${picture(w,i===n)}</div>`).join('')}</div>
  <a id="full" href="#${works[n].id}" tabindex="-1" aria-hidden="true"></a>
+ <div class="introCover">
+ ${intro(n)}
+ </div>
  <div class="feature" aria-live="polite" aria-atomic="true">${feature(n)}</div>
  <div class="pager"><span id="page">${works[n].no} <i></i> 03</span><button aria-label="이전 표지" data-step="-1">${icon('left')}</button><button aria-label="다음 표지" data-step="1">${icon('right')}</button></div>
  <div class="rail">${works.map((w,i)=>`<button data-index="${i}" aria-label="${w.title} 표지 보기" aria-pressed="${n===i}"><img width="95" height="58" src="assets/${w.id}-thumb.webp" alt=""><span><small>${w.no}　 ${w.tag}</small><b>${w.title}</b></span></button>`).join('')}
@@ -48,18 +64,21 @@ function hero(n=0){
 }
 function index(own=false){
  return `<section id="listing" class="wrap listing ${own?'own':''}">
- ${own?'':`<div class="split greeting"><div class="label">Seojun Kim　/　김서준</div><div>
- <h2>도면을 읽고, AI가 내놓은<br>답을 다시 살핍니다.</h2>
- <p>건축학과 경제통상을 공부하는 김서준입니다. 셀프스토리지 현장에서는 고객의 짐이 통로를 지날 수 있는지 직접 재고 평면에 반영했습니다. 지금은 배관의 위치와 창의 경계, 전기요금 예측을 검토하는 도구를 AI와 함께 만듭니다.</p>
- <a class="line" href="#about">소개와 경력　↗</a></div></div>`}
+ ${own?'':`<div class="split greeting"><div class="introId"><div class="label">김서준　/　Seojun Kim</div>
+ <p>경북대학교 건축학전공 5년제<br>경제통상학부 복수전공<br>2028년 2월 졸업 예정</p><a class="line" href="#about">소개와 경력　↗</a></div><div>
+ <h2>통로를 실측하며 배운 것</h2>
+ <p>셀프스토리지에서 고객의 짐이 통로를 지날 수 있는지 재고, 보관실 크기와 동선을 평면에 반영했습니다. 공장에서도 비슷한 질문이 생깁니다. 장비가 문을 통과해도, 설치하고 나면 정비할 자리가 남을까요?</p>
+ <p>검토할 질문과 비교할 자료를 정하는 일을 맡았습니다. 코드와 시연은 Codex로 구현했고, 결과를 확인할 수 있도록 원본 치수와 변경 이력을 함께 표시했습니다.</p>
+ <div class="links">${pdf}<a href="#awards">수상 내역　↗</a></div></div></div>`}
  <div class="spread sectionTitle">${own?'<h1>Selected work</h1>':'<h2>Selected work</h2>'}<span>01 — 03</span></div>
- ${works.map((w,i)=>`<article class="workrow"><figure><a class="thumb" href="#${w.id}" aria-label="${w.title} 프로젝트 보기">${picture(w)}</a><figcaption>${w.media}</figcaption></figure><div><span class="label">${w.no}　/　${w.tag}</span><h2><a href="#${w.id}">${w.title} ${icon('up')}</a></h2><p>${w.claim}</p>
- <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["유사 배관의 수정 이력 분류","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>기술</b><span>${w.stack}</span></div>
- <div class="links"><a href="#${w.id}" class="line">사례 읽기　↗</a>${out(w.demo,w.action,'line')}</div></div></article>`).join('')}
+ ${works.map((w,i)=>`<article class="workrow"><figure><a class="thumb exhibit x${i}" href="${i===0?'factory/':'#'+w.id}" aria-label="${w.title} ${i===0?'가상 공장 검토':'프로젝트 보기'}"><img loading="lazy" alt="${['가상 공장의 반입구, 배관과 제어반 배치','유리 구간을 표시한 입면 시연 모델','국내 단지 7개월의 예측 오차 비교'][i]}" src="${['factory/preview.svg','context/model.png','assets/months.svg'][i]}"></a><figcaption>${['신암초 설계 검토에서 확장한 가상 조립동 · Codex 모의 실험','한국과학기술회관 2관 · 입면 모델 시연','국내 단지 월별 요금 환산 오차 · 매월 15일 기준'][i]}</figcaption></figure>
+ <div><span class="label">${w.no}　/　${w.tag}</span><h2><a href="#${w.id}">${w.title} ${icon('up')}</a></h2><p>${i===0?"배관 간섭부터 가상 공장의 장비 반입까지 검토합니다.":w.short}</p>
+ <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["과거 배관 조치 분류 · 설계 변경 대조","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>결과</b><span>${['벽체가 달라지자 경로 변경 4건을 모두 놓침','시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건','국내 단지 7개월 중 4개월은 AI의 오차가 더 작음'][i]}</span></div>
+ <div class="links"><a href="#${w.id}" class="line">사례 읽기　↗</a><a href="${firstLink(i)}" class="line">${firstAction(i)}　↗</a>${i!==1?out(w.demo,w.action,'line'):''}</div></div></article>`).join('')}
  <div class="spread sectionTitle archive"><h2>Archive</h2><span>그 밖의 작업</span></div>
  <a class="more water" href="#water"><span>100 Days Without Rain</span><small>집수 계획과 물 수지 실험</small><b>↗</b></a>
  ${studies.map(([title,cat,desc,file,cap,repo],i)=>`<details data-study="${['kreia','greenmiles','modu-brain','baram-2026'][i]}" class="more"><summary><span>${title}</span><small>${cat}</small></summary><div class="duo"><div><p>${desc}</p>${repo?out('https://github.com/tjwnsdhfz/'+repo,'GitHub 저장소','line'):''}</div>${fig('projects/'+file,cap)}</div></details>`).join('')}
- <a class="line history" href="resume/">이전 프로젝트와 상세 이력　↗</a>
+ <a class="line history" href="resume/">이전 CAD 실험과 상세 이력　↗</a>
  </section>`;
 }
 export function landing(){
@@ -68,7 +87,7 @@ export function landing(){
 
 function about(){
  return `<article class="wrap bio"><div class="profile"><div><div class="label">Architecture & AI　/　About</div><h1>Seojun Kim</h1><h2>김서준</h2><p>셀프스토리지에서 현장을 재고 고객과 이야기하며 보관실을 나눴습니다. 같은 면적도 통로의 위치에 따라 짐을 옮기는 거리와 빌려줄 수 있는 공간이 달라졌습니다.</p><p>건축학에서 공간의 쓰임을, 경제통상에서 선택에 따르는 비용을 공부합니다. 제조시설과 건설 현장의 건축·BIM 업무에서 공간과 설비, 운영 기록을 연결하는 일을 하고 싶습니다.</p><div class="links">${contact} ${pdf}</div></div><img src="profile/kim-seojun.jpg" alt="김서준"></div>
- <section class="split block"><h2>작업 방식</h2><div>${row('문제를 정합니다.','도면에서 어떤 부재를 확인할지, 사진에서 어떤 정보를 모델로 옮겨야 할지 먼저 정합니다. 예측이 필요한 값과 정해진 식으로 구할 값도 분리합니다.')}${row('AI로 구현합니다.','구현할 기능과 검토할 사례를 설명하고 Codex에 코드 작성과 테스트를 맡겼습니다. 각 작품에서는 개발을 도운 AI와 프로그램 안에서 분류나 예측을 하는 모델을 구분했습니다.')}${row('다시 확인할 근거를 남깁니다.','결과를 확인할 수 있도록 원본 부재 번호와 수정 기록, 사진 좌표, 사용량과 예측 오차를 사례에 연결했습니다.')}</div></section>
+ <section class="split block"><h2>작업 방식</h2><div>${row('문제를 정합니다.','셀프스토리지에서 실측한 통로 폭과 공병으로 조율한 작업 순서를 떠올리며, 배관이 들어갈 자리와 작업자가 접근할 공간을 따로 살핍니다.')}${row('AI로 구현합니다.','구현할 기능과 검토할 사례를 설명하고 Codex에 코드 작성과 테스트를 맡겼습니다. 각 작품에서는 개발을 도운 AI와 프로그램 안에서 분류나 예측을 하는 모델을 구분했습니다.')}${row('비교 기준을 남깁니다.','대체투자 인턴으로 해상풍력 산업을 조사할 때는 사업 검토의 전제를 정리했습니다. 힐루에서도 사용량 추정과 요금 계산을 분리해 같은 요율로 두 예측 방법을 비교할 수 있게 했습니다.')}</div></section>
  <section class="split block"><h2>학력과 교육</h2><div>${row('경북대학교 · 2028년 2월 졸업 예정','건축학부 건축학전공 5년제 재학 · 경제통상학부 복수전공')}${row('관련 교과','건물시스템계획1·2, 건축환경계획, 인공지능과 건축, 그린리모델링 실무, 건축시공, 건축과 테크놀로지')}</div></section>
  ${[['경험',career],['활동',activities]].map(([label,items])=>`<section class="split block"><h2>${label}</h2><div>${items.map(([date,name,r,desc])=>`<div class="entry"><div><h3>${name}</h3><small>${date}</small></div>${desc?`<b>${r}</b>`:''}${r?`<p>${desc||r}</p>`:''}</div>`).join('')}</div></section>`).join('')}
  <section class="split block"><h2>자격과 어학</h2><div><p>투자자산운용사 · 전산응용건축제도기능사 · 굴착기운전기능사 · 워드프로세서 · OPIc IH</p><p class="note">본인 이력서 기재 기준</p><a class="line" href="#awards">수상 내역　↗</a></div></section>
@@ -79,7 +98,7 @@ function water(){
 }
 
 
-const redirects={projects:'works',view:'works',profile:'about',education:'about',career:'about',activities:'about',credentials:'about',datumguard:'datum','modu-brain':'works',greenmiles:'works','baram-2026':'works',contact:'home'};
+const redirects={forecast:'hillu',projects:'works',view:'works',profile:'about',education:'about',career:'about',activities:'about',credentials:'about',datumguard:'datum','modu-brain':'works',greenmiles:'works','baram-2026':'works',contact:'home'};
 
 export function activate(){
  const abort=new AbortController(),on=(e,t,f)=>e.addEventListener(t,f,{signal:abort.signal});
@@ -90,7 +109,7 @@ export function activate(){
   slide=(n+works.length)%works.length;
   all('.slide').forEach((p,i)=>p.classList.toggle('current',i===slide));
   all('[data-index]').forEach((b,i)=>b.setAttribute('aria-pressed',i===slide));
-  $('full').href='#'+works[slide].id;el('.feature').innerHTML=feature(slide);$('page').innerHTML=works[slide].no+' <i></i> 03'
+  $('full').href='#'+works[slide].id;el('.feature').innerHTML=feature(slide);el('.introCover').innerHTML=intro(slide);$('page').innerHTML=works[slide].no+' <i></i> 03'
  };
  function draw(){
   const hash=location.hash.slice(1)||'home';
@@ -104,11 +123,11 @@ export function activate(){
   if(home){const h=el('.hero');h.ontouchstart=e=>{start=e.touches[0]};h.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)setSlide(slide+(dx<0?1:-1));start=null}}
   if(key==='datum'){shift(0);testScope(true);$('move').oninput=e=>shift(+e.target.value)}
   if(key==='context')choose('003');
-  if(key==='hillu'){predict();benchmark();$('month').onchange=predict;$('day').oninput=predict}
+  if(key==='hillu'){predict();benchmark();monthGrid();$('month').onchange=predict;$('day').oninput=predict}
   if(mode==='water'){calculate();all('input').forEach(n=>n.oninput=()=>calculate());el('.reset').onclick=()=>{all('input').forEach(n=>n.value=n.defaultValue);calculate()}}
   if(w)slide=+w.no-1;
   const study=all('[data-study]').find(e=>e.dataset.study===hash);
-  const destination=study||(hash==='contact'?$('foot'):['education','career','activities','credentials'].includes(hash)?all('.bio .block')[['education','career','activities','credentials'].indexOf(hash)+1]:null);
+  const destination=study||(hash==='forecast'?$('lab'):null)||(hash==='contact'?$('foot'):['education','career','activities','credentials'].includes(hash)?all('.bio .block')[['education','career','activities','credentials'].indexOf(hash)+1]:null);
   if(study)study.open=true;
   if(!first||!home)$('stage').focus({preventScroll:true});
   if(destination)requestAnimationFrame(()=>destination.scrollIntoView());
@@ -120,7 +139,7 @@ export function activate(){
  on($('folio'),'click',e=>{
   const b=e.target.closest('button,a,dialog');if(!b)return;const v=b.dataset;
   if(b.matches('[data-close],#mobile a')||e.target===b&&b.tagName==='DIALOG')b.closest('dialog').close();
-  if(b.matches('a[href^="#"]')&&b.hash===location.hash)window.scrollTo(0,0);
+  if(b.matches('a[href^="#"]')&&b.hash===location.hash){if(b.hash==='#forecast')$('lab').scrollIntoView();else window.scrollTo(0,0)}
   if(v.step)setSlide(slide+Number(v.step));
   if(v.index!==undefined)setSlide(+v.index);
   if(v.scroll)$(v.scroll).scrollIntoView();
@@ -128,6 +147,8 @@ export function activate(){
   if(v.shift!==undefined)shift(+v.shift);
   if(v.test)testScope(v.test==='wall');
   if(v.cand)choose(v.cand);
+  if(v.monthset)monthGrid(v.monthset);
+  if(v.replay!==undefined){$('month').value=v.replay;$('day').value='15';predict();b.closest('tbody').querySelectorAll('tr').forEach(r=>r.classList.toggle('sel',r===b.closest('tr')));$('lab').scrollIntoView()}
   if(v.reset!==undefined){$('month').value='0';$('day').value='15';predict()}
   if(v.img){const im=el('#zoom img');im.src=v.img;im.alt=b.querySelector('img').alt;$('caption').textContent=im.alt;$('zoom').showModal()}
  });

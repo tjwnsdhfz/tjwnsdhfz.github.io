@@ -7,8 +7,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tjwnsdhfz.github.io
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const canonicalPath = `${basePath}/` || "/";
 
-const title = `${published.identity.name} | 건축과 AI 포트폴리오 · Seojun Kim`;
-const description = "신암초 Revit 배관 간섭, 사진 기반 입면 검토, 가정 전력 예측. 김서준이 설계한 검토 과정과 AI를 활용한 세 가지 실험을 체험해 보세요.";
+const title = `${published.identity.name} | 제조시설 건축 · BIM 설계 검토 | Seojun Kim`;
+const description = "김서준의 건축·AI 포트폴리오. 가상 공장 설비 반입과 배관 간섭, 신암초 Revit 설계 변경, 사진 속 유리 경계와 주택 전기요금 예측을 비교합니다.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),

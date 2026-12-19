@@ -74,7 +74,7 @@ export default function PortfolioSite({ content }: { content: PortfolioContent }
           <p className="eyebrow"><span aria-hidden="true" />{content.hero.eyebrow}</p>
           <h1 id="profile-title">{content.hero.title}<br /><strong>{content.hero.highlight}</strong></h1>
           <p className="hero-description">{content.hero.description}</p>
-          <div className="hero-actions"><a className="primary-link" href="#projects">프로젝트 살펴보기 <span aria-hidden="true">↓</span></a><ExternalLink href={content.identity.github}>GitHub에서 코드 보기</ExternalLink></div>
+          <div className="hero-actions"><a className="primary-link" href="../#works">최신 건축·BIM 프로젝트 <span aria-hidden="true">↗</span></a><ExternalLink href={content.identity.github}>GitHub에서 코드 보기</ExternalLink></div>
         </div>
         <div className="profile-card">
           <figure className="profile-portrait"><Image src={localPath(content.hero.image)} alt={content.hero.imageAlt} fill sizes="(max-width: 760px) 120px, 240px" priority unoptimized /></figure>
@@ -84,7 +84,7 @@ export default function PortfolioSite({ content }: { content: PortfolioContent }
       </section>
 
       <section className="project-section page-section" id="projects" aria-labelledby="projects-title">
-        <div className="project-heading"><SectionHeading number="01" english="Projects" title="문제를 풀어온 과정" id="projects-title" /><p>문제 정의부터 구현과 검증까지.<br />직접 만든 결과와 남은 과제를 함께 기록합니다.</p></div>
+        <div className="project-heading"><SectionHeading number="01" english="Projects" title="문제를 풀어온 과정" id="projects-title" /><p>이전 작업의 개발 기록입니다.<br />각 프로젝트에서 맡은 일과 AI 활용 범위를 정리했습니다.</p></div>
         <div className="project-list">{projects.map((project, index) => <article className={`project-entry${index === 0 ? " project-featured" : ""}`} id={project.id} key={project.id}>
           <figure className="project-image"><Image src={localPath(project.image)} alt={project.imageAlt} fill sizes={index === 0 ? "(max-width: 760px) 92vw, 55vw" : "(max-width: 760px) 92vw, 44vw"} unoptimized /><figcaption>{String(index + 1).padStart(2, "0")} / {project.title}</figcaption></figure>
           <div className="project-copy">

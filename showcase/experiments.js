@@ -7,25 +7,37 @@ function detail(w){
  const next=works[+w.no%3];
  return `<article class="wrap case ${w.id}"><div class="path spread"><a href="#works">← 프로젝트 목록</a><span>${w.no} / 03</span></div>
  ${brief(w)}
+ ${w.id==='datum'?b2Overview+method(w)+'<h2 class="older">이전 실험 <small>별도 모델과 데이터</small></h2>'+factory:''}
  <section id="lab">${[datumBody,contextBody,hilluBody][w.no-1]()}</section>
- ${method(w)}
- <a href="#${next.id}" class="next spread"><div><span class="label">Next project　/　${next.no}</span><h2>${next.title} →</h2></div><img alt="" src="assets/${next.id}.webp"></a></article>`
+ ${w.id==='datum'?'':method(w)}
+ <a href="#${next.id}" class="next spread"><div><span class="label">Next project　/　${next.no}</span><h2>${next.title} →</h2></div><img alt="" src="assets/${next.id==='datum'?'b2-revit-sm':next.id}.webp"></a></article>`
 }
-function datumBody(){return lead('02','Section','배관 중심선은 벽 밖에 있습니다.','단면에서 벽의 끝과 관의 바깥쪽을 비교해 보세요. 53번 환수관의 반지름은 15.875 mm로, 중심에서 벽까지 거리인 9.1797 mm보다 큽니다. 수정본에서는 관과 양쪽 부속이 함께 움직였습니다.')+
+const b2Overview=`<section class="b2-main">
+  <div><span class="label">B2 / 864㎡　·　생산 셀 3 → 5개</span>
+  <h2>더 저렴한 공사, 더 늦은 가동</h2>
+  <p>간섭을 만든 시험안에서 문 폭을 2,600에서 2,900 mm로 넓히고 덕트 하단을 350 mm 올린 안은 원안보다 약 437만 원 저렴합니다. 공기는 54일에서 59일로 늘어납니다.</p>
+  <p>기존 생산을 중단하지 않으면 조정안이 앞섭니다. 양쪽 공기의 약 29.4%를 넘겨 생산을 중단하면 원안이 앞섭니다.</p>
+  <a href="factory/b2.html#decision" class="line">원안과 조정안 6개 대조 ↗</a></div>
+  <a href="factory/b2.html" aria-label="B2 시연과 검토표 보기"><img src="assets/b2-revit.webp" width="1700" height="1148" alt="조립 셀 다섯 곳과 반입문, 급기 덕트가 보이는 Revit 모델"></a></section>
+  <div class="audit b2delta"><h3>원안 유지가 가능하다면</h3>
+  <table><caption>5년간 제조사 세전 순현재가치 · 백만 원. 기존 생산 중단 기간을 각 안의 공기 대비 같은 비율로 가정했습니다.</caption>
+  <thead><tr><th scope="col">중단 비율</th><th scope="col">원안</th><th scope="col">영상 조정안</th><th scope="col">우선 검토</th></tr></thead>
+  <tbody><tr><th scope="row">100%</th><td>101.03</td><td>97.27</td><td class="winner">원안</td></tr><tr><th scope="row">50%</th><td>129.79</td><td>128.69</td><td class="winner">원안</td></tr><tr><th scope="row">0%</th><td>158.55</td><td>160.11</td><td class="winner">조정안</td></tr></tbody></table>
+  <p class="note">가정 단가와 생산 조건으로 계산한 투자 비교입니다. 실제 발주·절감액은 확인하지 않았습니다. 원안을 제외하고 전면 중단을 가정하면 59일 안이 앞서지만, 기한을 57일로 줄이면 지지대를 미리 제작하는 안이 앞섭니다.</p></div>`;
+function datumBody(){return lead('02','신암초 · R73 / R74','신암초 설계 과제에서 만난 배관 문제','단면에서 벽의 끝과 관의 바깥쪽을 비교해 보세요. 53번 환수관의 반지름은 15.875 mm로, 중심에서 벽까지 거리인 9.1797 mm보다 큽니다. 수정본에서는 관과 양쪽 부속이 함께 움직였습니다.')+
  `<div class="lab dg"><div id="sectionView"></div><div class="controls"><div class="label">Case 053　/　단면</div>
  <div class="options"><button data-shift="0" aria-pressed="true">R73 수정 전</button><button data-shift="120" aria-pressed="false">R74 수정 후</button></div>
  <div id="gap" class="measure" aria-live="polite"></div>
  <label for="move">Y 방향 이동 거리 <output id="offset"></output></label><input type="range" id="move" min="0" max="120" step="1" value="0">
  <p class="muted" id="moveNote"></p>${out('datum/Revit-3D.html#53','원본 형상 3D로 비교','line')}</div></div>
  <p class="note">53번 배관 269366과 벽 268531의 좌표를 이용한 국부 단면입니다. 이동 중에는 배관을 평행 이동한 가정을 보여줍니다. 120 mm는 R74에 기록된 이동량이며 AI가 구한 최솟값은 아닙니다.</p>
- ${factory}
  ${lead('03','Validation','69건을 맞혔지만 옮겨야 할 4건은 모두 놓쳤습니다.','벽과 직선 배관 73쌍을 대상으로 가장 비슷한 한 사례를 찾는 분류기(1-NN)를 시험했습니다. 비교 자료에서 무엇을 제외할지 바꾸면, 같은 53번 배관에 대한 제안도 달라집니다.')}
  <div class="trial"><div class="options"><button data-test="pair" aria-pressed="false">현재 한 쌍만 제외</button><button data-test="wall" aria-pressed="true">같은 벽 전체 제외</button></div><div id="testResult" aria-live="polite"></div></div>
  <p class="note">검증 기록을 재구성했습니다. 경로 변경 4건이 모두 같은 벽에 몰려 있어 한 건씩 제외하면 유사 사례가 그대로 남습니다. 각도 규칙도 이 자료를 보고 정했으므로 새 건물에서 다시 시험해야 합니다.</p>
  <div class="audit"><h3>모두 관통으로 답해도 69건이 일치합니다.</h3>
  <p>73건 중 69건은 관통 검토였습니다. 각도 규칙과 AI가 다르게 판단한 4건을 보류하면 69건을 제안하고 4건은 사람이 재검토하게 됩니다. 별도 합성 사례에서는 두 방법 모두 개구 금지 조건을 놓쳤습니다.</p>
  <div class="links"><a class="primary" href="review/">42번·53번 모의 설계 질의서 ↗</a><a class="line" href="review/#compare">학교 73건과 합성 12건 비교 ↗</a></div></div>
- <div class="split block"><h2>원본 비교 자료</h2><div><p>Revit에서 기존 113쌍의 부재가 서로 겹친 부피를 대조했습니다. R73에서 모두 양수였고 R74에서 모두 0이었습니다. 표시용 요소 1쌍이 포함되며 새 우회 부재 16쌍은 R74에서 따로 검사했습니다.</p><p class="note">${works[0].limit}</p>
+ <div class="split block"><h2>원본 비교 자료</h2><div><p>Revit에서 기존 113쌍의 부재가 서로 겹친 부피를 대조했습니다. R73에서 모두 양수였고 R74에서 모두 0이었습니다. 표시용 요소 1쌍이 포함되며 새 우회 부재 16쌍은 R74에서 따로 검사했습니다.</p><p class="note">R73과 R74는 학교 설계과제의 두 버전입니다. 공장 적용, 시공 승인과 보온재 여유는 검증하지 않았습니다.</p>
  <div class="sources">${out('datum/DatumGuard-Sinam.html','AI 검토 · 113쌍')}${out('datum/Revit-3D.html#42','42번 벽 관통')}${out('datum/Revit-3D.html#87','87번 우회')}<a href="datum/Revit-solid.csv" download>검사표 CSV ↓</a></div></div></div>
  <details class="more"><summary>별도 프로젝트　 /　 공개 CAD 도구와 단위 실험</summary><p>다른 작업에서는 CAD 도면 파일을 다시 읽어 치수와 연결 상태를 확인하는 기능을 기획했습니다. 아래 합성 도면과 단위 실험은 신암초 Revit 사례와 별개입니다.</p><div class="duo">${fig('projects/datumguard-architecture.png','합성 평면 · 외곽선과 실 개수 비교')}${fig('projects/datumguard-piping.png','합성 배관 · 연결과 이격 비교')}</div><div class="sources">${out('datum/DXF.html','DXF 단위 실험')}${out('https://github.com/tjwnsdhfz/datumguard','공개 저장소')}</div></details>`}
 function shift(value){

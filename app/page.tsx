@@ -4,6 +4,7 @@ import "../showcase/base.css";
 import "../showcase/small.css";
 import "../showcase/studio.css";
 import "../showcase/edition.css";
+import "../showcase/b2-cover.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;

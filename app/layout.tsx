@@ -8,7 +8,7 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const canonicalPath = `${basePath}/` || "/";
 
 const title = `${published.identity.name} | 제조시설 건축 · BIM 설계 검토 | Seojun Kim`;
-const description = "김서준의 건축·AI 포트폴리오. 가상 공장 네 가지 대안의 공간·물량·비용·공정과 배관 간섭, 신암초 Revit 설계 변경, 사진 속 유리 경계와 주택 전기요금 예측을 비교합니다.";
+const description = "김서준의 제조시설 건축·BIM 포트폴리오. DatumGuard B2에서 가상 조립공장 설계 변경과 복구를 Revit으로 시연하고 원안과 조정안 6개의 공사비·공기·생산 중단 영향을 비교합니다.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),
@@ -43,10 +43,10 @@ export const metadata: Metadata = {
       siteName: "Kim Seojun Portfolio",
       images: [
         {
-          url: `${basePath}/architecture-ai.jpg`,
+          url: `${basePath}/b2-social.jpg`,
           width: 1200,
           height: 630,
-          alt: "김서준 건축과 AI 포트폴리오",
+          alt: "김서준 · DatumGuard B2 조립공장 설계 변경 검토",
         },
       ],
     },
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
       card: "summary_large_image",
       title,
       description,
-      images: [`${basePath}/architecture-ai.jpg`],
+      images: [`${basePath}/b2-social.jpg`],
     },
   };
 
@@ -62,7 +62,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "light",
-  themeColor: "#000000",
+  themeColor: "#f4f5f2",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

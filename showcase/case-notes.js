@@ -2,17 +2,17 @@ import { out } from './tools';
 
 const notes = {
  datum: {
-  role:'신암초 설계과제를 비교 대상으로 골랐습니다. 간섭 목록에서 부재 번호를 눌러 Revit 수정 전후 형상을 확인하도록 검토 범위를 정했습니다.',
-  ai:'Codex가 부재 추출과 3D 화면을 구현했습니다. Revit은 겹친 부피를 계산하고, 분류 모델은 각도가 가장 비슷한 과거 사례의 조치를 제안합니다.',
-  result:'같은 벽의 사례를 모두 빼면 경로 변경 4건을 전부 놓칩니다. 모델과 각도 규칙이 충돌하는 배관은 단면과 연결 부속을 확인할 대상으로 남깁니다.',
-  actions:`<a class="primary" href="factory/b2.html">조립공장 B2 · Revit 적용·복구 영상 ↗</a><a class="line" href="factory/operations.html">공사비와 생산 중단 비교 ↗</a><a class="line" href="factory/operations.html#revit">Revit 변경 전후 ↗</a><a class="line" href="factory/cost.html">6안 물량·단가 ↗</a><a class="line" href="factory/field.html">보온 여유 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
-  question:'배관을 옮길지, 벽 관통부를 검토할지',
+  role:'공장 설계를 바꾸면 간섭부터 물량·공사비·공기·투자 가치까지 다시 계산하는 흐름을 요청했습니다. 선택한 안을 실제 Revit 파일에 적용하고 변경 직전으로 복구하는 기능도 요구했습니다.',
+  ai:'Codex가 가상 모델과 연동 코드, 산식과 시험을 구현하고 시연을 녹화했습니다. 프로그램의 결정트리는 후보 순서를 제안합니다. 형상 검사와 투자 가치 계산은 정해진 규칙과 산식이 맡습니다.',
+  result:'문과 덕트를 조정하면 자동 검사 오류 2건이 사라집니다. 그러나 공사 내내 생산을 멈추면 원안의 제조사 순현재가치가 약 376만 원 높습니다. 배관 관통부 1건은 여전히 검토가 필요합니다.',
+  actions:`<a class="primary" href="factory/b2.html">Revit 적용과 복구 · 86초 ↗</a><a class="line" href="factory/b2.html#decision">생산 중단 조건별 비교 ↗</a><a class="line" href="factory/b2-evidence.html">AI를 뺀 대조 실험 ↗</a><a class="line" href="factory/b2.html#penetration">관통부 검토서 ↗</a>${out('Seojun-Kim.pdf','PDF','line')}`,
+  question:'조정안을 채택하기 전에 확인할 세 가지',
   process:[
-   ['자료와 조건','같은 벽을 지나는 42번 공급관과 벽을 따라가는 53번 환수관을 골랐습니다. 겹침 표시만 보면 두 경우를 구분하기 어렵습니다.'],
-   ['처음 제안의 오류','배관 한 쌍만 빼면 같은 벽의 배관이 비교 대상에 남습니다. 이 상태에서 얻은 73건 일치 결과는 다른 벽의 판단 성능을 보여 주지 못합니다.'],
-   ['추가 시험','같은 벽을 제외하고, 각도 기준과 모델의 제안이 다르면 검토를 요청하는 조건을 비교합니다. 보류한 건은 맞힌 건수로 세지 않습니다.']
+   ['설계 변경 근거','문을 줄이고 덕트를 내린 이유는 시스템 시험입니다. 실제 변경 지시가 없다면 먼저 간섭이 없던 원안을 검토합니다. 장비 반입도와 천장 내부 단면이 필요합니다.'],
+   ['생산 중단 범위','생산팀과 기존 3개 셀을 언제 멈춰야 하는지 확인합니다. 설비 연결과 시운전만 멈추는 일정과 전면 중단 일정을 구분합니다.'],
+   ['미결 사항','P-02 배관이 W-01 벽을 지납니다. 설비·건축·구조 담당자의 관통 상세, 보강 및 밀봉 검토가 끝날 때까지 승인 여부는 보류합니다.']
   ],
-  end:`<div class="links"><a class="primary" href="review/#compare">분류 결과 대조 ↗</a><a class="line" href="review/#challenge">모의 배관 직접 판정 ↗</a></div>`
+  end:`<div class="links"><a class="line" href="factory/b2.html#checks">물량·단가·공기 산식 ↗</a><a class="line" href="factory/b2.html#penetration">미결 사항과 검토 기준 ↗</a></div>`
  },
  context:{
   role:'주변 건물 사진을 모델과 나란히 보고, 설계자가 어떤 경계를 채택하거나 보류했는지 이유를 남기는 검토 절차를 기획했습니다.',
@@ -55,11 +55,7 @@ export function method(w){
  return `<section class="process"><div class="label">검토 과정　/　${w.title}</div><h2>${n.question}</h2>
  <ol>${n.process.map(([t,p],i)=>`<li><h3>0${i+1}　${t}</h3><p>${p}</p></li>`).join('')}</ol>${n.end}</section>`;
 }
-export const factory=`<section class="factorySpot split"><div><div class="label">DatumGuard　/　가상 산업시설</div><h2>장비가 들어온 뒤에도<br>정비할 수 있을까?</h2>
+export const factory=`<section class="factorySpot split"><div><div class="label">이전 연구 01　/　R03 · T25</div><h2>장비가 들어온 뒤에도<br>정비할 수 있을까?</h2>
  <p>정비 폭을 1,200 mm로 넓힌 R01은 반대편이 900 mm로 줄어듭니다. R03은 양쪽에 1,050 mm를 남깁니다. 최소 변경안 R02에서 균형안 R03으로 바꾸는 데 드는 추가 직접비는 가정 단가 기준 19만원, 3팀 병행 시 추가 작업은 하루입니다.</p>
  <p class="note">Codex로 만든 별도의 모의 설계입니다. 수치와 목표 간격은 연습용 가정이며, 실제 공장 시공이나 안전 검증은 포함하지 않습니다.</p>
- <a href="factory/compare.html" class="primary">공간·물량·공사비·공정 비교 ↗</a></div><a href="factory/compare.html"><img loading="lazy" src="factory/R03.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 균형안"></a></section>
- <section class="factorySpot split filmSpot"><div><div class="label">DatumGuard　/　가상 조립공장 B2</div><h2>추천안을 Revit에 적용하면<br>무엇이 달라질까?</h2>
- <p>반입문을 넓히고 급기 덕트를 올리자 두 간섭이 해소됐습니다. 공사비와 공기, 투자 가치의 변화를 확인하고 적용 직전 상태로 되돌리는 과정까지 담았습니다.</p>
- <a class="primary" href="factory/b2.html">시연 영상과 비교표 ↗</a></div>
- <a href="factory/b2.html"><img loading="lazy" src="factory/b2-poster.jpg" width="1920" height="1080" alt="가상 조립공장 B2에서 Revit 추천안 적용과 원상복구 시연 보기"></a></section>`;
+ <a href="factory/compare.html" class="primary">공간·물량·공사비·공정 비교 ↗</a><div class="links"><a class="line" href="factory/cost.html">공개 단가 ↗</a><a class="line" href="factory/operations.html">운영 비교 ↗</a><a class="line" href="factory/field.html">보온 여유 ↗</a></div></div><a href="factory/compare.html"><img loading="lazy" src="factory/R03.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 균형안"></a></section>`;

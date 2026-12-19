@@ -194,3 +194,53 @@ test("B2 links a captioned, opt-in Revit film and preserves the pre-application 
   }
   assert.doesNotMatch(film, /127\.0\.0\.1|file:\/\/\/|OneDrive/);
 });
+
+test("B2 role, evidence and Revit review are discoverable without hiding earlier cases", async () => {
+  const out = file => readFile(new URL("../out/"+file,import.meta.url),"utf8");
+  const [home, film, evidence, cases] = await Promise.all(["index.html","factory/b2.html","factory/b2-evidence.html","factory/b2-cases.json"].map(out));
+  for (const term of ["DatumGuard B2","assets/b2-revit.webp","factory/b2.html#decision","factory/b2-evidence.html","Codex","factory/operations.html","factory/cost.html"]) assert.ok(home.includes(term),term);
+  for (const term of ['id="roles"','id="decision"','id="checks"',"29.4%","P-02","W-01","7,091.7만","b2-evidence.html","b2-compare.js"]) assert.ok(film.includes(term),term);
+  for (const term of ["b2-cases.json","12개","결정트리","고정 순서","752건","378건"]) assert.ok(evidence.includes(term),term);
+  assert.doesNotMatch(home+film+evidence+cases,/OneDrive|file:\/\/\/|127\.0\.0\.1|B2-portfolio-redesign/);
+  const rows = JSON.parse(cases);
+  assert.equal(rows.length,8);
+  for(const row of rows){
+    assert.ok(row.identicalByID);
+    assert.equal(row.fixed.best,row.tree.best);
+    assert.equal(row.rows.length,12);
+    assert.equal(row.rows.filter(plan=>plan.feasible).length,row.maxDays===57?2:6);
+  }
+});
+
+test("manufacturing comparison preserves every option, checks schedule gates and stop crossover",async()=>{
+  const { runInNewContext } = await import("node:vm");
+  const nodes = {};
+  function element(){
+    return {dataset:{},style:{},addEventListener:(key,cb)=>{if(key==="input")nodes.run=cb;},setAttribute(){},
+      append(x){(this.cells??=[]).push(x);}, replaceChildren(...rows){this.rows=rows;}};
+  }
+  const document={createElement:element,querySelectorAll:()=>[],getElementById:id=>nodes[id]??=element()};
+  const run=([allow,limit,stop])=>{
+    [allow,limit,stop].forEach((v,i)=>{document.getElementById(["allow","limit","stop"][i]).value=String(v);});
+    if(nodes.run)nodes.run();
+  };
+  run([1,365,100]);
+  runInNewContext(await readFile(new URL("../out/factory/b2-compare.js",import.meta.url),"utf8"),{document});
+  const plans=[["original",334.55378,54],["tight+lift",330.18678,59],["tight+prefab",336.58878,57],
+    ["kit+lift",336.47878,58],["kit+prefab",342.88078,56],["reserve+lift",342.66078,62],["reserve+prefab",349.06278,60]];
+  for(const allow of [0,1]) for(const limit of [365,62,61,60,59,58,57,56,55,54,53]) for(let stop=0;stop<=100;stop++){
+    run([allow,limit,stop]);
+    const expected=plans.map(([id,cost,days])=>({
+      id,ok:!!(days<=limit&&(allow||id!=="original")),
+      npv:225.12*(1-1.1**-5)/0.1-(225.12+427.68*stop/100)*days/(365*1.1)-cost-330,
+    })).sort((a,b)=>Number(b.ok)-Number(a.ok)||b.npv-a.npv);
+    assert.equal(nodes.rows.rows.length,7);
+    for(const [i,tr] of nodes.rows.rows.entries()){
+      assert.equal(tr.dataset.id,expected[i].id);
+      assert.equal(tr.className==="rejected",!expected[i].ok);
+      assert.equal(tr.cells[5].textContent,expected[i].npv.toFixed(3));
+    }
+    assert.equal(nodes.winner.textContent==="충족안 없음",!expected[0].ok);
+    assert.equal(nodes.pin.style.left,stop+"%");
+  }
+});

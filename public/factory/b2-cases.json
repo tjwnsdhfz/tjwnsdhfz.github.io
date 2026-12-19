@@ -1,0 +1,1934 @@
+[
+  {
+    "objective": "production",
+    "maxDays": null,
+    "eligible": 6,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 3,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 4,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 5,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 6,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "production",
+    "maxDays": 57,
+    "eligible": 2,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01",
+          "공기 상한 57일 초과"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "lease",
+    "maxDays": null,
+    "eligible": 6,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 3,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 4,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 5,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 6,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "lease",
+    "maxDays": 57,
+    "eligible": 2,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01",
+          "공기 상한 57일 초과"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "cost",
+    "maxDays": null,
+    "eligible": 6,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "tight+lift",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+lift",
+        "3": "tight+lift",
+        "4": "tight+lift",
+        "5": "tight+lift",
+        "6": "tight+lift",
+        "8": "tight+lift",
+        "12": "tight+lift"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 3,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 5,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 4,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 6,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "cost",
+    "maxDays": 57,
+    "eligible": 2,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "tree": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "tight+prefab",
+      "bestAt": 2,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "tight+prefab",
+        "8": "tight+prefab",
+        "12": "tight+prefab"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01",
+          "공기 상한 57일 초과"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "days",
+    "maxDays": null,
+    "eligible": 6,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+lift",
+      "firstValidAt": 1,
+      "best": "kit+prefab",
+      "bestAt": 6,
+      "prefixes": {
+        "1": "tight+lift",
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "kit+prefab",
+        "8": "kit+prefab",
+        "12": "kit+prefab"
+      }
+    },
+    "tree": {
+      "order": [
+        "kit+prefab",
+        "kit+lift",
+        "kit+south",
+        "kit+north",
+        "tight+prefab",
+        "tight+lift",
+        "tight+south",
+        "tight+north",
+        "reserve+prefab",
+        "reserve+lift",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "kit+prefab",
+      "firstValidAt": 1,
+      "best": "kit+prefab",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "kit+prefab",
+        "2": "kit+prefab",
+        "3": "kit+prefab",
+        "4": "kit+prefab",
+        "5": "kit+prefab",
+        "6": "kit+prefab",
+        "8": "kit+prefab",
+        "12": "kit+prefab"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 4,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 3,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": true,
+        "rank": 6,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 5,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      }
+    ]
+  },
+  {
+    "objective": "days",
+    "maxDays": 57,
+    "eligible": 2,
+    "identicalByID": true,
+    "fixed": {
+      "order": [
+        "tight+lift",
+        "tight+prefab",
+        "tight+south",
+        "tight+north",
+        "kit+lift",
+        "kit+prefab",
+        "kit+south",
+        "kit+north",
+        "reserve+lift",
+        "reserve+prefab",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "tight+prefab",
+      "firstValidAt": 2,
+      "best": "kit+prefab",
+      "bestAt": 6,
+      "prefixes": {
+        "1": null,
+        "2": "tight+prefab",
+        "3": "tight+prefab",
+        "4": "tight+prefab",
+        "5": "tight+prefab",
+        "6": "kit+prefab",
+        "8": "kit+prefab",
+        "12": "kit+prefab"
+      }
+    },
+    "tree": {
+      "order": [
+        "kit+prefab",
+        "kit+lift",
+        "kit+south",
+        "kit+north",
+        "tight+prefab",
+        "tight+lift",
+        "tight+south",
+        "tight+north",
+        "reserve+prefab",
+        "reserve+lift",
+        "reserve+south",
+        "reserve+north"
+      ],
+      "firstValid": "kit+prefab",
+      "firstValidAt": 1,
+      "best": "kit+prefab",
+      "bestAt": 1,
+      "prefixes": {
+        "1": "kit+prefab",
+        "2": "kit+prefab",
+        "3": "kit+prefab",
+        "4": "kit+prefab",
+        "5": "kit+prefab",
+        "6": "kit+prefab",
+        "8": "kit+prefab",
+        "12": "kit+prefab"
+      }
+    },
+    "rows": [
+      {
+        "id": "tight+lift",
+        "title": "필요 폭 중심 확폭 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 59,
+        "ownNpv": 97.266869,
+        "leaseNpv": 412.266733,
+        "capex": 330.18678,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+prefab",
+        "title": "필요 폭 중심 확폭 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 2,
+        "days": 57,
+        "ownNpv": 94.116674,
+        "leaseNpv": 407.462085,
+        "capex": 336.58878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "tight+south",
+        "title": "필요 폭 중심 확폭 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 112.389771,
+        "leaseNpv": 426.562409,
+        "capex": 316.68978,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "tight+north",
+        "title": "필요 폭 중심 확폭 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 106.729274,
+        "leaseNpv": 420.074685,
+        "capex": 323.97618,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "kit+lift",
+        "title": "규격형 문틀 선제작 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 58,
+        "ownNpv": 92.600771,
+        "leaseNpv": 406.773409,
+        "capex": 336.47878,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "kit+prefab",
+        "title": "규격형 문틀 선제작 + 행거 선제작 인상",
+        "feasible": true,
+        "rank": 1,
+        "days": 56,
+        "ownNpv": 89.450577,
+        "leaseNpv": 401.968761,
+        "capex": 342.88078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": []
+      },
+      {
+        "id": "kit+south",
+        "title": "규격형 문틀 선제작 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 57,
+        "ownNpv": 107.723674,
+        "leaseNpv": 421.069085,
+        "capex": 322.98178,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01"
+        ]
+      },
+      {
+        "id": "kit+north",
+        "title": "규격형 문틀 선제작 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 56,
+        "ownNpv": 102.063177,
+        "leaseNpv": 414.581361,
+        "capex": 330.26818,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01"
+        ]
+      },
+      {
+        "id": "reserve+lift",
+        "title": "장래 반입 여유 확보 + 덕트 최소 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 62,
+        "ownNpv": 79.91516,
+        "leaseNpv": 397.396704,
+        "capex": 342.66078,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+prefab",
+        "title": "장래 반입 여유 확보 + 행거 선제작 인상",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 76.764966,
+        "leaseNpv": 392.592057,
+        "capex": 349.06278,
+        "errors": 0,
+        "holds": 1,
+        "reasons": [
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+south",
+        "title": "장래 반입 여유 확보 + 남측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 61,
+        "ownNpv": 95.038063,
+        "leaseNpv": 411.69238,
+        "capex": 329.16378,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-06|H-01, C-10|H-01",
+          "공기 상한 57일 초과"
+        ]
+      },
+      {
+        "id": "reserve+north",
+        "title": "장래 반입 여유 확보 + 북측 수평 우회",
+        "feasible": false,
+        "rank": null,
+        "days": 60,
+        "ownNpv": 89.377566,
+        "leaseNpv": 405.204657,
+        "capex": 336.45018,
+        "errors": 2,
+        "holds": 1,
+        "reasons": [
+          "새 간섭 · C-07|H-01, C-11|H-01",
+          "공기 상한 57일 초과"
+        ]
+      }
+    ]
+  }
+]

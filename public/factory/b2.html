@@ -110,11 +110,12 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
  nav,figcaption{font-size:12px}
 }
 </style>
+<link rel="stylesheet" href="b2.css">
 </head>
 <body>
 <header>
   <a href="../#datum" class="back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>DatumGuard</a>
-  <nav aria-label="시연 안내"><a href="#results">전후 비교</a><a href="#method">검토 방법</a><a href="../#about">김서준 ↗</a></nav>
+  <nav aria-label="시연 안내"><a href="#decision">대안 비교</a><a href="#results">전후 수치</a><a href="#method">검토 방법</a><a href="#checks">산출 근거</a><a href="../#about">김서준 ↗</a></nav>
 </header>
 <main>
   <div class="title">
@@ -122,7 +123,7 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
       <div class="tag">B2 &nbsp; / &nbsp; REVIT 2026 <span>가상 조립공장 시연</span></div>
       <h1>간섭 두 건을 해결하면 <span>공사비는 얼마나 늘까?</span></h1>
     </div>
-    <small>김서준 &nbsp; / &nbsp; 제조시설 건축 · BIM</small>
+    <a class="byline" href="#roles">김서준 · 문제 정의와 기능 요구 &nbsp; / &nbsp; Codex · 구현과 검증 ↓</a>
   </div>
   <div class="reel">
     <figure>
@@ -148,8 +149,8 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
         <p>반입문을 300&nbsp;mm 넓히고 급기 덕트를 350&nbsp;mm 올렸습니다.</p>
       </section>
       <section>
-        <h3>공사비 약 7,092만 원 증가</h3>
-        <p>문틀 보강과 덕트 접속부 조정 등을 반영하자 예상 공기도 49일에서 59일로 늘었습니다.</p>
+        <h3>시험안보다 약 7,092만 원 증가</h3>
+        <p>간섭이 있는 시험안보다 10일 더 걸립니다. 반면 간섭을 만들기 전 원안과 비교하면 약 437만 원 저렴하고 공기는 5일 더 깁니다.</p>
       </section>
       <section>
         <h3>복구 후 간섭 2건 재현</h3>
@@ -157,6 +158,24 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
       </section>
     </aside>
   </div>
+  <section id="roles" class="findings roles" aria-label="프로젝트 기여와 확인 범위">
+    <div class="finding">
+      <div class="tag">김서준 &nbsp; / &nbsp; 문제 정의</div>
+      <h3>설계가 바뀌면 투자 판단도 달라질까?</h3>
+      <p>공간 간섭과 물량·공사비·공기·투자 타당성을 함께 검토하는 흐름을 제안했습니다. 선택한 안을 실제 Revit 모델에 적용하고 다시 검사한 뒤, 적용 직전으로 되돌리는 기능을 요구했습니다.</p>
+    </div>
+    <div class="finding">
+      <div class="tag">CODEX &nbsp; / &nbsp; 구현과 실행</div>
+      <h3>모델 제작부터 시연 검증까지</h3>
+      <p>Codex가 가상 공장 모델과 연동 코드를 만들고 계산·녹화·복구 검증을 수행했습니다. 합성 사례로 학습한 AI는 검토 순서를 제안했고, 프로그램이 모든 조합을 계산해 조건을 통과한 안의 순위를 정했습니다.</p>
+    </div>
+    <div class="finding">
+      <div class="tag">김서준 &nbsp; / &nbsp; 남은 검토</div>
+      <h3>원안을 유지할 수 있는지부터</h3>
+      <p>원안 변경 사유와 실제 생산 중단 가능 시간을 확인해야 합니다. 물량과 단가의 독립 검산, 벽 관통부의 설계 검토도 남아 있습니다.</p>
+      <a href="#decision">원안과 조정안 비교하기 ↓</a>
+    </div>
+  </section>
   <section class="review" id="results">
     <div>
       <div class="tag">01 &nbsp; / &nbsp; 전후 비교</div>
@@ -182,23 +201,114 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
       <p class="note">적용 전에는 간섭을 해결하는 작업이 빠져 있어 비용이 낮습니다. 이 상태는 실행 가능한 대안에서 제외했습니다.</p>
     </div>
   </section>
+  <div class="revitPairs" aria-label="시험과 조정 전후 화면">
+   <div><h3>D-01　/　문 폭 +300 mm</h3><div class="pair">
+   <div><img src="b2-door1.png" alt="간섭을 만든 시험안의 좁은 반입문" loading="lazy"><b>시험안　2,600 mm</b></div>
+   <div><img src="b2-door2.png" alt="넓어진 반입문" loading="lazy"><b>조정안　2,900 mm</b></div></div></div>
+   <div><h3>H-01　/　덕트 하단 +350 mm</h3><div class="pair">
+   <div><img src="b2-duct1.png" alt="생산 설비 위쪽 덕트를 내린 상태" loading="lazy"><b>시험안　4,100 mm</b></div>
+   <div><img src="b2-duct2.png" alt="덕트를 다시 올린 상태" loading="lazy"><b>조정안　4,450 mm</b></div></div></div>
+  </div>
+  <section id="decision" class="block" aria-labelledby="decision-title">
+    <div class="tag">02 &nbsp; / &nbsp; 설계안 선택</div>
+    <h2 id="decision-title">원안을 유지할 수 있다면?</h2>
+    <div class="intro">
+      <p>영상은 간섭을 만든 뒤 가능한 조정안 6개를 비교합니다. 여기에 간섭을 만들기 전의 원안까지 넣으면, 전면 중단 조건에서는 <strong>공기가 5일 짧은 원안</strong>이 영상의 추천안을 앞섭니다.</p>
+      <p>‘원안 제외’는 새 배치 요구로 기존 문과 덕트 조합을 유지할 수 없다고 가정한 상황입니다. 실제 배제 근거는 확인되지 않았습니다. 비교표는 촬영 기록을 이용하며 Revit 모델을 변경하지 않습니다.</p>
+    </div>
+    <div class="presets" role="group" aria-label="비교 조건 예시">
+      <button data-opt="1,365,100">원안 포함</button>
+      <button data-opt="0,365,100">영상 조건</button>
+      <button data-opt="0,57,100">원안 제외 · 57일</button>
+      <button data-opt="1,365,50">절반 중단</button>
+      <button data-opt="1,365,0">무중단</button>
+    </div>
+    <div class="choices">
+      <label>촬영 전 원안<select id="allow"><option value="1">포함</option><option value="0">제외</option></select></label>
+      <label>공사 기간 상한<select id="limit"><option value="365">제한 없음</option>
+        <option value="62">62일</option><option value="61">61일</option><option value="60">60일</option><option value="59">59일</option><option value="58">58일</option><option value="57">57일</option><option value="56">56일</option><option value="55">55일</option><option value="54">54일</option><option value="53">53일</option>
+      </select></label>
+      <label>공기 중 기존 생산을 멈추는 비율 <output id="rate" for="stop">100%</output><input type="range" id="stop" min="0" max="100" value="100" step="1"></label>
+    </div>
+    <noscript>조건에 따른 순위 계산은 자바스크립트를 켜면 이용할 수 있습니다.</noscript>
+    <div class="verdict" aria-live="polite" aria-atomic="true">
+      <div>
+        <div class="tag" id="tally"></div>
+        <h3 id="winner"></h3>
+        <p id="summary"></p>
+      </div>
+      <div><p id="reason"></p><p id="runner"></p></div>
+    </div>
+    <p class="unit">기간은 일, 금액은 백만 원 단위입니다. 순위는 제조사 기준 5년 순현재가치(NPV)가 높은 순입니다.</p>
+    <div class="ledger" tabindex="0" role="region" aria-label="설계안 비교표">
+      <table aria-label="조건별 공사비와 순현재가치">
+        <thead><tr><th scope="col">판정</th><th scope="col">검토안</th><th scope="col">공기</th><th scope="col">생산 중단</th><th scope="col">공사비</th><th scope="col">제조사 NPV</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="intro crossover">
+      <div><h3>순위가 바뀌는 지점은 약 29.4%</h3>
+        <div class="crossTrack" aria-hidden="true"><span>조정안 우위</span><span>원안 우위</span><i id="pin"></i></div>
+        <div class="ticks"><span>0%</span><span>29.4%</span><span>100%</span></div>
+        <p id="marginNote"></p>
+      </div>
+      <p>두 안에 같은 중단 비율을 적용한 비교입니다. 원안과 영상의 조정안이 모두 허용된다면, 공사 기간의 약 29.4%보다 오래 생산을 멈출 때는 원안이 유리합니다. 더 짧게 멈춘다면 공사비를 아끼는 59일 조정안이 앞섭니다. 무중단 시공에 따르는 추가 비용은 반영하지 않았습니다. 무중단 조건에서 조정안에만 약 156만 원을 더 쓰면 비용 우위가 거의 사라집니다.</p>
+    </div>
+    <details>
+      <summary>생산 중단과 5년 NPV 계산 근거</summary>
+      <p>생산 셀은 제품을 조립하는 작업 단위입니다. 기존 3개에 2개를 더합니다. 총공기는 신규 셀이 가동되기까지의 기간이고, 생산 중단일은 기존 3개가 모두 멈추는 기간입니다. 59일 공사에서 중단 비율 50%는 29.5일입니다.</p>
+      <p>셀당 연간 공헌이익은 18,000개 × 가동률 72% × 개당 11,000원 = 1억 4,256만 원입니다. 신규 셀은 연간 고정비 3,000만 원씩을 빼고, 첫해만 준공 후 남은 일수에 비례해 이익을 계산합니다.</p>
+      <p>첫해에 기존 셀의 손실(3 × 셀당 공헌이익 × 중단일 ÷ 365)을 뺍니다. 5년치 현금흐름을 연 10%로 할인해 더한 뒤 공사비와 신규 장비비(2 × 1억 6,500만 원)를 차감합니다. 세금과 차입금은 고려하지 않은 모의 비교입니다.</p>
+    </details>
+  </section>
   <div class="findings" id="method">
     <section class="finding">
-      <div class="tag">02 &nbsp; / &nbsp; AI 활용</div>
+      <div class="tag">03 &nbsp; / &nbsp; AI 활용</div>
       <h3>12개 조합 중 6개가 통과했습니다</h3>
-      <p>합성 사례로 학습한 의사결정나무가 먼저 검토할 대안을 제안했습니다. DatumGuard는 모든 조합을 다시 계산하고 간섭과 제약 조건을 통과한 안을 제조사 NPV 순으로 정렬했습니다.</p>
+      <p>합성 사례로 학습한 결정트리가 먼저 검토할 대안을 제안했습니다. DatumGuard는 모든 조합을 다시 계산하고 간섭과 제약 조건을 통과한 안을 제조사 NPV 순으로 정렬했습니다.</p>
+      <a href="b2-evidence.html">AI 우선순위 실험 보기 ↗</a>
     </section>
     <section class="finding">
-      <div class="tag">03 &nbsp; / &nbsp; 설계 판단</div>
+      <div class="tag">영상 조건 &nbsp; / &nbsp; 설계 판단</div>
       <h3>공기가 이틀 더 긴 안을 택한 이유</h3>
-      <p>덕트 지지대를 미리 만드는 2순위 안은 57일이 걸립니다. 1순위 안은 59일이 걸려도 공사비가 약 640만 원 적고 제조사 NPV가 약 315만 원 높았습니다.</p>
+      <p>원안을 제외하고 생산을 전면 중단할 때, 덕트 지지대를 미리 만드는 2순위 안은 57일이 걸립니다. 1순위 안은 59일이 걸려도 공사비가 약 640만 원 적고 제조사 NPV가 약 315만 원 높았습니다.</p>
     </section>
     <section class="finding">
-      <div class="tag">04 &nbsp; / &nbsp; 검증 범위</div>
+      <div class="tag">모델 대조 &nbsp; / &nbsp; 검증 범위</div>
       <h3>벽 관통부 한 곳은 검토가 남았습니다</h3>
       <p>Revit에서 변경 전후 형상 129개와 배관·덕트의 연결 끝점 14개를 대조했습니다. 공급관 P-02가 벽을 지나는 곳은 설계자가 벽의 기능과 밀봉 상세를 확인해야 합니다.</p>
     </section>
   </div>
+  <section id="checks" class="block" aria-labelledby="checks-title">
+    <div class="tag">04 &nbsp; / &nbsp; 산출 근거와 미결 사항</div>
+    <h2 id="checks-title">7,091.7만 원은 어디서 늘었을까?</h2>
+    <div class="intro">
+      <div>
+        <h3>적용 직전과 적용 후의 차액</h3>
+        <p>문 높이는 4.8m입니다. 기준 폭 2.4m에서 2.9m까지 넓힌 누적 면적은 2.40㎡입니다. 적용 직전 폭이 이미 2.6m이므로 추가 면적은 0.30 × 4.80 = 1.44㎡입니다.</p>
+        <dl class="costs">
+          <div><dt>문 확폭 · 1.44㎡ × 350만 원/㎡</dt><dd>504만 원</dd></div>
+          <div><dt>덕트 인상 · 33.2m × 135만 원/m</dt><dd>4,482만 원</dd></div>
+          <div><dt>지지대 · 8.4m × 65만 원/m</dt><dd>546만 원</dd></div>
+          <div><dt>현장 운영 · 10일 × 68만 원/일</dt><dd>680만 원</dd></div>
+          <div><dt>문틀 보강·마감과 접속부 검사 · 120 + 115만 원</dt><dd>235만 원</dd></div>
+          <div><dt>소계 6,447만 원 × 예비비 포함 1.10</dt><dd>7,091.7만 원</dd></div>
+        </dl>
+        <p>지지대는 덕트 길이 33.2m를 3m 간격으로 나눠 12곳에 두 줄씩 배치한다고 가정했습니다. 12 × 2 × 인상 높이 0.35m = 8.4m입니다. 모든 단가와 작업일수는 시연 가정입니다. 현장 여건과 협력사 견적으로 재확인해야 합니다.</p>
+      </div>
+      <div>
+        <h3>공기 59일의 구성</h3>
+        <p>원안 54일에서 문 확폭 작업이 3일에서 2일로 줄어 기본 공기는 53일이 됩니다. 하루 1.5㎡씩 작업하고 일수는 올림한 값입니다. 여기에 문틀 보강·마감 3일, 덕트 접속부 조정·검사 3일을 더하면 59일입니다. 간섭을 만든 적용 직전 49일보다 10일 더 걸립니다. 현장에서는 공정표와 생산 계획을 겹쳐 보고 병행 작업 가능 여부와 실제 중단일을 따로 확인해야 합니다.</p>
+        <div class="query" id="penetration">
+          <div class="tag">모의 설계 질의 &nbsp; / &nbsp; 미결</div>
+          <h3>P-02가 W-01 벽을 그대로 통과해도 될까?</h3>
+          <p><strong>건축·구조 담당</strong>에게 벽체 일람표와 단면을 요청해 내력벽 또는 방화구획 여부, 개구부 보강 필요성을 확인합니다.</p>
+          <p><strong>설비·방재 담당</strong>에게 관경과 보온 두께, 관을 감싸는 슬리브 크기, 틈새 밀봉 상세와 적용 근거를 요청합니다.</p>
+          <p><strong>보류 기준</strong>은 도면과 회신의 불일치 또는 자료 누락입니다. 부재 번호와 관통 위치를 함께 표시하고, 담당자 확인 및 수정 모델 재검사 후에만 검토를 마칩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer>
   <a href="../#datum">← 김서준 포트폴리오로 돌아가기</a>
@@ -221,5 +331,6 @@ footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46p
     }
   });
 </script>
+<script src="b2-compare.js"></script>
 </body>
 </html>

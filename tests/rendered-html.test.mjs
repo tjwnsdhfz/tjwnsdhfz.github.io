@@ -138,3 +138,34 @@ test("public unit prices and IFC quantities stay distinct from the hypothetical 
   assert.throws(()=>calc('T25',30));
   assert.match(await out("index.html"), /factory\/cost\.html/);
 });
+
+test("production window, packing, shift rounding and quote thresholds are independent", async () => {
+  const out = file => readFile(new URL('../out/'+file,import.meta.url),'utf8');
+  const box = {window:{}};
+  const vm = await import('node:vm');
+  for(const f of ['options-geometry','probes','cost-model','operations-model']){
+    vm.runInNewContext(await out('factory/'+f+'.js'),box);
+  }
+  const calc = (p={})=>box.FactoryOps.compare({...box.window.DG_BOXES,...box.window.DG_PROBES},p);
+  const {a,b,lead,delta} = calc();
+  assert.deepEqual([a.stop,b.stop,a.total,b.total,lead,delta],[20,28,36,44,'T25',1473]);
+  for(const rate of [40,44,45,50,53,54,60]){
+    const r=calc({rate});
+    assert.equal(r.b.stop-r.a.stop,rate>=45&&rate<54?8:0);
+  }
+  assert.equal(calc({rateShock:-10}).diff,1473);
+  assert.equal(calc({rateShock:10}).diff,1473);
+  assert.equal(calc({loss:100000}).delta,801473);
+  assert.equal(calc({pack:30}).lead,'재검토');
+  assert.equal(calc({pack:30,window:32}).lead,'T50');
+  assert.equal(calc({yaw:5,window:32}).lead,'재검토');
+  assert.equal(calc({service:1050}).lead,'재검토');
+  assert.equal(calc({layout:'early'}).b.stop,20);
+  assert.equal(calc({layout:'early'}).b.total,60);
+  assert.equal(calc({extra:8}).lead,'재검토');
+  assert.equal(calc({window:32,unpriced:-1473}).lead,'동률');
+  assert.equal(calc({window:32,unpriced:-1474}).lead,'T50');
+  assert.equal(calc({unpriced:-1474}).lead,'T25');
+  assert.match(await out('index.html'),/factory\/operations\.html/);
+  assert.match(await out('factory/operations.html'),/revit-review\.mp4/);
+});

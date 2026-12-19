@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설비를 24시간만 멈출 수 있다면? · 김서준 | DatumGuard</title>
+<meta name="description" content="가상 조립동의 설계 대안 2개를 비용, 생산 중단, 반입 여유로 비교하고 Revit 단면과 평면으로 검증합니다.">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="operations.css">
+<script defer src="options-geometry.js"></script><script defer src="probes.js"></script><script defer src="cost-model.js"></script><script defer src="operations-model.js"></script><script defer src="operations.js"></script>
+</head><body>
+<header><a class="brand" href="../#datum">←　DatumGuard</a><nav><a href="#schedule">공정</a><a href="#price">공사비</a><a href="#access">반입·정비</a><a href="#revit">Revit 검토</a><a href="../Seojun-Kim.pdf">PDF ↗</a></nav></header>
+<main>
+<div class="title"><div><div class="eyebrow">김서준　 /　 산업시설 설계 검토　·　가상 조립동</div><h1>설비를 24시간만<br>멈출 수 있다면?</h1></div>
+<p>문을 50 mm 더 넓히면 장비 반입은 수월해집니다. 하지만 같은 시간에 생산을 재개할 수 있을까요? <a href="cost.html#compare">6개 대안</a> 중 T25와 T50을 골라 작업 속도와 정지 한도가 결론을 바꾸는 지점을 찾았습니다.</p></div>
+<div class="meta"><span>모델 치수 · 공개 단가 기반 부분 소계 · 가정한 작업시간</span><span>설계 비교용　/　현장 작업 승인과 별도</span></div>
+<noscript>실험에는 JavaScript가 필요합니다. <a href="../Seojun-Kim.pdf">제출용 PDF 4~7쪽</a>에서도 핵심 결과를 확인할 수 있습니다.</noscript>
+<div class="topgrid">
+<div class="drawing"><div class="eyebrow">01　/　 선택한 조건의 결과</div><div id="answer" aria-live="polite"></div><div id="summary"></div><div id="why"></div>
+<div class="jump"><a href="#schedule">시간 산출 근거 ↓</a><a href="#revit">Revit 변경 전후 ↓</a></div></div>
+<aside><h2>조건을 바꿔 비교하기</h2>
+<div id="presets"><button data-p="base">기본 조건</button><button data-p="fast">개구 작업 속도 ↑</button><button data-p="early">반입구 선시공</button><button data-p="packing">포장 30 mm · 정지 32 h</button><button data-p="extra">배관 추가 8 h</button><button data-p="price">견적 차이 역전</button></div>
+<div class="controlsGrid" id="mainControls"></div><div class="jump"><button id="clearAll">전체 초기화 ↺</button><button id="download">비교 내역 CSV ↓</button><button id="report">인쇄</button></div>
+<p class="hint">예시 버튼은 모든 값을 기본값에서 다시 설정합니다. 아래에서 단가·포장·정비 조건을 조정할 수 있습니다.</p></aside></div>
+<section id="schedule" class="block"><div class="eyebrow">02　 /　 Construction &amp; downtime</div><h2>공사기간과 설비 정지시간을 나눴습니다</h2>
+<div class="pair"><div><p>공정표의 한 작업일은 8시간입니다. 개구부·배관·전기 작업량을 각 팀의 하루 작업량으로 나눠 올림합니다. 도면 검토와 인계는 각 8시간씩 정지 구간 밖에 두었습니다.</p>
+<div id="gantt"></div><p class="hint">녹색은 정지 중 시공, 주황색은 정지 준비와 재가동 확인 각 2시간, 회색은 정지 밖의 작업입니다. 교대가 이어지고 대기·휴일이 없는 모의 일정입니다.</p></div>
+<div><div id="hours"></div><div class="controlsGrid" id="taskControls"></div><p id="modeNote" class="hint"></p></div></div>
+<h3>반입구 작업 속도가 바뀌면</h3><div id="curve"></div><div id="switch"></div>
+<details><summary>계산식과 실제 작업 전 확인할 조건</summary><p>개구부 0.90 / 1.08㎡ ÷ 설정 생산성, 배관 10.5 m ÷ 6 m/일, 전기팀은 제어반 1일과 배선 0.85 / 0.90 m ÷ 1 m/일입니다. 반올림 대신 작업별 일수를 올림합니다. 용접·보온·검사 등 추가 소요는 별도 배관 추가시간으로 둡니다. 접합 개수나 보온 두께 변경만으로 추가시간이 자동 산정되지는 않습니다.</p><p>반입구와 설비 작업의 동시 진행 또는 사전 시공은 구역 분리, 분진·화기 통제, 반입 동선과 생산팀 승인 여부에 따라 달라집니다. 철거·보강 공법과 조달 기간은 미확정입니다. 정지 준비와 재가동 확인 시간은 현장에서 확정해야 합니다.</p></details></section>
+<section id="price" class="block"><div class="eyebrow">03　 /　 Cost sensitivity</div><h2>1,473원 차이로 판단할 수 있는 범위</h2>
+<div class="pair"><div><p>기본 조건에서 배관 설치·용접·보온은 T25 소계의 97.2%입니다. 두 안에 같은 양을 적용하므로 공통 단가가 바뀌어도 차액은 그대로입니다. <a href="cost.html#measure">기준 산출서와 단가 출처 ↗</a></p><div id="priceRows"></div></div>
+<div><div class="controlsGrid" id="priceControls"></div><p class="hint">강관 설치 단가만 원단가 대비 조정하고 금액을 행별로 반올림합니다. 재료·철거·보강·이설 등 미산정 항목의 예상 차액은 T50에서 T25를 뺀 값입니다. 음수는 T50이 더 저렴한 경우입니다.</p></div></div>
+<div id="econ"></div><p class="hint">정지 부담은 시간당 미회수 기여이익을 가정해 정지시간과 곱한 값입니다. 회복 생산·재고·다른 라인 대체 여부가 확인되지 않아 기본값은 0원으로 두었습니다. 실제 공사비, 매출 손실과 절감 실적은 미확인입니다.</p></section>
+<section id="access" class="block"><div class="eyebrow">04　 /　 Logistics &amp; maintenance</div><h2>장비를 포장한 채로 들여올 수 있을까?</h2>
+<div class="pair"><div><div id="gate"></div><p class="hint">상부에서 본 M-01의 문 통과 폭을 계산합니다. 일정한 각도로 중앙을 직진하는 모형이며 지게차 회전 궤적, 인양구·받침대와 주변 장애물은 별도 검토합니다.</p></div>
+<div><div id="shippingControls" class="controlsGrid"></div><div id="gaps"></div></div></div>
+<details><summary>요구 여유와 산출 기준</summary><p>장비 3,000 × 4,400 × 2,800 mm에 평면 포장 두께를 양쪽과 앞뒤에 더합니다. 투영폭은 폭 × cos(각도) + 길이 × sin(각도)를 mm 단위로 올린 값입니다. 문폭에서 투영폭을 빼고 반으로 나눈 뒤 요구치 200 mm를 뺍니다. 높이는 3,600 mm에서 받침과 포장을 포함한 총높이를 뺍니다. 별도 상부 작업 여유는 아직 반영하지 않았습니다.</p><p>보 아래 100 mm, 설비 위 1,200 mm, 제어반 반대편 1,000 mm와 입력한 정비 폭을 요구값으로 둡니다. 반대편은 바닥 끝까지의 폭입니다. 모든 치수는 모의 기준이며 0 mm는 여유가 소진된 경계입니다. 보온은 수치에만 반영합니다.</p></details></section>
+<section class="block" id="revit"><div class="eyebrow">05　 /　 Revit 2026　·　모델 검토 기록</div>
+<h2>배관을 내린 뒤 다시 확인한 두 곳</h2><p>초기안 R00과 수정안 T25를 같은 방향에서 비교합니다. 아래는 두 모델을 열어 별도로 추출한 뷰입니다. 위 계산기에서 조건을 바꿔도 원본 형상은 유지됩니다.</p>
+<details id="film"><summary>32초 영상으로 보기　·　보와 배관, 제어반 이동 전후</summary><video controls playsinline preload="none" poster="rv-T25-plant.png" src="revit-review.mp4" aria-label="가상 조립동 Revit 초기안과 수정안 비교 영상"></video><p class="hint">두 모델에서 추출한 뷰를 순서대로 편집한 무음 영상입니다. <a href="revit-review.mp4">영상 새 화면에서 보기 ↗</a></p></details>
+<div id="viewChoices"><button data-view="beam">01　보와 배관</button><button data-view="round">02　관 단면</button><button data-view="panel">03　제어반 평면</button><button data-view="plant">04　정비 구간</button></div>
+<div id="replay"></div>
+<div class="process"><div><b>01　가져오기 오류 확인</b>최초 IFC에서 단면 기준점이 생략돼 형상이 누락됐습니다. 단면 원점과 방향을 명시한 사본을 만들었습니다.</div><div><b>02　부재 연결</b>같은 유형으로 표시된 보·기둥 54건을 IFC 고유 식별자로 구분했습니다. Revit ID는 각 모델 안에서만 사용했습니다.</div><div><b>03　저장 후 재확인</b>6안 × 19개 부재의 외곽좌표 684개를 대조했습니다. 새 상세 뷰는 R00·T25에서 부재 38건을 다시 확인해 뽑았습니다.</div></div>
+<p class="hint">김서준은 비교할 문제와 검토 범위를 정했습니다. Codex가 가상 모델과 프로그램을 만들고 Revit API로 뷰 추출과 좌표 대조를 수행했습니다. 화면은 자동화로 생성한 검토 기록입니다.</p>
+<div class="jump"><a href="revit-check.csv" download>좌표 114행 ↓</a><a href="DatumGuard-R00.ifc" download>R00 IFC ↓</a><a href="DatumGuard-T25.ifc" download>T25 IFC ↓</a><a href="cost.html">변경 물량과 단가 ↗</a></div></section>
+<section class="block" id="references"><div class="eyebrow">06　 /　 현장 검토 전제</div><h2>실제 공장에서는 무엇을 확인할까?</h2>
+<p>공개 사례에서 검토 항목을 골랐습니다. 해당 기업의 배치·정지시간·비용을 조립동에 대입하지 않았습니다. 아래 자료와 승인은 아직 확보하지 않았습니다.</p>
+<div class="refs">
+<div><a href="https://newsroom.posco.com/kr/포스코-포항-4고로-3차-개수-마치고-조업-재개/">포스코 포항 4고로 ↗</a><p>총공사 16개월 중 쇳물 생산 중단은 4개월이었습니다. 생산팀에 정지 가능 시간대와 재가동 허용 조건을 요청합니다.</p></div>
+<div><a href="https://www.hyundaimotorgroup.com/ko/news/CONT0000000000161437">기아 광명 EVO Plant ↗</a><p>차체 공정에 무인 지게차를 도입한 사례입니다. 물류팀에 무인 운반 경로와 장비 반입 시간표를 겹쳐 보도록 요청합니다.</p></div>
+<div><a href="https://haascnc.com/pre-install-guide/vf-2">Haas VF-2 설치 지침 ↗</a><p>기초, 제어함 주변 공간과 부품 인출 조건을 다룹니다. 실제 도입 장비의 반입도, 중량·기초 반력, 정비 공간도와 진동 조건을 공급사·구조팀에 확인합니다.</p></div>
+<div><a href="https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&amp;efYd=20260302&amp;joAllCheck=Y&amp;lsiSeq=273603#page=25">산업안전보건기준에 관한 규칙 ↗</a><p>제38·89·92조의 적용 범위를 현장 담당자와 확인합니다. 해당 작업계획과 운전정지·기동 방지, 재가동 전 인원·방호 확인을 일정 확정 전 검토합니다.</p></div></div></section>
+</main><footer><a href="../#datum">김서준　/　DatumGuard 사례로 돌아가기 ↗</a></footer></body></html>

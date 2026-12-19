@@ -5,7 +5,7 @@ const notes = {
   role:'신암초 설계과제를 비교 대상으로 골랐습니다. 간섭 목록에서 부재 번호를 눌러 Revit 수정 전후 형상을 확인하도록 검토 범위를 정했습니다.',
   ai:'Codex가 부재 추출과 3D 화면을 구현했습니다. Revit은 겹친 부피를 계산하고, 분류 모델은 각도가 가장 비슷한 과거 사례의 조치를 제안합니다.',
   result:'같은 벽의 사례를 모두 빼면 경로 변경 4건을 전부 놓칩니다. 모델과 각도 규칙이 충돌하는 배관은 단면과 연결 부속을 확인할 대상으로 남깁니다.',
-  actions:`<a class="primary" href="factory/cost.html">공장 6안 · 실단가 산출서 ↗</a><a class="line" href="factory/compare.html">기초 4안 · 모의 공정 ↗</a><a class="line" href="factory/compare.html#film">23초 공장 시연 ↗</a><a class="line" href="factory/field.html">보온 여유 · Revit 검증 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
+  actions:`<a class="primary" href="factory/operations.html">공사비와 생산 중단 비교 ↗</a><a class="line" href="factory/operations.html#revit">Revit 변경 전후 ↗</a><a class="line" href="factory/cost.html">6안 물량·단가 ↗</a><a class="line" href="factory/field.html">보온 여유 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
   question:'배관을 옮길지, 벽 관통부를 검토할지',
   process:[
    ['자료와 조건','같은 벽을 지나는 42번 공급관과 벽을 따라가는 53번 환수관을 골랐습니다. 겹침 표시만 보면 두 경우를 구분하기 어렵습니다.'],

@@ -4,7 +4,7 @@
 <meta name="description" content="가상 공장 설계 6개 안의 IFC 좌표에서 물량을 구하고 국토교통부 표준시장단가와 창원시 전기 설계내역서를 대조합니다.">
 <link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="cost.css">
 <script defer src="options-geometry.js"></script><script defer src="probes.js"></script><script defer src="cost-model.js"></script><script defer src="cost.js"></script></head>
-<body><header><a class="brand" href="../#datum">←　DatumGuard</a><nav><a href="#compare">6안 비교</a><a href="#measure">산출서</a><a href="#sources">단가 원문</a><a href="../Seojun-Kim.pdf">제출용 PDF ↗</a></nav></header>
+<body><header><a class="brand" href="../#datum">←　DatumGuard</a><nav><a href="operations.html">정지시간 비교 ↗</a><a href="#compare">6안 비교</a><a href="#measure">산출서</a><a href="#sources">단가 원문</a><a href="../Seojun-Kim.pdf">제출용 PDF ↗</a></nav></header>
 <main><div class="title"><div><div class="eyebrow">Industrial study　 /　 03　　 김서준</div><h1>공장 도면에서 공사비까지</h1></div>
 <p>보온재를 25 mm 감싸면 두 대안의 최소 여유는 같습니다. 개구부를 덜 넓히는 T25는 병행 작업이 하루 짧습니다. 공개 단가를 적용한 항목에서는 금액이 얼마나 달라질까요?</p></div>
 <div class="scope"><span>18 × 12 m 가상 조립동　 /　2026년 하반기 표준시장단가와 창원시 설계 사례 적용</span><a href="#limits">별도 견적 범위 ↓</a></div>
@@ -24,7 +24,7 @@
 <p>최소 잔여는 문 한쪽, 보 아래, 설비 위, 제어반 양쪽에서 각각의 요구 여유를 빼고 가장 작은 값을 택했습니다. 음수는 기준 미달입니다. 안을 선택하면 아래 산출서가 바뀝니다.</p>
 <div class="wrap" id="options"></div>
 <p class="note">장비 폭 3,000 mm, 반입구 편측 200 mm, 보 이격 100 mm, 설비 위 1,200 mm, 제어반 양쪽 각 1,000 mm 가정. R00은 기존 상태입니다. 일정은 개구부 0.5㎡/일, 관 6m/일, 제어반 1일과 배선 1m/일을 가정한 기존 3팀 병행 모형입니다. 보온·접합 작업 추가 일수와 생산 중단은 제외했습니다.</p>
-<div class="bar"><a href="field.html">단면과 보온 여유 검토 ↗</a><a href="compare.html#time">기존 가상 단가·공정 실험 ↗</a></div></section>
+<p>작업일은 도면 검토부터 인계까지의 모의 공정입니다. 설비를 멈춰야 하는 시간은 <a href="operations.html#schedule">운영 조건별 공정표</a>에서 따로 계산합니다.</p><div class="bar"><a href="operations.html#revit">Revit 변경 전후 ↗</a><a href="field.html">단면과 보온 여유 검토 ↗</a><a href="compare.html#time">기존 가상 단가·공정 실험 ↗</a></div></section>
 <section class="band" id="measure"><div class="eyebrow">02　 /　 Quantity takeoff</div><h2 id="which"></h2>
 <p id="derive"></p><div class="wrap" id="lines"></div>
 <p class="note">원 단위로 각 행을 반올림한 후 합산했습니다. 코드 링크에서 단가집 또는 설계내역서의 해당 쪽을 확인할 수 있습니다. 기존 가상 단가 실험 금액과 합산하지 않습니다.</p>

@@ -81,3 +81,38 @@ test("published case studies keep the industrial mockup separate from school evi
   assert.doesNotMatch(resume+content,/사용자 최종 확인|승인 전 공개|상장 미대조|수상 표현은|직접 설계하고 구현했습니다/);
   assert.match(resume,/AI를 활용/);
 });
+
+test("factory geometry and scope drive quantity, price and timeline independently", async () => {
+  const { runInNewContext } = await import("node:vm");
+  const here = (file) => readFile(new URL("../out/factory/" + file, import.meta.url), "utf8");
+  const sandbox = {window:{}};
+  runInNewContext(await here('options-geometry.js'), sandbox);
+  runInNewContext(await here('study.js'), sandbox);
+  const {DGStudy:s,window:{DG_BOXES:data}}=sandbox;
+  const result=s.compare(data);
+  const flat=arr=>JSON.parse(JSON.stringify(arr));
+  assert.deepEqual(flat(result.map(r=>r.slots)),[[3200,-50,1450,600,1500],[3600,150,1250,1200,900],[3400,100,1300,1000,1100],[3500,125,1275,1050,1050]]);
+  assert.deepEqual(flat(result.map(r=>[r.total,r.parallel,r.serial,r.min])),[[0,0,0,-400],[198,5,10,-100],[158,4,8,0],[177,5,9,25]]);
+  assert.deepEqual(flat(result.map(r=>r.qty)),[[0,0,0,0],[1.44,10.5,1,1.2],[0.72,10.5,1,0.8],[1.08,10.5,1,0.9]]);
+  assert.equal(s.compare(data,{...s.defaults,top:130}).some(r=>r.pass),false);
+  assert.equal(s.compare(data,{...s.defaults,gateCost:100})[3].total,231);
+  assert.equal(s.compare(data,{...s.defaults,gateRate:0.25})[3].parallel,7);
+  for(const r of result){
+    assert.equal(Object.keys(data[r.key]).length,19);
+    assert.match(await here("DatumGuard-"+r.key+".ifc"),/END-ISO-10303-21/);
+    for (const mode of ['parallel','serial']){
+      const jobs=s.timeline(r,mode);
+      assert.equal(jobs[4][1],jobs[3][1]+jobs[3][2]);
+      assert.equal(jobs[5][1],Math.max(...jobs.slice(0,5).map(t=>t[1]+t[2])));
+      assert.equal(jobs[5][1]+jobs[5][2],r[mode]);
+    }
+  }
+  const coords=(await here('options-coordinates.csv')).trim().split(/\r?\n/).slice(1);
+  assert.equal(coords.length,76);
+  for(const row of coords){
+    const [key,tag,...values]=row.split(',');
+    assert.deepEqual(flat(data[key][tag]),values.map(Number));
+  }
+  const home=await readFile(new URL("../out/index.html",import.meta.url),"utf8");
+  assert.match(home,/href="factory\/compare.html"/);
+});

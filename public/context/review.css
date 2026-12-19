@@ -128,3 +128,7 @@ dl{font-size:12px}
 #result strong{font-weight:690}
 @media(max-width:620px){.spec{display:none}.heading h1{margin-top:0}.heading p{max-width:34em}.source{line-height:1.25;padding:4px 0 7px}}
 @media(prefers-reduced-motion:reduce){.picture polygon,#tabs button,.steps button,.options button{transition:none}}
+
+.comment{display:block;font-weight:600;font-size:14px;margin-top:14px}
+.comment textarea{width:100%;margin-top:6px;padding:10px;border:1px solid #acb2af;font:inherit;font-weight:430;resize:vertical;min-height:64px;box-sizing:border-box}
+.line.actions{display:flex;gap:6px 13px;flex-wrap:wrap}

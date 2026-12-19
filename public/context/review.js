@@ -32,7 +32,22 @@ function step(delta){
   const i=hall.findIndex(d=>d.id===current);
   choose(hall[(i+delta+hall.length)%hall.length].id);
 }
+const notes=new Map();
+ el('memo').oninput=()=>{
+   if(el('memo').value.trim())notes.set(current,el('memo').value);else notes.delete(current);
+   el('export').disabled=!(answers.size||notes.size);
+   el('clear').disabled=!(answers.size||shown.size||notes.size)
+ };
+ el('export').onclick=()=>{
+   const result={title:'Context-BIM · 방문자 연습 기록',scope:'11개 후보와 발표 시연 기록의 비교. 실측 정답과의 일치율이 아님.',items:hall.filter(d=>answers.has(d.id)||notes.has(d.id)).map(d=>({
+    id:d.id,decision:stateLabel[answers.get(d.id)]||'판단 전',memo:notes.get(d.id)||'',reference:stateLabel[d.state],excerpt:koreanReasons[d.id]
+   }))};
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+   link.download='Context-BIM-review.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+ };
 function showReview(){
+  el('memo').value=notes.get(current)||'';el('export').disabled=!(answers.size||notes.size);
   const d=byId(current), choice=answers.get(current);
   const preview=shown.has(current);
   const result=el('result');
@@ -52,7 +67,7 @@ function showReview(){
     result.append(show);
   }
   el('progress').textContent='연습 '+ answers.size+' / '+hall.length;
-  el('clear').disabled=!answers.size&&!shown.size;
+  el('clear').disabled=!answers.size&&!shown.size&&!notes.size;
   all('[data-id]').forEach(b=>{
     const choice=answers.get(b.dataset.id);
     b.classList.toggle('done',!!choice);
@@ -119,7 +134,7 @@ for(const d of hall){
 el('prev').onclick=()=>step(-1);
 el('next').onclick=()=>step(1);
 el('group').onclick=()=>{group=!group;draw()};
-el('clear').onclick=()=>{answers.clear();shown.clear();showReview()};
+el('clear').onclick=()=>{answers.clear();shown.clear();notes.clear();showReview()};
 all('[data-choice]').forEach(b=>b.onclick=()=>{answers.set(current,b.dataset.choice);showReview()});
 all('[data-photo]').forEach(b=>b.onclick=()=>openZoom(b.dataset.photo));
 all('[data-view]').forEach(b=>b.onclick=()=>modelToggle(b.dataset.view));
@@ -127,7 +142,7 @@ el('beforeAfter').onclick=()=>openZoom('model',true);
 el('close').onclick=()=>mag.close();
 mag.addEventListener('click',e=>{if(e.target===mag)mag.close()});
 document.addEventListener('keydown',e=>{
-  if(mag.open||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(mag.open||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.matches('textarea,input'))return;
   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
   step(e.key==='ArrowLeft'?-1:1);
   if(document.activeElement.matches('[data-id]'))document.querySelector('[data-id="'+current+'"]').focus();

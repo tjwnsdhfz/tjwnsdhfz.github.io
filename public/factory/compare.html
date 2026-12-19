@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조립동 설계 대안 비교 · DatumGuard | 김서준</title>
+<meta name="description" content="가상 조립동의 IFC 4개를 이용한 공간, 변경 물량, 모의 공사비 및 작업일 비교. 설계 조건과 단가를 바꿔 대안을 확인합니다.">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css">
+<script defer src="options-geometry.js"></script><script defer src="study.js"></script><script defer src="compare.js"></script>
+</head>
+<body>
+<header><a class="brand" href="../#datum">←　DatumGuard</a><nav><a href="#space">공간</a><a href="#cost">물량·비용</a><a href="#time">공정</a><a href="#data">자료 ↓</a></nav></header>
+<main>
+<div class="title"><div><div class="eyebrow">Manufacturing　 /　 가상 조립동　18 × 12 m</div><h1>조립동 설계안 비교</h1></div>
+<p>설비를 정비할 통로를 넓히면 반대편이 좁아집니다. 같은 도면에서 네 가지 배치를 검토하고, 여유 공간을 더 확보하는 데 필요한 비용과 작업일을 계산했습니다.</p></div>
+<div class="scope"><span>AI로 만든 가상 모델 · 변경분만 계산했습니다. 단가와 작업 속도는 실험용 가정이며 실제 견적이나 현장 성과와 구분합니다.</span><a href="#film" id="watch">▷　23초 시연 보기</a></div>
+<noscript>JavaScript를 켜면 비교표와 계산기를 사용할 수 있습니다.</noscript>
+<section id="space" class="work">
+<div class="view">
+ <div class="controls" id="plans"></div>
+ <figure><img src="R03.svg" width="1600" height="1140" id="axon" alt="조립동 균형안 축측도"><figcaption id="cap"></figcaption></figure>
+ <div class="views" id="locations"><button data-loc="0">A　반입구</button><button data-loc="1">B　배관 단면</button><button data-loc="2">C　제어반 평면</button></div>
+ <div id="cut"></div><p id="trade"></p>
+</div>
+<div class="matrix">
+ <div class="eyebrow">01　/　Space &amp; decision</div><h2>공간을 얼마나 남길까?</h2><div id="oneLine"></div>
+ <div id="spaces"></div><p class="note">단위 mm · 밑줄은 입력 기준 미달. 한쪽 여유는 장비를 반입구 중앙에 둔 경우입니다. 반대쪽은 제어반부터 바닥 외곽선까지의 거리입니다.</p>
+ <div id="choice" aria-live="polite"></div>
+ <div class="bar"><button class="primary" id="edit">가정값 변경 ↓</button><button id="reset">기본값 복원 ↺</button><a href="#cost">산출 근거 ↓</a></div>
+</div>
+</section>
+<details id="inputs">
+<summary>검토 기준 · 단가 · 작업 속도 조정</summary>
+<p>모든 안에 같은 조건을 적용합니다. 대안의 형상은 고정하고 목표값과 산출 조건만 바꿉니다. 입력은 이 탭에서만 유지됩니다.</p>
+<div id="fields"></div>
+<div class="bar"><button id="show" class="primary">비교표로 이동 ↑</button><button id="tight">예시　보 이격 130 mm</button><button id="resetMore">기본값 복원 ↺</button></div>
+</details>
+<p role="status" id="status"></p>
+<details id="film"><summary>23초 시연 보기　/　네 가지 안의 검토 과정</summary>
+ <video preload="none" controls playsinline poster="walkthrough.webp" aria-label="가상 공장 대안 비교 무음 시연"><source src="walkthrough.mp4" type="video/mp4"></video>
+ <p>화면 시연 · 가상 모델에서 제어반의 양쪽 폭을 비교하고, 설계 조건과 공정 방식에 따른 변경비 및 작업일을 확인합니다. <a href="walkthrough.mp4" download>MP4 저장 ↓</a></p></details>
+<section id="cost" class="chapter">
+<div><div class="eyebrow">02　/　Quantities &amp; cost</div><h2>무엇을 얼마나 <br>바꿔야 할까?</h2>
+<p>이미 배치된 설비와 부재를 초기안에서 옮기는 상황입니다. 변경 공사의 직접비를 가상 복합단가로 계산합니다.</p>
+<p class="note">철거·폐기, 구조 보강, 연결 부속, 지지대, 생산 중단, 간접비, 예비비와 부가세는 제외했습니다. 실제 발주에는 별도 설계와 견적이 필요합니다.</p></div>
+<div><div id="money"></div><p id="math"></p>
+<details><summary>물량 산출식과 범위</summary>
+<p>① 개구부 증가 면적 = 유효폭 증가분 × 높이 3.6 m. 개구 위치는 유지합니다.</p>
+<p>② 보 아래의 10.5 m 직선 배관을 통째로 재설치합니다. 이설 길이만 산입하며 순증 배관은 0 m입니다. 이설 높이에 따른 난이도는 동일하게 두었습니다.</p>
+<p>③ 제어반은 옮긴 거리와 무관하게 1대입니다. 급전 지점이 설비 쪽에 고정된 직선 경로를 가정해 각 회선에 이동 거리만큼 배선을 연장합니다. 기존 케이블 여유와 실제 경로는 확인하지 않았습니다.</p>
+<p>④ 복합단가에 해당 작업의 자재·인건·장비 투입을 포함한다고 놓고 물량을 곱합니다. 준비와 인계는 공정에만 반영합니다. 금액은 만원으로 표시하고 원 단위까지 계산합니다.</p></details></div>
+</section>
+<section id="time" class="chapter">
+<div><div class="eyebrow">03　/　Schedule</div><h2>어떤 작업이 <br>완료일을 정할까?</h2><p>도면 검토 후 개구부·배관·전기 작업을 시작합니다. 전기팀은 제어반 이전 후 배선합니다. 모든 공종이 끝나야 확인과 인계가 가능합니다.</p>
+<p class="note">생산성으로 나눈 기간을 공종별로 올림합니다. 각 팀이 독립적으로 작업하는 경우와 한 구역에서 차례로 작업하는 경우를 나눴습니다. 휴일·자재 조달과 가동 중단 대기시간은 제외합니다.</p></div>
+<div><div class="controls" id="modes"><button data-mode="parallel">3팀 병행</button><button data-mode="serial">구역별 순차</button></div>
+<div id="schedule"></div><div id="bars"></div><p id="path"></p></div>
+</section>
+<section id="data" class="chapter"><div><div class="eyebrow">04　/　Files</div><h2>계산을 다시 확인하려면</h2>
+<p>Codex로 네 가지 모의 IFC 모델과 계산 코드를 만들었습니다. IfcOpenShell로 각 파일을 다시 읽어 부재 19개의 바깥 좌표를 추출했습니다. 이 도구는 정해진 위치의 직교 부재만 비교합니다.</p></div>
+<div><h3>입력과 결과</h3><div class="bar"><button id="save" class="primary">현재 비교표 CSV ↓</button><button id="print">검토서 인쇄 / PDF ↗</button><a href="options-coordinates.csv" download>부재 76행 CSV ↓</a></div>
+<div id="files"></div>
+<p class="note">실제 현장에서는 반입 장비의 회전 경로, 단열재와 지지대, 상부 부품을 꺼낼 높이, 제어반 문 개폐와 배선 경로를 먼저 확인해야 합니다. 여기서 기준 충족은 지정한 다섯 치수에 한정합니다.</p>
+<div class="bar"><a href="./#records">기존안 설계 질의서 ↗</a><a href="../review/#compare">배관 AI 분류 실험 ↗</a><a href="../#works">전체 프로젝트 ↗</a></div></div></section>
+</main>
+<footer>김서준　 /　 Architecture &amp; AI　 ·　 산업시설 모의 검토</footer>
+</body></html>

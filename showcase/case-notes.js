@@ -5,7 +5,7 @@ const notes = {
   role:'신암초 설계과제를 비교 대상으로 골랐습니다. 간섭 목록에서 부재 번호를 눌러 Revit 수정 전후 형상을 확인하도록 검토 범위를 정했습니다.',
   ai:'Codex가 부재 추출과 3D 화면을 구현했습니다. Revit은 겹친 부피를 계산하고, 분류 모델은 각도가 가장 비슷한 과거 사례의 조치를 제안합니다.',
   result:'같은 벽의 사례를 모두 빼면 경로 변경 4건을 전부 놓칩니다. 모델과 각도 규칙이 충돌하는 배관은 단면과 연결 부속을 확인할 대상으로 남깁니다.',
-  actions:`<a class="primary" href="factory/">가상 공장 적용 사례 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
+  actions:`<a class="primary" href="factory/compare.html">공장 설계 4안 비교 ↗</a><a class="line" href="factory/compare.html#film">23초 공장 시연 ↗</a><a class="line" href="factory/">조립동 초기 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
   question:'배관을 옮길지, 벽 관통부를 검토할지',
   process:[
    ['자료와 조건','같은 벽을 지나는 42번 공급관과 벽을 따라가는 53번 환수관을 골랐습니다. 겹침 표시만 보면 두 경우를 구분하기 어렵습니다.'],
@@ -56,6 +56,6 @@ export function method(w){
  <ol>${n.process.map(([t,p],i)=>`<li><h3>0${i+1}　${t}</h3><p>${p}</p></li>`).join('')}</ol>${n.end}</section>`;
 }
 export const factory=`<section class="factorySpot split"><div><div class="label">DatumGuard　/　가상 산업시설</div><h2>장비가 들어온 뒤에도<br>정비할 수 있을까?</h2>
- <p>18 × 12 m 조립동의 출입구 폭을 400 mm 넓히고 배관을 200 mm 내렸습니다. 제어반을 옮기면 정비 공간은 600 mm에서 1,200 mm로 늘어납니다.</p>
+ <p>정비 폭을 1,200 mm로 넓힌 R01은 반대편이 900 mm로 줄어듭니다. R03은 양쪽에 1,050 mm를 남깁니다. 최소 변경안 R02에서 균형안 R03으로 바꾸는 데 드는 추가 직접비는 가정 단가 기준 19만원, 3팀 병행 시 추가 작업은 하루입니다.</p>
  <p class="note">Codex로 만든 별도의 모의 설계입니다. 수치와 목표 간격은 연습용 가정이며, 실제 공장 시공이나 안전 검증은 포함하지 않습니다.</p>
- <a href="factory/" class="primary">세 가지 변경안 비교 ↗</a></div><a href="factory/"><img loading="lazy" src="factory/preview.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 수정안"></a></section>`;
+ <a href="factory/compare.html" class="primary">공간·물량·공사비·공정 비교 ↗</a></div><a href="factory/compare.html"><img loading="lazy" src="factory/R03.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 균형안"></a></section>`;

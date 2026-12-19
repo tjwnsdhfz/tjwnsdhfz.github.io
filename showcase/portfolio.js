@@ -8,7 +8,7 @@ import { detail, shift, testScope, choose, predict, benchmark, monthGrid } from 
 const email="thatsceo@naver.com";
 const pdf=out('Seojun-Kim.pdf','포트폴리오 PDF');
 const contact=`<a href="mailto:${email}">${email} ↗</a>`;
-const picture=(w,first=false)=>`<picture><source media="(max-width:760px)" srcset="assets/${w.id}-sm.webp"><img src="assets/${w.id}.webp" alt="${w.media}" width="2120" height="1342" draggable="false" fetchpriority="${first?'high':'low'}" ${first?'':'loading="lazy"'}></picture>`;
+const picture=(w,first=false)=>`<picture><source media="(max-width:760px)" srcset="assets/${w.id==='datum'?'assembly':w.id}-sm.webp"><img src="assets/${w.id==='datum'?'assembly':w.id}.webp" alt="${w.media}" width="2120" height="1342" draggable="false" fetchpriority="${first?'high':'low'}" ${first?'':'loading="lazy"'}></picture>`;
 const icons={
   up:'M4 20 20 4M5 4h15v15',right:'M3 12h18m-8-8 8 8-8 8',left:'M21 12H3m8-8-8 8 8 8',down:'M12 2v19m-8-8 8 8 8-8',
   pdf:'M12 2v14M6 10l6 6 6-6M3 17v4h18v-4',cube:'M12 1 22 7v10l-10 6-10-6V7zM2 7l10 6 10-6M12 13v10M7 4l10 6'
@@ -26,12 +26,12 @@ const dialogs=`<dialog id="mobile" aria-label="메뉴"><div class="spread"><b>Se
 <dialog id="zoom" aria-label="이미지 크게 보기"><div class="spread"><span id="caption"></span><button data-close>닫기 ×</button></div><img alt=""></dialog>`;
 const foot=`<footer id="foot"><div><div class="label">Contact　 /　 김서준</div>${contact}</div><div class="links"><a href="#works">프로젝트</a><a href="#about">소개와 경력</a><a href="#awards">수상 내역</a>${out('https://github.com/tjwnsdhfz','GitHub')}${pdf}<button data-top aria-label="맨 위로">${icon('up')}</button></div></footer>`;
 const coverNotes=[
- ['신암초 설계과제','배관과 벽의 겹침','6.70','mm','배관 단면 확인','datum','배관 개념 렌더링'],
+ ['가상 조립동 R03','제어반 양쪽에 각각 확보한 폭','1,050','mm','공장 검토 사례','datum','R03 좌표 기반 3D 모형 · 설비 상세는 설명용'],
  ['한국과학기술회관 2관','탐지 후보 11개 중 채택','3','구간','입면 경계 비교','context','외장재 개념 렌더링'],
  ['국내 한 세대 · 2017. 04','일평균 방식의 오차가 더 작음','220','원','15일 예측 비교','hillu','가상 단지 실행 화면']
 ];
-const firstLink=(i)=>['factory/','context/index.html','#forecast'][i];
-const firstAction=(i)=>['가상 공장 검토','11개 후보 검토','15일 예측 비교'][i];
+const firstLink=(i)=>['factory/compare.html','context/index.html','#forecast'][i];
+const firstAction=(i)=>['공간·비용·공정 비교','11개 후보 검토','15일 예측 비교'][i];
 function feature(i){
  const [site,caption,value,unit,act,key,media]=coverNotes[i];
  return `<a class="callout" href="#${key}" aria-label="${works[i].title} ${act}">
@@ -41,7 +41,7 @@ function feature(i){
 }
 function intro(i){
  const [title,line,explanation,cta,href]=[
-  ['도면을 읽고<br>AI의 판단을 검토합니다.','같은 벽에서 왜 한 배관만 옮겼을까요?','두 배관의 단면을 열어 AI가 놓친 차이를 설계 기록과 비교합니다.','가상 공장 검토','factory/'],
+  ['도면을 읽고<br>설계 대안을 비교합니다.','제어반을 옮기면 반대편에는 얼마가 남을까요?','AI로 만든 가상 조립동 4개 안의 공간과 공사비, 작업일을 비교합니다.','공장 대안 비교','factory/compare.html'],
   ['사진에서 찾은 창을<br>도면과 대조합니다.','유리에 비친 창도 건물의 창일까요?','설계자가 AI의 제안을 보고 반영할 경계를 정하도록 검토 절차를 기획했습니다.','입면 검토 보기','#context'],
   ['한 달의 전기요금을<br>보름 만에 예측합니다.','AI는 단순한 일평균 계산보다 얼마나 정확할까요?','팀장으로 예산과 요금 기준을 기획하고, 후속 실험에서 두 예측을 비교했습니다.','15일 예측 비교','#forecast']
  ][i];
@@ -59,7 +59,7 @@ function hero(n=0){
  </div>
  <div class="feature" aria-live="polite" aria-atomic="true">${feature(n)}</div>
  <div class="pager"><span id="page">${works[n].no} <i></i> 03</span><button aria-label="이전 표지" data-step="-1">${icon('left')}</button><button aria-label="다음 표지" data-step="1">${icon('right')}</button></div>
- <div class="rail">${works.map((w,i)=>`<button data-index="${i}" aria-label="${w.title} 표지 보기" aria-pressed="${n===i}"><img width="95" height="58" src="assets/${w.id}-thumb.webp" alt=""><span><small>${w.no}　 ${w.tag}</small><b>${w.title}</b></span></button>`).join('')}
+ <div class="rail">${works.map((w,i)=>`<button data-index="${i}" aria-label="${w.title} 표지 보기" aria-pressed="${n===i}"><img width="95" height="58" src="assets/${w.id==='datum'?'assembly':w.id}-thumb.webp" alt=""><span><small>${w.no}　 ${w.tag}</small><b>${w.title}</b></span></button>`).join('')}
  <a href="#works">전체 작업 ${icon('down')}</a></div></section>`;
 }
 function index(own=false){
@@ -71,10 +71,10 @@ function index(own=false){
  <p>검토할 질문과 비교할 자료를 정하는 일을 맡았습니다. 코드와 시연은 Codex로 구현했고, 결과를 확인할 수 있도록 원본 치수와 변경 이력을 함께 표시했습니다.</p>
  <div class="links">${pdf}<a href="#awards">수상 내역　↗</a></div></div></div>`}
  <div class="spread sectionTitle">${own?'<h1>Selected work</h1>':'<h2>Selected work</h2>'}<span>01 — 03</span></div>
- ${works.map((w,i)=>`<article class="workrow"><figure><a class="thumb exhibit x${i}" href="${i===0?'factory/':'#'+w.id}" aria-label="${w.title} ${i===0?'가상 공장 검토':'프로젝트 보기'}"><img loading="lazy" alt="${['가상 공장의 반입구, 배관과 제어반 배치','유리 구간을 표시한 입면 시연 모델','국내 단지 7개월의 예측 오차 비교'][i]}" src="${['factory/preview.svg','context/model.png','assets/months.svg'][i]}"></a><figcaption>${['신암초 설계 검토에서 확장한 가상 조립동 · Codex 모의 실험','한국과학기술회관 2관 · 입면 모델 시연','국내 단지 월별 요금 환산 오차 · 매월 15일 기준'][i]}</figcaption></figure>
+ ${works.map((w,i)=>`<article class="workrow"><figure><a class="thumb exhibit x${i}" href="${i===0?'factory/compare.html':'#'+w.id}" aria-label="${w.title} ${i===0?'가상 공장 검토':'프로젝트 보기'}"><img loading="lazy" alt="${['가상 공장의 반입구, 배관과 제어반 배치','유리 구간을 표시한 입면 시연 모델','국내 단지 7개월의 예측 오차 비교'][i]}" src="${['factory/R03.svg','context/model.png','assets/months.svg'][i]}"></a><figcaption>${['가상 조립동 R03 · AI로 만든 설계안과 변경 물량 비교','한국과학기술회관 2관 · 입면 모델 시연','국내 단지 월별 요금 환산 오차 · 매월 15일 기준'][i]}</figcaption></figure>
  <div><span class="label">${w.no}　/　${w.tag}</span><h2><a href="#${w.id}">${w.title} ${icon('up')}</a></h2><p>${i===0?"배관 간섭부터 가상 공장의 장비 반입까지 검토합니다.":w.short}</p>
- <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["과거 배관 조치 분류 · 설계 변경 대조","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>결과</b><span>${['벽체가 달라지자 경로 변경 4건을 모두 놓침','시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건','국내 단지 7개월 중 4개월은 AI의 오차가 더 작음'][i]}</span></div>
- <div class="links"><a href="#${w.id}" class="line">사례 읽기　↗</a><a href="${firstLink(i)}" class="line">${firstAction(i)}　↗</a>${i!==1?out(w.demo,w.action,'line'):''}</div></div></article>`).join('')}
+ <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["과거 배관 조치 분류 · 설계 변경 대조","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>결과</b><span>${['학교 배관 73쌍 검토 · 가상 조립동 4안의 공간·물량·비용·공정 비교','시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건','국내 단지 7개월 중 4개월은 AI의 오차가 더 작음'][i]}</span></div>
+ <div class="links"><a href="#${w.id}" class="line">사례 읽기　↗</a><a href="${firstLink(i)}" class="line">${firstAction(i)}　↗</a>${i===0?'<a class="line" href="factory/">초기 검토　↗</a>':''}${i!==1?out(w.demo,w.action,'line'):''}</div></div></article>`).join('')}
  <div class="spread sectionTitle archive"><h2>Archive</h2><span>그 밖의 작업</span></div>
  <a class="more water" href="#water"><span>100 Days Without Rain</span><small>집수 계획과 물 수지 실험</small><b>↗</b></a>
  ${studies.map(([title,cat,desc,file,cap,repo],i)=>`<details data-study="${['kreia','greenmiles','modu-brain','baram-2026'][i]}" class="more"><summary><span>${title}</span><small>${cat}</small></summary><div class="duo"><div><p>${desc}</p>${repo?out('https://github.com/tjwnsdhfz/'+repo,'GitHub 저장소','line'):''}</div>${fig('projects/'+file,cap)}</div></details>`).join('')}
@@ -123,7 +123,7 @@ export function activate(){
   if(home){const h=el('.hero');h.ontouchstart=e=>{start=e.touches[0]};h.ontouchend=e=>{if(!start)return;const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)setSlide(slide+(dx<0?1:-1));start=null}}
   if(key==='datum'){shift(0);testScope(true);$('move').oninput=e=>shift(+e.target.value)}
   if(key==='context')choose('003');
-  if(key==='hillu'){predict();benchmark();monthGrid();$('month').onchange=predict;$('day').oninput=predict}
+  if(key==='hillu'){predict();benchmark();monthGrid();$('month').onchange=()=>{predict();monthGrid($('month').selectedOptions[0].dataset.source)};$('day').oninput=predict}
   if(mode==='water'){calculate();all('input').forEach(n=>n.oninput=()=>calculate());el('.reset').onclick=()=>{all('input').forEach(n=>n.value=n.defaultValue);calculate()}}
   if(w)slide=+w.no-1;
   const study=all('[data-study]').find(e=>e.dataset.study===hash);
@@ -149,7 +149,7 @@ export function activate(){
   if(v.cand)choose(v.cand);
   if(v.monthset)monthGrid(v.monthset);
   if(v.replay!==undefined){$('month').value=v.replay;$('day').value='15';predict();b.closest('tbody').querySelectorAll('tr').forEach(r=>r.classList.toggle('sel',r===b.closest('tr')));$('lab').scrollIntoView()}
-  if(v.reset!==undefined){$('month').value='0';$('day').value='15';predict()}
+  if(v.reset!==undefined){$('month').value='0';$('day').value='15';predict();monthGrid('HOUSE')}
   if(v.img){const im=el('#zoom img');im.src=v.img;im.alt=b.querySelector('img').alt;$('caption').textContent=im.alt;$('zoom').showModal()}
  });
  on(window,'keydown',e=>{if(el('.hero')&&!el('dialog[open]')&&scrollY<innerHeight*.75&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();setSlide(slide+(e.key==='ArrowRight'?1:-1))}});

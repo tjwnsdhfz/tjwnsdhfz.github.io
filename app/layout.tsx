@@ -8,7 +8,7 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const canonicalPath = `${basePath}/` || "/";
 
 const title = `${published.identity.name} | 제조시설 건축 · BIM 설계 검토 | Seojun Kim`;
-const description = "김서준의 건축·AI 포트폴리오. 가상 공장 설비 반입과 배관 간섭, 신암초 Revit 설계 변경, 사진 속 유리 경계와 주택 전기요금 예측을 비교합니다.";
+const description = "김서준의 건축·AI 포트폴리오. 가상 공장 네 가지 대안의 공간·물량·비용·공정과 배관 간섭, 신암초 Revit 설계 변경, 사진 속 유리 경계와 주택 전기요금 예측을 비교합니다.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),

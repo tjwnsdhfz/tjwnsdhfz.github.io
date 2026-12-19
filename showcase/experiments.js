@@ -53,7 +53,7 @@ function contextBody(){return lead('02','Photo review','같은 위치에 다른 
  `<div class="lab ctx"><div class="photo"><img src="context/facade.svg" alt="탐지 영역을 같은 비례로 옮긴 한국과학기술회관 2관 입면 도해"><svg viewBox="0 0 1206 1280" preserveAspectRatio="none" id="box"></svg></div>
  <div class="controls"><div class="label">Hall 2　/　서울</div><div class="options"><button data-cand="003">003</button><button data-cand="004">004</button><button data-cand="008">008</button></div>
  <div id="reason" aria-live="polite"></div>${out('context/index.html','11개 후보 직접 검토','primary')}</div></div>
- <p class="note">탐지 원자료는 한국과학기술회관 2관 카카오 로드뷰입니다. 유리 반사와 외장재를 도해로 재구성했습니다. 채택과 제외 사유는 Codex가 작성한 발표용 기록입니다.</p>
+ <p class="note">003번 상자의 가로 폭은 보정 사진에서 약 374픽셀, 004번은 약 95픽셀입니다. 약 3.9배의 차이는 패널을 포함할 때 생기는 경계 차이입니다. 탐지 원자료는 한국과학기술회관 2관 카카오 로드뷰입니다. 유리 반사와 외장재를 도해로 재구성했습니다. 채택과 제외 사유는 Codex가 작성한 발표용 기록입니다.</p>
  ${lead('03','Model review','확인한 정보만 모델로 옮깁니다.','시연에서는 유리 구간의 경계만 반영했습니다. 유리의 종류나 개폐 방식은 추가 사진 또는 현장 확인이 필요합니다.')}
  <div class="duo ctxZoom" id="models">${fig('context/model-before.png','004 반영 전 · 주황색 윤곽이 검토 위치입니다.')}${fig('context/model.png','004 반영 후 · 같은 위치에 유리 구간을 표시했습니다.')}</div>
  <div class="block split"><h2>검토 기록</h2><div><p>${works[1].outcome}</p><p class="note">${works[1].limit} 모델 반영 화면은 웹 시연용입니다.</p>${out('context/index.html#approved','채택한 세 구간 함께 보기','line')}</div></div>
@@ -66,10 +66,11 @@ function choose(id){
  $('reason').innerHTML=`<small>발표용 검토 기록 · ${id}</small><h3>${state}</h3><p>${txt}</p>`;all('[data-cand]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cand===id));
 }
 function hilluBody(){return lead('02','Forecast','기준일까지의 사용량으로 월말을 예측합니다.','처음 표시되는 자료는 학습에서 제외한 국내 한 가구의 2017년 4월 전력 기록입니다. 날짜를 움직이면 그날까지 관측한 사용량만 모델에 넣어 다시 계산합니다. 검은 선은 해당 월의 누적 실측량입니다.')+
- `<div class="lab energy"><div><div class="options"><label for="month">실측 자료</label><select id="month">${Energy.cases.map((c,i)=>`<option value="${i}">${({HOUSE:'국내 한 세대',KR:'국내 단지 평균',FR:'프랑스 한 가구'})[c.source]} · ${c.month}</option>`).join('')}</select></div>
+ `<div class="lab energy"><div><div class="options"><label for="month">실측 자료</label><select id="month">${Energy.cases.map((c,i)=>`<option data-source="${c.source}" value="${i}">${({HOUSE:'국내 한 세대',KR:'국내 단지 평균',FR:'프랑스 한 가구'})[c.source]} · ${c.month}</option>`).join('')}</select></div>
  <div id="plot"></div><div class="key"><span>실측</span><span>AI 예측</span><span>일평균 연장</span></div>
  <label for="day">예측 기준일 <output id="dayOut"></output></label><input type="range" id="day" min="7" max="29" value="15"></div>
  <div class="results"><div id="bill" aria-live="polite"></div><button data-reset class="line">국내 한 세대 15일로 초기화 ↺</button></div></div>
+ <div class="decisionBox" id="alertDemo"></div>
  <p class="note">각 사용량을 실험용 주택용 고압 요율로 환산했습니다. 프랑스 자료에도 같은 식을 적용했습니다. 단지 평균 사용량을 환산한 금액과 실제 가구별 청구액의 평균은 다릅니다.</p>
  ${lead('03','Benchmark','어느 자료에서 AI가 더 정확했을까?','매달 15일에 예측한 금액과 월말 사용량을 환산한 금액의 차이를 절댓값으로 평균했습니다. 막대가 짧을수록 오차가 작습니다.')}
  <div id="benchmark"></div><p class="note">${works[2].limit} 단지와 가구의 기간·규모가 달라 결과를 다른 가구에 그대로 적용하기 어렵습니다.</p>
@@ -90,6 +91,14 @@ function predict(){
  $('day').max=n-1;const d=+$('day').value;
  $('dayOut').textContent=rec.month.replace('-','년 ')+'월 '+d+'일';
  const {a,base,actual,baseEnd,aiDiff,baseDiff}=estimate(rec,d);
+ const avgTier=Energy.bill(baseEnd,a.m).tier;
+ const avgDaily=a.used/d;
+ const baselineDate=avgTier>a.cur.tier ? d+Math.min(n-d,Math.max(1,Math.ceil((a.cur.cap+.5-a.used)/avgDaily))) : null;
+ const modelDate=a.crossing?d+a.crossing:null;
+ const hit=rec.daily.findIndex((_,i)=>i>=d&&Energy.bill(rec.daily.slice(0,i+1).reduce((u,v)=>u+v,0),a.m).tier>a.cur.tier);
+ const dayLabel=x=>x?x+'일':'진입 없음';
+ const advice=avgTier!==a.pred.tier?'두 방식의 월말 구간이 다릅니다. 다음 구간 진입을 단정하지 않고 두 금액을 함께 표시합니다.':baselineDate!==modelDate?'진입일 예측이 다릅니다. 두 날짜를 범위로 안내합니다.':modelDate?'두 방식 모두 '+dayLabel(modelDate)+'에 다음 구간에 진입할 것으로 봅니다.':'두 방식 모두 남은 기간의 추가 구간 진입을 예측하지 않습니다.';
+ $('alertDemo').innerHTML=`<h3>월패드 알림 예시　/　${d}일 기준</h3><p>${advice}</p><div><b>다음 구간</b><span>AI　${dayLabel(modelDate)}</span><span>일평균　${dayLabel(baselineDate)}</span><span>사후 대조　${dayLabel(hit>=0?hit+1:null)}</span></div><p class="note">사후 대조는 해당 월의 실제 사용량으로 계산합니다. 알림 결정에는 기준일까지의 기록만 사용합니다. 실사용자에게 보낸 알림은 없습니다.</p>`;
  const q=[0];rec.daily.forEach(t=>q.push(t+q[q.length-1]));
  const max=Math.ceil(Math.max(q[n],a.end,baseEnd)/50)*50,Y=t=>287-246*t/max,X=i=>58+484*i/n;
  $('plot').innerHTML=`<svg viewBox="0 0 600 338" role="img" aria-label="${d}일까지 누적 실측 ${a.used.toFixed(1)} kWh, 월말 모델 예측 ${a.end.toFixed(1)} kWh"><g font-size="17" fill="#575954">${[0,.25,.5,.75,1].map(k=>`<path d="M58 ${Y(k*max)}h495" stroke="#c6c8c4"/><text x="46" y="${Y(k*max)+6}" text-anchor="end">${Math.round(k*max)}</text>`).join('')}<text x="7" y="18">kWh</text><text x="58" y="320">1일</text><text x="${X(d)}" y="30" text-anchor="middle">${d}일 기준</text><text x="540" y="320" text-anchor="end">${n}일</text></g>

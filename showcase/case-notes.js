@@ -5,7 +5,7 @@ const notes = {
   role:'신암초 설계과제를 비교 대상으로 골랐습니다. 간섭 목록에서 부재 번호를 눌러 Revit 수정 전후 형상을 확인하도록 검토 범위를 정했습니다.',
   ai:'Codex가 부재 추출과 3D 화면을 구현했습니다. Revit은 겹친 부피를 계산하고, 분류 모델은 각도가 가장 비슷한 과거 사례의 조치를 제안합니다.',
   result:'같은 벽의 사례를 모두 빼면 경로 변경 4건을 전부 놓칩니다. 모델과 각도 규칙이 충돌하는 배관은 단면과 연결 부속을 확인할 대상으로 남깁니다.',
-  actions:`<a class="primary" href="factory/operations.html">공사비와 생산 중단 비교 ↗</a><a class="line" href="factory/operations.html#revit">Revit 변경 전후 ↗</a><a class="line" href="factory/cost.html">6안 물량·단가 ↗</a><a class="line" href="factory/field.html">보온 여유 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
+  actions:`<a class="primary" href="factory/b2.html">조립공장 B2 · Revit 적용·복구 영상 ↗</a><a class="line" href="factory/operations.html">공사비와 생산 중단 비교 ↗</a><a class="line" href="factory/operations.html#revit">Revit 변경 전후 ↗</a><a class="line" href="factory/cost.html">6안 물량·단가 ↗</a><a class="line" href="factory/field.html">보온 여유 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
   question:'배관을 옮길지, 벽 관통부를 검토할지',
   process:[
    ['자료와 조건','같은 벽을 지나는 42번 공급관과 벽을 따라가는 53번 환수관을 골랐습니다. 겹침 표시만 보면 두 경우를 구분하기 어렵습니다.'],
@@ -58,4 +58,8 @@ export function method(w){
 export const factory=`<section class="factorySpot split"><div><div class="label">DatumGuard　/　가상 산업시설</div><h2>장비가 들어온 뒤에도<br>정비할 수 있을까?</h2>
  <p>정비 폭을 1,200 mm로 넓힌 R01은 반대편이 900 mm로 줄어듭니다. R03은 양쪽에 1,050 mm를 남깁니다. 최소 변경안 R02에서 균형안 R03으로 바꾸는 데 드는 추가 직접비는 가정 단가 기준 19만원, 3팀 병행 시 추가 작업은 하루입니다.</p>
  <p class="note">Codex로 만든 별도의 모의 설계입니다. 수치와 목표 간격은 연습용 가정이며, 실제 공장 시공이나 안전 검증은 포함하지 않습니다.</p>
- <a href="factory/compare.html" class="primary">공간·물량·공사비·공정 비교 ↗</a></div><a href="factory/compare.html"><img loading="lazy" src="factory/R03.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 균형안"></a></section>`;
+ <a href="factory/compare.html" class="primary">공간·물량·공사비·공정 비교 ↗</a></div><a href="factory/compare.html"><img loading="lazy" src="factory/R03.svg" width="1600" height="1140" alt="설비 반입구와 배관, 제어반을 표시한 가상 조립동 균형안"></a></section>
+ <section class="factorySpot split filmSpot"><div><div class="label">DatumGuard　/　가상 조립공장 B2</div><h2>추천안을 Revit에 적용하면<br>무엇이 달라질까?</h2>
+ <p>반입문을 넓히고 급기 덕트를 올리자 두 간섭이 해소됐습니다. 공사비와 공기, 투자 가치의 변화를 확인하고 적용 직전 상태로 되돌리는 과정까지 담았습니다.</p>
+ <a class="primary" href="factory/b2.html">시연 영상과 비교표 ↗</a></div>
+ <a href="factory/b2.html"><img loading="lazy" src="factory/b2-poster.jpg" width="1920" height="1080" alt="가상 조립공장 B2에서 Revit 추천안 적용과 원상복구 시연 보기"></a></section>`;

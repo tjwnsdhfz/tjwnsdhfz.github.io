@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>간섭 두 건을 해결하면 공사비는 얼마나 늘까? · DatumGuard B2 | 김서준</title>
+<meta name="description" content="가상 조립공장 B2의 실제 Revit 모델에서 문과 덕트 간섭을 만들고, DatumGuard 추천안의 공사비·공기·투자 가치를 확인한 뒤 원상복구하는 시연입니다.">
+<link rel="icon" href="../favicon.png">
+<link rel="preload" href="../assets/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pretendard;src:url(../assets/pretendard.woff2) format("woff2");font-weight:100 950;font-display:swap}
+*{box-sizing:border-box;margin:0}
+html{--ink:#181916;--muted:#565b57;--line:#d4d6d2;--paper:#f2f3f0;--accent:#b93412;color:var(--ink);font:16px/1.6 Manrope,Pretendard,sans-serif;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere;scroll-padding-top:24px;-webkit-font-smoothing:antialiased}
+body{width:min(90%,1536px);margin:auto}
+a{display:inline-flex;align-items:center;color:inherit;text-decoration:none;font-weight:660;min-height:40px;gap:9px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #e24b22;outline-offset:4px}
+header,nav,figcaption,footer,.title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px}
+header,figcaption,footer,.title{justify-content:space-between}
+header{height:80px;border-bottom:1px solid var(--line)}
+nav,footer{font-size:15px}
+.back{font-size:clamp(18px,1.6vw,24px);font-weight:800;letter-spacing:-.05em}
+.back svg{width:21px;height:21px}
+.title{margin:clamp(28px,3.2vw,56px) 0 clamp(20px,2.2vw,36px);align-items:end}
+h1,h2{font-weight:680;line-height:1.2;letter-spacing:-.05em}
+h1{font-size:clamp(36px,4.1vw,72px);margin-top:12px}
+h2{font-size:clamp(28px,2.5vw,44px);margin:11px 0 16px}
+h3{font-size:19px;line-height:1.45;font-weight:700;letter-spacing:-.03em}
+.tag{display:flex;gap:10px;flex-wrap:wrap;color:var(--accent);font-size:13px;font-weight:730;letter-spacing:.05em}
+.tag span{color:var(--ink);letter-spacing:.02em}
+.title small{color:var(--muted);font-size:14px;font-weight:550}
+.reel{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(258px,1fr);gap:3.2%}
+video{display:block;aspect-ratio:16/9;width:100%;height:auto;background:#151816;object-fit:contain}
+figcaption{margin:7px 0 0;font-size:14px;color:var(--muted)}
+figcaption a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.chapters{display:flex;flex-wrap:wrap;gap:6px 22px;margin:6px 0 2px;padding:8px 0;border-top:1px solid var(--line)}
+.chapters button{cursor:pointer;font:660 14px Manrope,Pretendard,sans-serif;color:inherit;background:none;border:none;padding:8px 0;line-height:1.5}
+.chapters button span{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);margin-right:7px}
+.chapters button:hover,.chapters button[aria-current],.chapters button[aria-current] span{color:var(--accent)}
+.chapters button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+aside{border-top:2px solid var(--ink);padding-top:18px}
+aside p,.finding p{color:var(--muted);font-size:clamp(15px,1.05vw,19px)}
+aside p{margin-top:6px}
+.stat{display:flex;align-items:center;gap:.22em;font-size:clamp(58px,5.65vw,104px);line-height:1.1;letter-spacing:-.07em;font-weight:680;margin:.12em 0 .23em}
+.stat svg{width:.82em;height:.55em;stroke-width:2.8;stroke:var(--ink);fill:none}
+.stat b{color:var(--accent);font-weight:inherit}
+aside section{padding:clamp(16px,1.6vw,32px) 0;border-top:1px solid var(--line)}
+aside section:first-of-type{border-top:0;padding-top:0}
+.review{border-top:1px solid var(--ink);padding-top:30px;margin-top:clamp(38px,5.5vw,94px);display:grid;grid-template-columns:1fr 2fr;gap:6%}
+.review p,.finding p{margin-top:12px}
+.review p{max-width:30em;font-size:clamp(16px,1.17vw,20px)}
+.review .note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:clamp(15px,1.1vw,19px)}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:13px clamp(8px,1.2vw,20px);white-space:nowrap}
+tbody th,thead th:first-child{text-align:left;padding-left:0}
+tbody th{font-weight:600}
+thead th{padding-top:0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+th:last-child,td:last-child{padding-right:0}
+td:nth-child(3){background:var(--paper);font-weight:750}
+thead th:nth-child(3){color:var(--accent)}
+th small{font-size:.77em;color:var(--muted);font-weight:520;margin-left:5px}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:clamp(40px,6vw,98px)}
+.finding{border-top:1px solid;padding-top:22px}
+.finding h3{font-size:clamp(20px,1.5vw,27px);margin-top:12px}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:clamp(46px,7vw,110px)}
+@media(max-width:1080px){
+ .reel{grid-template-columns:1fr;gap:22px}
+ aside{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4%}
+ aside section{border:0;padding:0}
+ .stat{font-size:48px}
+ .review{grid-template-columns:1fr;gap:24px}
+ .review p{max-width:60em}
+ .title small{display:none}
+}
+@media(max-width:740px){
+ body{width:90%}
+ header{height:66px}
+ nav{gap:16px;font-size:14px}
+ nav a:nth-child(2){display:none}
+ .title{margin:30px 0 18px}
+ .tag{font-size:12px}
+ h1{font-size:clamp(29px,7.7vw,44px);line-height:1.17}
+ h1 span{display:block}
+ h2{font-size:26px;margin-bottom:10px}
+ .reel{gap:20px}
+ figure{margin:0 -5.5%}
+ .chapters{margin:6px 5% 0;gap:0 18px}
+ .chapters button{font-size:13px;min-height:42px}
+ figcaption{font-size:13px;margin:4px 5% 0;gap:0 8px}
+ aside{grid-template-columns:1fr;gap:16px}
+ aside section{border-top:1px solid var(--line);padding-top:16px}
+ aside section:first-of-type{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 22px}
+ .stat{grid-row:1/3;grid-column:1;margin:0}
+ aside h3{font-size:18px}
+ aside p{font-size:15px;margin-top:3px}
+ .review{padding-top:22px}
+ th,td{font-size:clamp(12px,3.5vw,15px);padding:10px 4px}
+ th small{display:block;margin-left:0}
+ .findings{grid-template-columns:1fr;gap:26px}
+ .finding{padding-top:18px}
+ .finding h3{margin-top:7px}
+ .finding p{margin-top:7px}
+ footer{display:grid;gap:0}
+}
+@media(max-width:379px){
+ .stat{font-size:36px}
+ aside section:first-of-type{gap:0 14px}
+ .back{font-size:16px}
+ nav,figcaption{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../#datum" class="back"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>DatumGuard</a>
+  <nav aria-label="시연 안내"><a href="#results">전후 비교</a><a href="#method">검토 방법</a><a href="../#about">김서준 ↗</a></nav>
+</header>
+<main>
+  <div class="title">
+    <div>
+      <div class="tag">B2 &nbsp; / &nbsp; REVIT 2026 <span>가상 조립공장 시연</span></div>
+      <h1>간섭 두 건을 해결하면 <span>공사비는 얼마나 늘까?</span></h1>
+    </div>
+    <small>김서준 &nbsp; / &nbsp; 제조시설 건축 · BIM</small>
+  </div>
+  <div class="reel">
+    <figure>
+      <video controls playsinline preload="none" poster="b2-poster.jpg" width="1920" height="1080" aria-label="가상 조립공장 B2에서 Revit 간섭 발생, AI 추천안 적용, 재산출과 원상복구" aria-describedby="caption">
+        <source src="b2-demo.mp4" type="video/mp4">
+        <track kind="captions" src="b2-ko.vtt" srclang="ko" label="한국어">
+        <a href="b2-demo.mp4">시연 영상 열기</a>
+      </video>
+      <div class="chapters" role="group" aria-label="장면별로 재생">
+        <button type="button" data-sec="4"><span>00:04</span>간섭 재현</button>
+        <button type="button" data-sec="23.96"><span>00:24</span>AI 대안 비교</button>
+        <button type="button" data-sec="37.68"><span>00:38</span>Revit 적용</button>
+        <button type="button" data-sec="45.36"><span>00:45</span>비용·공기</button>
+        <button type="button" data-sec="58.8"><span>00:59</span>투자 타당성</button>
+        <button type="button" data-sec="64.72"><span>01:05</span>원상복구</button>
+      </div>
+      <figcaption id="caption"><span>1분 26초 · 가상 공장의 실제 Revit 모델과 DatumGuard 녹화</span><a href="b2-demo.mp4">MP4로 열기 ↗</a></figcaption>
+    </figure>
+    <aside aria-label="시연 핵심 결과">
+      <section>
+        <h3>자동 조정 대상</h3>
+        <div class="stat" aria-label="두 건에서 영 건으로 감소">2<svg viewBox="0 0 70 44" aria-hidden="true"><path d="M2 22H66M46 2L66 22 46 42"/></svg><b>0</b></div>
+        <p>반입문을 300&nbsp;mm 넓히고 급기 덕트를 350&nbsp;mm 올렸습니다.</p>
+      </section>
+      <section>
+        <h3>공사비 약 7,092만 원 증가</h3>
+        <p>문틀 보강과 덕트 접속부 조정 등을 반영하자 예상 공기도 49일에서 59일로 늘었습니다.</p>
+      </section>
+      <section>
+        <h3>복구 후 간섭 2건 재현</h3>
+        <p>추천안을 되돌리자 적용 직전의 두 간섭이 다시 나타나고 물량과 비용도 이전 값으로 돌아왔습니다.</p>
+      </section>
+    </aside>
+  </div>
+  <section class="review" id="results">
+    <div>
+      <div class="tag">01 &nbsp; / &nbsp; 전후 비교</div>
+      <h2>복구 기준은<br>추천안 적용 직전입니다</h2>
+      <p>원본의 문 폭은 3,200&nbsp;mm, 덕트 하단 높이는 4,750&nbsp;mm였습니다. 간섭을 만들기 위해 두 치수를 각각 2,600&nbsp;mm와 4,100&nbsp;mm로 줄였습니다. 이때가 표의 ‘적용 전’입니다.</p>
+      <p class="note">투자 지표는 향후 5년의 현금 흐름을 현재 가치로 환산한 순현재가치(NPV)입니다. 단가·작업일수·생산량에는 가정을 사용했습니다.</p>
+    </div>
+    <div>
+      <table aria-label="실제 Revit 형상을 바탕으로 산출한 물량·비용·투자 지표">
+        <thead><tr><th scope="col">검토 항목</th><th scope="col">적용 전</th><th scope="col">적용 후</th><th scope="col">복구 후</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">조정할 간섭 <small>건</small></th><td>2</td><td>0</td><td>2</td></tr>
+          <tr><th scope="row">반입문 폭 <small>mm</small></th><td>2,600</td><td>2,900</td><td>2,600</td></tr>
+          <tr><th scope="row">덕트 하단 높이 <small>mm</small></th><td>4,100</td><td>4,450</td><td>4,100</td></tr>
+          <tr><th scope="row">문 확폭 면적 <small>㎡</small></th><td>0.96</td><td>2.40</td><td>0.96</td></tr>
+          <tr><th scope="row">덕트 인상 길이 <small>m</small></th><td>0.0</td><td>33.2</td><td>0.0</td></tr>
+          <tr><th scope="row">예상 공기 <small>일</small></th><td>49</td><td>59</td><td>49</td></tr>
+          <tr><th scope="row">공사비 <small>백만 원</small></th><td>259.270</td><td>330.187</td><td>259.270</td></tr>
+          <tr><th scope="row">제조사 NPV <small>백만 원</small></th><td>184.443</td><td>97.267</td><td>184.443</td></tr>
+          <tr><th scope="row">임대 NPV <small>백만 원</small></th><td>491.170</td><td>412.267</td><td>491.170</td></tr>
+        </tbody>
+      </table>
+      <p class="note">적용 전에는 간섭을 해결하는 작업이 빠져 있어 비용이 낮습니다. 이 상태는 실행 가능한 대안에서 제외했습니다.</p>
+    </div>
+  </section>
+  <div class="findings" id="method">
+    <section class="finding">
+      <div class="tag">02 &nbsp; / &nbsp; AI 활용</div>
+      <h3>12개 조합 중 6개가 통과했습니다</h3>
+      <p>합성 사례로 학습한 의사결정나무가 먼저 검토할 대안을 제안했습니다. DatumGuard는 모든 조합을 다시 계산하고 간섭과 제약 조건을 통과한 안을 제조사 NPV 순으로 정렬했습니다.</p>
+    </section>
+    <section class="finding">
+      <div class="tag">03 &nbsp; / &nbsp; 설계 판단</div>
+      <h3>공기가 이틀 더 긴 안을 택한 이유</h3>
+      <p>덕트 지지대를 미리 만드는 2순위 안은 57일이 걸립니다. 1순위 안은 59일이 걸려도 공사비가 약 640만 원 적고 제조사 NPV가 약 315만 원 높았습니다.</p>
+    </section>
+    <section class="finding">
+      <div class="tag">04 &nbsp; / &nbsp; 검증 범위</div>
+      <h3>벽 관통부 한 곳은 검토가 남았습니다</h3>
+      <p>Revit에서 변경 전후 형상 129개와 배관·덕트의 연결 끝점 14개를 대조했습니다. 공급관 P-02가 벽을 지나는 곳은 설계자가 벽의 기능과 밀봉 상세를 확인해야 합니다.</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <a href="../#datum">← 김서준 포트폴리오로 돌아가기</a>
+  <a href="operations.html">다른 사례 · 공사비와 생산 중단 비교 ↗</a>
+</footer>
+<script>
+  const film = document.querySelector('video');
+  const chapters = [...document.querySelectorAll('.chapters button')];
+  for (const button of chapters) {
+    button.addEventListener('click', () => {
+      film.currentTime = Number(button.dataset.sec);
+      film.play().catch(() => film.focus());
+    });
+  }
+  film.addEventListener('timeupdate', () => {
+    const active = chapters.filter(b => Number(b.dataset.sec) <= film.currentTime + .01).pop();
+    for (const b of chapters) {
+      if (b === active) b.setAttribute('aria-current','true');
+      else b.removeAttribute('aria-current');
+    }
+  });
+</script>
+</body>
+</html>

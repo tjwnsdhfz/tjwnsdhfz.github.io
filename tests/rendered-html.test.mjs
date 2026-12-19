@@ -169,3 +169,28 @@ test("production window, packing, shift rounding and quote thresholds are indepe
   assert.match(await out('index.html'),/factory\/operations\.html/);
   assert.match(await out('factory/operations.html'),/revit-review\.mp4/);
 });
+
+test("B2 links a captioned, opt-in Revit film and preserves the pre-application state", async () => {
+  const exported = file => new URL("../out/" + file, import.meta.url);
+  const [home, operations, film, captions] = await Promise.all(
+    ["index.html", "factory/operations.html", "factory/b2.html", "factory/b2-ko.vtt"]
+      .map(file => readFile(exported(file), "utf8"))
+  );
+  assert.match(home, /href="factory\/b2\.html"/);
+  assert.match(operations, /href="b2\.html"/);
+  assert.match(film, /href="\.\.\/#datum"/);
+  const player = film.match(/<video\b[^>]*>/)?.[0] ?? "";
+  for (const attr of ["controls", "playsinline", 'preload="none"', 'poster="b2-poster.jpg"']) {
+    assert.ok(player.includes(attr));
+  }
+  assert.doesNotMatch(player, /autoplay/);
+  assert.match(film, /<source[^>]*src="b2-demo\.mp4"/);
+  assert.match(film, /<track[^>]*src="b2-ko\.vtt"/);
+  assert.match(captions, /^\uFEFF?WEBVTT/);
+  assert.match(captions, /-->/);
+  for (const asset of ["b2-demo.mp4", "b2-poster.jpg"]) await access(exported("factory/" + asset));
+  for (const series of [["2","0","2"], ["49","59","49"], ["259.270","330.187","259.270"], ["184.443","97.267","184.443"]]) {
+    assert.ok(film.includes(series.map(number => `<td>${number}</td>`).join("")));
+  }
+  assert.doesNotMatch(film, /127\.0\.0\.1|file:\/\/\/|OneDrive/);
+});

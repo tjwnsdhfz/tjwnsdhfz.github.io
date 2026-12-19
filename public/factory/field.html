@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>배관을 25 mm 더 내리면? · DatumGuard | 김서준</title>
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="field.css">
+<script defer src="options-geometry.js"></script><script defer src="probes.js"></script>
+<script defer src="study.js"></script><script defer src="field.js"></script></head>
+<body><header><a class="brand" href="compare.html">←　조립동 설계안 비교</a><nav><a href="#test">조건 실험</a><a href="#proof">Revit 검증</a></nav></header>
+<main>
+<div class="title"><div><div class="eyebrow">DatumGuard　 /　 Study 02　　 가상 조립동</div><h1>배관을 25 mm 더 내리면?</h1></div>
+<p>기존 균형안 R03은 보 쪽에 25 mm, 설비 쪽에 75 mm가 더 남습니다. 배관을 조금 낮춘 T50은 같은 비용과 작업일 가정에서 위아래 여유가 각각 50 mm로 같아집니다.</p></div>
+<div class="scope"><span>설계 연습용 IFC 6개 · Revit 2026에서 114개 부재의 외곽좌표 대조 · 가상 단가</span><a href="revit-check.csv" download>검증 기록 CSV ↓</a></div>
+<section id="test">
+ <div class="sheet"><div class="eyebrow">01　 /　 Pipe section</div><h2>보온재를 감쌀 공간</h2>
+ <div id="diagram"></div><p class="note">연녹색은 보와 설비의 조건을 동시에 만족하는 배관 중심 높이입니다. 외경 300 mm의 수평 관을 기준으로 보와의 간격을 그렸습니다. 설비 상부는 같은 관의 다른 지점에서 계산했습니다.</p></div>
+ <div class="rules"><label for="thick">한쪽 보온 두께 <output for="thick" id="mm"></output></label>
+ <input id="thick" type="range" min="0" max="60" step="5" value="0">
+ <div class="scale"><span>0 mm</span><span>30</span><span>60 mm</span></div>
+ <div class="picks"><label>병행 작업 한도<select id="limit"><option value="5">5일</option><option value="4">4일</option></select></label>
+ <label>변경비 한도<select id="capBudget"><option value="200">200만원</option><option value="170">170만원</option><option value="160">160만원</option></select></label></div>
+ <div class="verdict" aria-live="polite" id="result"></div>
+ <p class="note">입력 조건을 만족하는 안 중 다섯 곳의 여유 중 최솟값이 가장 큰 안을 고릅니다. 같으면 변경비, 병행일 순으로 비교합니다. 보온재 자체의 비용과 작업은 제외했습니다.</p>
+ <button id="again">기본 조건 복원 ↺</button></div>
+</section>
+<section class="board"><div class="eyebrow">02　 /　 Six options</div><h2>어디에서 여유가 줄어들까?</h2>
+<p>각 칸은 목표를 뺀 값입니다. 음수는 그만큼 부족하고 0은 정확히 목표에 닿습니다. 반입구는 장비를 중앙에 둔 경우의 한쪽 여유입니다.</p>
+<div id="matrix"></div>
+<p class="note">목표값은 반입구 한쪽 200 mm, 보 이격 100 mm, 설비 상부 1,200 mm, 제어반 양쪽 각각 1,000 mm로 가정했습니다. 반대쪽은 바닥 끝까지의 폭입니다. 이 페이지의 단가와 작업 속도는 최초 기본값을 사용합니다.</p>
+<details open><summary>변경 물량과 작업일 계산</summary><div id="quant"></div>
+<p>개구부는 폭 증가분에 높이 3.6 m를 곱하고, 배선 두 회선은 제어반을 옮긴 거리만큼 늘립니다. R00을 제외한 각 안은 배관 10.5 m 전체와 제어반 1대를 옮깁니다. 높이별 이설 난이도는 같다고 가정했습니다.</p>
+<p>예를 들어 T50의 변경 직접비는 개구부 1.08 ㎡ × 50만원/㎡, 배관 10.5 m × 8만원/m, 제어반 1대 × 30만원/대, 배선 0.9 m × 10만원/m을 합한 177만원입니다.</p>
+<p>개구부 하루 0.5 ㎡, 배관 하루 6 m, 제어반 1일, 배선 하루 1 m입니다. 각 작업을 하루 단위로 올림하고 전기팀은 제어반과 배선을 순서대로 맡습니다. 세 팀이 병행하면 가장 오래 걸리는 팀의 일수에 검토·인계 각 1일을 더합니다. T25는 개구부 작업이 2일로 줄어 전체 4일이 됩니다.</p></details></section>
+<section class="board" id="proof"><div class="eyebrow">03　 /　 Import audit</div><h2>파일이 열려도 부재 수를 확인한 이유</h2>
+<div class="split"><div><figure style="margin:0 auto 18px;max-width:460px;background:white"><img src="T50-revit.png" width="1200" height="937" style="width:100%;height:auto" alt="주황색 배관과 노란색 제어반을 표시한 조립동 모형"><figcaption>Revit 2026 · T50을 다시 열어 만든 3D 뷰</figcaption></figure><h3>카메라만 남은 첫 가져오기</h3><p>초기 IFC의 단면에 2차원 기준점이 생략돼 Revit에서 형상을 읽지 못했습니다. 원점과 방향을 명시한 사본을 만든 뒤 Revit 2026 API로 다시 열었습니다. 형상 좌표와 부재 식별자는 보존했습니다.</p>
+<h3>이름이 바뀐 보와 기둥 54건</h3><p>보와 기둥에 같은 유형명이 반복됐습니다. IFC의 고유 식별자와 부재 태그로 연결해 6안 × 19개 부재의 외곽 좌표 684개를 대조했습니다. 원본 좌표표와의 최대 차이는 기록 정밀도에서 0 mm였습니다.</p></div>
+<div><h3>적용 전에 남은 질문</h3><p>보온 두께가 50 mm면 허용되는 중심 높이는 4,200 mm 한 지점뿐입니다. 시공 오차나 지지대까지 더해야 한다면 경로 변경을 먼저 검토합니다. 반입 회전, 부품 인출, 제어반 문 열림, 정전과 조달 기간도 별도 확인 대상입니다.</p>
+<p>Codex로 모델 생성·계산·대조를 자동화했습니다. 외곽좌표 검사는 설계 승인이나 실측을 대신할 수 없습니다. 이 결과는 지원자의 수동 검토 이력과 구분합니다.</p>
+<div class="bar"><a href="revit-check.csv" download>좌표 기록 ↓</a><a href="compare.html#data">기본 4안 IFC ↗</a><a href="DatumGuard-T25.ifc" download>T25 IFC ↓</a><a href="DatumGuard-T50.ifc" download>T50 IFC ↓</a></div></div></div></section>
+</main><footer><a href="../#datum">김서준　 /　 DatumGuard로 돌아가기 ↗</a></footer></body></html>

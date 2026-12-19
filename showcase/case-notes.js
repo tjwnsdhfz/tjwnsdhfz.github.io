@@ -5,7 +5,7 @@ const notes = {
   role:'신암초 설계과제를 비교 대상으로 골랐습니다. 간섭 목록에서 부재 번호를 눌러 Revit 수정 전후 형상을 확인하도록 검토 범위를 정했습니다.',
   ai:'Codex가 부재 추출과 3D 화면을 구현했습니다. Revit은 겹친 부피를 계산하고, 분류 모델은 각도가 가장 비슷한 과거 사례의 조치를 제안합니다.',
   result:'같은 벽의 사례를 모두 빼면 경로 변경 4건을 전부 놓칩니다. 모델과 각도 규칙이 충돌하는 배관은 단면과 연결 부속을 확인할 대상으로 남깁니다.',
-  actions:`<a class="primary" href="factory/compare.html">공장 설계 4안 비교 ↗</a><a class="line" href="factory/compare.html#film">23초 공장 시연 ↗</a><a class="line" href="factory/">조립동 초기 검토 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
+  actions:`<a class="primary" href="factory/compare.html">공장 설계 4안 비교 ↗</a><a class="line" href="factory/compare.html#film">23초 공장 시연 ↗</a><a class="line" href="factory/field.html">추가 2안 · Revit 검증 ↗</a><button class="line" data-scroll="lab">배관 단면 비교 ↓</button><a class="line" href="review/">설계 검토서와 분류 실험 ↗</a>${out('datum/Revit-3D.html#53','Revit 3D','line')}`,
   question:'배관을 옮길지, 벽 관통부를 검토할지',
   process:[
    ['자료와 조건','같은 벽을 지나는 42번 공급관과 벽을 따라가는 53번 환수관을 골랐습니다. 겹침 표시만 보면 두 경우를 구분하기 어렵습니다.'],
@@ -33,12 +33,12 @@ const notes = {
   ai:'후속 실험에서 Codex가 공개 자료로 별도 모델을 학습했습니다. LightGBM이 남은 전력 사용량을 예측하고, 고정한 요금식이 금액을 계산합니다.',
   result:'국내 단지 7개월 중 4개월은 AI 예측 오차가 더 작았습니다. 국내 한 세대의 한 달 기록에서는 단순 일평균의 오차가 220원 더 작았습니다.',
   award:'2026 SVC Seoul AI 해커톤 with 현대건설 대상 · 팀 기획',
-  actions:`<button class="primary" data-scroll="lab">15일 예측 비교 ↓</button><button class="line" data-scroll="monthly">월별 검증표 ↓</button>${out('hillu/HILLU.html','3D 단지 체험','line')}`,
+  actions:`<button class="primary" data-scroll="lab">15일 예측 비교 ↓</button><button class="line" data-scroll="monthly">월별 검증표 ↓</button><button class="line" data-scroll="firstAlert">첫 알림 비교 ↓</button>${out('hillu/HILLU.html','3D 단지 체험','line')}`,
   question:'가구에 어떤 요금 알림을 보낼 것인가',
   process:[
    ['팀의 서비스 기획','월패드에서 예산을 정하면 다음 요금 구간에 들어가기 전에 사용 계획을 바꿀 수 있도록 안내하는 서비스입니다. 수상은 이 팀 작품에 해당합니다.'],
    ['대회 이후의 실험','한 단지의 세대당 평균은 특정 가구의 생활 패턴을 가립니다. 국내 개별 세대와 프랑스 가구를 분리하고, 같은 기간과 요금식에서 단순 일평균과 비교했습니다.'],
-   ['알림 개선안','두 방식의 예상 누진 구간이 다르면 한 날짜를 확정해 보여주기보다 두 예상액과 기준일을 함께 안내하는 방안을 제안합니다. 구간 진입을 놓치는 비율은 추가 검증이 필요합니다.']
+   ['알림 개선안','두 방식의 예상 누진 구간이 다르면 한 날짜를 확정해 보여주기보다 두 예상액과 기준일을 함께 안내하는 방안을 제안합니다. 같은 구간에서는 첫 알림만 남기고, 실제 진입 시점과의 차이를 따로 확인했습니다.']
   ],
   end:`<p class="note">새 실험에는 대회 때 사용한 모델 가중치가 포함되지 않습니다. 실제 가구에 알림을 발송하거나 전기요금 절감 효과를 측정한 기록은 없습니다.</p>`
  }

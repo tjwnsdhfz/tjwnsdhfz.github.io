@@ -78,6 +78,16 @@ function hilluBody(){return lead('02','Forecast','기준일까지의 사용량�
  <div class="options"><button data-monthset="KR">국내 단지</button><button data-monthset="FR">프랑스 가구</button><button data-monthset="HOUSE">국내 세대</button></div>
  <div id="replay"></div>
  <button class="line" id="saveMonths">14개월 검증표 CSV ↓</button></section>
+
+ <section class="audit" id="firstAlert"><h3>같은 구간에 한 번만 알린다면?</h3>
+ <p>국내 단지의 2021년 8월 기록에 요금식을 적용하면 29일에 다음 구간에 진입합니다. 일평균 방식은 25일에, AI는 26일에 첫 알림을 냅니다. ‘앞으로 3일 안에 진입’이라는 안내는 26일부터 맞습니다.</p>
+ <div class="block split"><h3>19건 중 AI 17건 · 일평균 16건</h3><div>
+ <p>14개월의 전력 기록에서 매월 7일부터 말일 3일 전까지 확인했습니다. 같은 자료·월·구간에서는 첫 알림만 남겼습니다. 관측한 32개 구간 중 19건에서 월내 다음 구간 진입이 있었고, 이 중 진입 1~3일 전에 알린 횟수를 셌습니다.</p>
+ <p>AI도 두 번은 나흘 일찍 알렸습니다. 국내 단지 2021년 9월과 프랑스 가구 2010년 2월입니다. ‘3일 안에 진입할 수 있습니다’처럼 불확실성을 남기고, 예상일이 밀릴 때 화면을 갱신하는 방안을 제안합니다.</p></div></div>
+ <details><summary>매일 반복해 평가하면 왜 숫자가 달라질까?</summary>
+ <p>총 300개 기준일 중 50개에서 사흘 안에 다음 구간으로 넘어갔습니다. AI는 적중 49회·오경보 2회·누락 1회, 일평균은 적중 47회·오경보 3회·누락 3회였습니다. 같은 구간 진입을 여러 날에 걸쳐 세므로 가구 수나 별개의 사건 수로 해석할 수 없습니다.</p>
+ <p>공개 기록에 고정한 요금식을 적용한 후속 모의 실험입니다. 실제 전기요금 고지서와 발송 이력, 사용자 반응은 확인하지 않았습니다. 이 표본의 한 건 차이로 다른 가구에서의 성능을 판단하기 어렵습니다.</p></details>
+ <div class="sources"><a href="hillu/alert-events.csv" download>구간별 첫 알림 CSV ↓</a><a href="hillu/alert-days.csv" download>기준일 300개 CSV ↓</a><a href="hillu/README.md" download>자료 출처와 가정 ↓</a></div></section>
  <div class="block split"><h2>실험과 시연</h2><div><p>3D 단지는 가상의 공간입니다. ‘AI 요금 예측’을 열면 위와 같은 별도 모델로 공개 전력 기록이나 직접 입력한 일별 자료를 시험할 수 있습니다. 화면의 단지 전력은 예측 입력과 분리했습니다.</p><div class="sources">${out('hillu/HILLU.html','힐루 3D 실행')}<a href="hillu/daily-example.csv" download>일별 CSV 예제 ↓</a><a href="hillu/README.md" download>모델 설명과 출처 ↓</a></div></div></div>
  <details class="more"><summary>데이터 출처와 계산 조건</summary><p>해커톤에서 발표한 접근을 참고해 19개 입력 특성, 결정 트리 160개로 후속 모델을 구성했습니다. 30일씩 자른 학습 구간 9,264개는 일부가 겹칩니다. 일별 자료를 합산한 뒤 남은 기간의 하루 평균 사용량을 추정합니다.</p><p>국내 단지는 시간별 전력을 kWh로 가정하고 1,080세대로 나눴습니다. 2021년 6월까지 학습했습니다. 프랑스 가구는 분 단위 전력의 일평균에 24를 곱했고 2009년 12월까지 학습했습니다. ENERTALK의 House 20은 총 유효전력을 적분했습니다. 실제 검침일, 할인, 세금 처리에 따라 청구액이 달라집니다.</p>
  <div class="sources">${out('https://doi.org/10.6084/m9.figshare.8123615.v1','ENERTALK · CC0')}${out('https://doi.org/10.17632/vmgjjy3z69.3','Kwon (2025) · CC BY 4.0')}${out('https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption','Hébrail & Bérard · UCI')}${out('https://creativecommons.org/licenses/by/4.0/','CC BY 4.0')}</div></details>

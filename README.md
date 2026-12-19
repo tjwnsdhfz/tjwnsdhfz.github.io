@@ -1,8 +1,20 @@
-# Kim Seojun · Architecture × AI Automation Portfolio
+# 김서준 · Architecture & AI
 
-기존 `https://tjwnsdhfz.github.io/`를 위한 공개 전용 저장소입니다. `NEW` 작업 루트나 비공개 지원서·경력 자료를 연결하지 않습니다.
+[포트폴리오](https://tjwnsdhfz.github.io/)　·　[PDF](https://tjwnsdhfz.github.io/Seojun-Kim.pdf)　·　[이전 이력](https://tjwnsdhfz.github.io/resume/)
 
-## 정보 구조
+## 대표 작업
+
+- [DatumGuard](https://tjwnsdhfz.github.io/#datum)에서 학교 설계의 배관 검토 기록과 3D 형상을 비교합니다.
+- [Context-BIM](https://tjwnsdhfz.github.io/#context)에서 사진으로 얻은 11개 후보를 도해와 모델에 투영합니다. 사진 원본과 팀 영상은 공개 패키지에서 제외했습니다.
+- [HILLU](https://tjwnsdhfz.github.io/#hillu)에서 공개 전력 자료로 학습한 후속 모델과 일평균 예측을 대조합니다. 데이터 출처와 가공 방법은 [실험 설명](public/hillu/README.md)에 있습니다.
+
+## 사이트 구성
+
+Next.js가 첫 화면과 작업 목록을 정적 HTML로 생성합니다. 첫 페이지는 `app/portfolio.tsx`, 프로젝트 글은 `showcase/projects.js`, 검토 화면은 `showcase/experiments.js`와 `public/{datum,context,hillu}`에 있습니다. 소개와 수상 목록은 `showcase/portfolio.js`와 `showcase/archive.js`에서 구분해 관리합니다. 검토 규칙과 기준값은 실습 범위에서 해석합니다.
+
+기존 이력 페이지는 `/resume/`에서 이어집니다. `/edit/` 편집기와 아래의 JSON 절차는 이력 페이지에 적용됩니다. 변경 후 `npm run content:export`, `npm run lint`, `npm test`를 실행합니다.
+
+## 이력 페이지
 
 `Profile → Education → Career → Activities → Credentials → Projects → View`
 

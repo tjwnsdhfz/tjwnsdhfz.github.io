@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
-import Link from "next/link";
+
 import type { PortfolioContent } from "../../lib/portfolio-content";
 import { parsePortfolioContent } from "../../lib/portfolio-content";
 import PortfolioSite from "../portfolio-site";
@@ -40,7 +40,7 @@ export default function PortfolioEditor({ initialContent }: { initialContent: Po
 
   return <main className="editor-shell">
     <header className="editor-header"><div><p className="eyebrow">LOCAL CONTENT EDITOR</p><h1>내 포트폴리오 직접 수정</h1><p>문장과 사진을 이 브라우저에서 고치고 JSON으로 내려받을 수 있습니다. GitHub 토큰을 받거나 자동 게시하지 않습니다.</p></div>
-      <div className="editor-actions"><Link href="/">공개본 보기</Link><button type="button" onClick={previewDraft}>편집본 미리보기</button><button type="button" onClick={() => importRef.current?.click()}>JSON 불러오기</button><button type="button" onClick={save}>임시저장</button><button className="primary" type="button" onClick={download}>JSON 내려받기</button><input ref={importRef} hidden type="file" accept="application/json" onChange={importJson} /></div>
+      <div className="editor-actions"><a href="../">포트폴리오 홈</a><a href="../resume/">이력 공개본 보기</a><small>이 편집기는 이력 공개본을 편집합니다.</small><button type="button" onClick={previewDraft}>편집본 미리보기</button><button type="button" onClick={() => importRef.current?.click()}>JSON 불러오기</button><button type="button" onClick={save}>임시저장</button><button className="primary" type="button" onClick={download}>JSON 내려받기</button><input ref={importRef} hidden type="file" accept="application/json" onChange={importJson} /></div>
     </header>
     <p className="editor-note">사진은 5MB 이하 파일을 선택할 수 있습니다. 내려받은 JSON을 검토한 뒤 저장소의 <code>public/portfolio-content.json</code>과 교체하면 됩니다. 사용자 승인과 검증 전에는 배포하지 마세요.</p>
     <div className="editor-grid"><nav className="editor-nav" aria-label="편집 구역">{(["profile", "career", "activities", "projects", "raw"] as Tab[]).map((item) => <button className={tab === item ? "is-active" : ""} key={item} type="button" onClick={() => setTab(item)}>{({ profile: "프로필", career: "경력", activities: "활동", projects: "프로젝트", raw: "전체 JSON" } as Record<Tab,string>)[item]}</button>)}</nav>

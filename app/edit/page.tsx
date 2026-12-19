@@ -1,3 +1,4 @@
+import "../globals.css";
 import { PUBLISHED_PORTFOLIO_CONTENT } from "../../lib/published-portfolio-content";
 import PortfolioEditor from "./portfolio-editor";
 

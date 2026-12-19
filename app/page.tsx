@@ -1,5 +1,8 @@
 import { PUBLISHED_PORTFOLIO_CONTENT } from "../lib/published-portfolio-content";
-import PortfolioSite from "./portfolio-site";
+import Portfolio from "./portfolio";
+import "../showcase/base.css";
+import "../showcase/small.css";
+import "../showcase/studio.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;
@@ -19,7 +22,7 @@ export default function Home() {
       url: profileUrl,
       sameAs: [content.identity.github],
       jobTitle: content.identity.role,
-      alumniOf: {
+      affiliation: {
         "@type": "CollegeOrUniversity",
         name: "경북대학교",
       },
@@ -35,7 +38,7 @@ export default function Home() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <PortfolioSite content={content} />
+      <Portfolio />
     </>
   );
 }

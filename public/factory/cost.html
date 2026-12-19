@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설계변경 물량과 공사비 · DatumGuard | 김서준</title>
+<meta name="description" content="가상 공장 설계 6개 안의 IFC 좌표에서 물량을 구하고 국토교통부 표준시장단가와 창원시 전기 설계내역서를 대조합니다.">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="cost.css">
+<script defer src="options-geometry.js"></script><script defer src="probes.js"></script><script defer src="cost-model.js"></script><script defer src="cost.js"></script></head>
+<body><header><a class="brand" href="../#datum">←　DatumGuard</a><nav><a href="#compare">6안 비교</a><a href="#measure">산출서</a><a href="#sources">단가 원문</a><a href="../Seojun-Kim.pdf">제출용 PDF ↗</a></nav></header>
+<main><div class="title"><div><div class="eyebrow">Industrial study　 /　 03　　 김서준</div><h1>공장 도면에서 공사비까지</h1></div>
+<p>보온재를 25 mm 감싸면 두 대안의 최소 여유는 같습니다. 개구부를 덜 넓히는 T25는 병행 작업이 하루 짧습니다. 공개 단가를 적용한 항목에서는 금액이 얼마나 달라질까요?</p></div>
+<div class="scope"><span>18 × 12 m 가상 조립동　 /　2026년 하반기 표준시장단가와 창원시 설계 사례 적용</span><a href="#limits">별도 견적 범위 ↓</a></div>
+<section class="lead">
+<div class="art"><div class="frame"><img id="rendering" src="T25-revit.png" width="1200" height="937" alt="T25 조립동의 Revit 전경. 주황색 배관이 보 아래를 지나고 오른쪽 설비 옆에 제어반이 있다.">
+
+<b class="pin one">1</b><b class="pin two">2</b><b class="pin three">3</b></div><div class="key"><b id="renderKey">T25　/　Revit</b><span>① 문틀</span><span>② 강관</span><span>③ 제어반</span></div></div>
+<div class="side"><div class="quick"><div class="eyebrow">공개 단가 적용분　 /　 원</div><label>설계안 <select id="pick"><option value="R01">R01</option><option value="R02">R02</option><option value="R03">R03</option><option value="T25" selected>T25</option><option value="T50">T50</option></select></label></div>
+<div id="headline" aria-live="polite"></div>
+<div class="ctrl"><label>보온 두께<select id="ins"><option value="0">미적용</option><option value="25" selected>25 mm</option><option value="50">50 mm</option></select></label>
+<label>케이블 4C<select id="wire"><option value="16">16 ㎟</option><option value="6">6 ㎟</option></select></label>
+<label>용접 수량<select id="weld"><option value="2">2개소</option><option value="4">4개소</option></select></label></div>
+<div id="decision"></div><p class="note">규격과 접합 수는 비교 가정입니다. 보온재는 치수 계산에만 반영하고 3D 뷰에는 표시하지 않았습니다. 화면 금액은 변경 구간에 다시 시공하는 일부 항목의 소계입니다. 전체 공사비와 실제 절감액은 산정하지 않았습니다.</p>
+<div class="bar"><a href="#measure" class="primary">물량과 단가 확인 ↓</a><button id="defaults">기본값 복원</button></div></div></section>
+<noscript>계산표를 보려면 JavaScript를 켜거나 제출용 PDF 4~5쪽을 확인하세요.</noscript>
+<section class="band" id="compare"><div class="eyebrow">01　 /　 Decision</div><h2>공간 조건을 먼저 확인합니다</h2>
+<p>최소 잔여는 문 한쪽, 보 아래, 설비 위, 제어반 양쪽에서 각각의 요구 여유를 빼고 가장 작은 값을 택했습니다. 음수는 기준 미달입니다. 안을 선택하면 아래 산출서가 바뀝니다.</p>
+<div class="wrap" id="options"></div>
+<p class="note">장비 폭 3,000 mm, 반입구 편측 200 mm, 보 이격 100 mm, 설비 위 1,200 mm, 제어반 양쪽 각 1,000 mm 가정. R00은 기존 상태입니다. 일정은 개구부 0.5㎡/일, 관 6m/일, 제어반 1일과 배선 1m/일을 가정한 기존 3팀 병행 모형입니다. 보온·접합 작업 추가 일수와 생산 중단은 제외했습니다.</p>
+<div class="bar"><a href="field.html">단면과 보온 여유 검토 ↗</a><a href="compare.html#time">기존 가상 단가·공정 실험 ↗</a></div></section>
+<section class="band" id="measure"><div class="eyebrow">02　 /　 Quantity takeoff</div><h2 id="which"></h2>
+<p id="derive"></p><div class="wrap" id="lines"></div>
+<p class="note">원 단위로 각 행을 반올림한 후 합산했습니다. 코드 링크에서 단가집 또는 설계내역서의 해당 쪽을 확인할 수 있습니다. 기존 가상 단가 실험 금액과 합산하지 않습니다.</p>
+<div class="bar"><button id="csv" class="primary">6안 산출 내역 CSV ↓</button><button id="paper">산출서 인쇄</button><a id="ifc" download>선택안 IFC ↓</a><a href="revit-check.csv" download>부재 좌표 114행 ↓</a></div>
+<div id="limits"><h3>금액에서 빠진 항목</h3><p>반입구 확대 면적은 형상 변화량입니다. 벽체 재질·두께와 공법이 정해져야 철거, 개구부 보강, 문 제작비를 계산할 수 있습니다. 제어반 본체 1대의 해체·운반·재설치, 기존 관 철거, 신규 강관·지지철물·보온재 등 별도 자재, 정전 및 가동 손실, 간접비와 부가세도 제외했습니다. 미산정 항목은 0원으로 볼 수 없습니다.</p></div>
+</section>
+<section class="band" id="sources"><div class="eyebrow">03　 /　 Cost references</div><h2>같은 단위를 써도 적용 범위는 다릅니다</h2>
+<div class="ref"><h3>01　문틀 3면</h3><p>D-01H 상부 외폭과 바닥부터 상부 끝까지의 양쪽 높이를 더합니다. 하부 문턱은 제외하고 세 면을 시멘트 모르타르로 다시 충전하는 조건입니다. 바탕 정리·비빔·충전·마무리를 포함하고 재료와 방수 코킹은 제외합니다. <a href="https://www.codil.or.kr/filebank/files/202605/helpdesk/BBS_202605081203186592.pdf?atchFileId=FILE_000000000011077&amp;fileSn=2#page=129">건축 28쪽 ↗</a></p>
+<h3>02　배관과 접합</h3><p>직선관 P-02 전장을 신설 작업 기준으로 환산했습니다. 모델 외경 300 mm만으로 호칭경은 결정되지 않습니다. 가격표의 300 mm 항목은 비교용입니다. 옥내 일반 탄소강관과 시저형 고소작업대를 가정합니다. 지지철물 설치·절단·가용접·배관시험은 강관 설치에 포함하고 본용접을 개소별로 더합니다. 슬리브·용접 재료와 작업대 이동 장비는 제외합니다. <a href="https://www.codil.or.kr/filebank/files/202605/helpdesk/BBS_202605081203186592.pdf?atchFileId=FILE_000000000011077&amp;fileSn=2#page=172">설치 172쪽</a> · <a href="https://www.codil.or.kr/filebank/files/202605/helpdesk/BBS_202605081203186592.pdf?atchFileId=FILE_000000000011077&amp;fileSn=2#page=175">용접 175쪽 ↗</a></p>
+<h3>03　보온</h3><p>유리솜 보온재 절단과 설치, 테이프와 밴드 마감 작업을 적용합니다. 일반 용접식·옥내 일반·매직테이프 마감의 보정계수는 각각 1.00입니다. 보온재·마감재와 밴드 재료비는 별도입니다. <a href="https://www.codil.or.kr/filebank/files/202605/helpdesk/BBS_202605081203186592.pdf?atchFileId=FILE_000000000011077&amp;fileSn=2#page=178">단가 178쪽</a> · <a href="https://www.codil.or.kr/filebank/files/202605/helpdesk/BBS_202605081203186592.pdf?atchFileId=FILE_000000000011077&amp;fileSn=2#page=180">보정 180쪽 ↗</a></p>
+<h3>04　추가 배선</h3><p>급전점이 고정되고 2회선을 각각 독립 1열로 신설할 때의 증분입니다. 0.6/1 kV F-CV 4C 16㎟ 기준 재료비 15,891원과 노무비 9,818원입니다. 케이블 여유분 3%와 잡자재는 이미 포함됐습니다. 6㎟는 단가 비교용입니다. 부하·실제 경로·기존 여유장 확인이 필요하며 철거·접속·단말·관로는 제외했습니다. <a href="https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01883664&amp;bidPbancOrd=000&amp;fileSeq=3&amp;fileType=&amp;prcmBsneSeCd=07#page=20">일위대가 13·14호 ↗</a></p></div>
+<div class="credits"><a href="https://www.codil.or.kr/koceaRead.do?bbsId=BBSMSTR_900000000204&amp;nttId=13281">국토교통부 공고 제2026-652호　/　2026년 하반기 건설공사 표준시장단가 ↗</a>
+<a href="https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01883664&amp;bidPbancOrd=000&amp;fileSeq=3&amp;fileType=&amp;prcmBsneSeCd=07#page=20">창원시 해양드라마세트장 복합문화공간 신축 전기공사　/　R26BK01883664-000 ↗</a></div>
+<p class="note">공공 발주 기초자료와 개별 설계 사례를 가상 모델에 적용한 학습 자료입니다. 지원자가 비교 범위를 정했고 Codex가 모델·계산 구현과 자동 검산을 맡았습니다. 6개 안에서 부재 19개씩을 고유 식별자로 대조했습니다. Revit에서 보·기둥의 표시명 54건이 달라졌지만 외곽좌표 684개는 기록 정밀도에서 일치했습니다.</p></section>
+</main><footer><a href="../#datum">김서준　 /　 BIM 설계 검토 ↗</a></footer></body></html>

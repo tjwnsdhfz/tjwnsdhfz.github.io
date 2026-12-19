@@ -4,11 +4,11 @@
 <link rel="icon" href="../favicon.png"><link rel="stylesheet" href="compare.css"><link rel="stylesheet" href="field.css">
 <script defer src="options-geometry.js"></script><script defer src="probes.js"></script>
 <script defer src="study.js"></script><script defer src="field.js"></script></head>
-<body><header><a class="brand" href="compare.html">←　조립동 설계안 비교</a><nav><a href="#test">조건 실험</a><a href="#proof">Revit 검증</a></nav></header>
+<body><header><a class="brand" href="compare.html">←　조립동 설계안 비교</a><nav><a href="cost.html">공개 단가 산출서 ↗</a><a href="#test">조건 실험</a><a href="#proof">Revit 검증</a></nav></header>
 <main>
 <div class="title"><div><div class="eyebrow">DatumGuard　 /　 Study 02　　 가상 조립동</div><h1>배관을 25 mm 더 내리면?</h1></div>
 <p>기존 균형안 R03은 보 쪽에 25 mm, 설비 쪽에 75 mm가 더 남습니다. 배관을 조금 낮춘 T50은 같은 비용과 작업일 가정에서 위아래 여유가 각각 50 mm로 같아집니다.</p></div>
-<div class="scope"><span>설계 연습용 IFC 6개 · Revit 2026에서 114개 부재의 외곽좌표 대조 · 가상 단가</span><a href="revit-check.csv" download>검증 기록 CSV ↓</a></div>
+<div class="scope"><span>설계 연습용 IFC 6개 · Revit 2026에서 19개 부재 × 6안 대조 · 가상 단가　<a href="cost.html">공개 단가 적용분 별도 보기 ↗</a></span><a href="revit-check.csv" download>검증 기록 CSV ↓</a></div>
 <section id="test">
  <div class="sheet"><div class="eyebrow">01　 /　 Pipe section</div><h2>보온재를 감쌀 공간</h2>
  <div id="diagram"></div><p class="note">연녹색은 보와 설비의 조건을 동시에 만족하는 배관 중심 높이입니다. 외경 300 mm의 수평 관을 기준으로 보와의 간격을 그렸습니다. 설비 상부는 같은 관의 다른 지점에서 계산했습니다.</p></div>
@@ -24,7 +24,7 @@
 <section class="board"><div class="eyebrow">02　 /　 Six options</div><h2>어디에서 여유가 줄어들까?</h2>
 <p>각 칸은 목표를 뺀 값입니다. 음수는 그만큼 부족하고 0은 정확히 목표에 닿습니다. 반입구는 장비를 중앙에 둔 경우의 한쪽 여유입니다.</p>
 <div id="matrix"></div>
-<p class="note">목표값은 반입구 한쪽 200 mm, 보 이격 100 mm, 설비 상부 1,200 mm, 제어반 양쪽 각각 1,000 mm로 가정했습니다. 반대쪽은 바닥 끝까지의 폭입니다. 이 페이지의 단가와 작업 속도는 최초 기본값을 사용합니다.</p>
+<p class="note">목표값은 반입구 한쪽 200 mm, 보 이격 100 mm, 설비 상부 1,200 mm, 제어반 양쪽 각각 1,000 mm로 가정했습니다. 반대쪽은 바닥 끝까지의 폭입니다. 이 화면은 가상 단가를 사용합니다. 공개 단가 산출서와 포함 범위가 달라 합산하거나 직접 비교할 수 없습니다.</p>
 <details open><summary>변경 물량과 작업일 계산</summary><div id="quant"></div>
 <p>개구부는 폭 증가분에 높이 3.6 m를 곱하고, 배선 두 회선은 제어반을 옮긴 거리만큼 늘립니다. R00을 제외한 각 안은 배관 10.5 m 전체와 제어반 1대를 옮깁니다. 높이별 이설 난이도는 같다고 가정했습니다.</p>
 <p>예를 들어 T50의 변경 직접비는 개구부 1.08 ㎡ × 50만원/㎡, 배관 10.5 m × 8만원/m, 제어반 1대 × 30만원/대, 배선 0.9 m × 10만원/m을 합한 177만원입니다.</p>

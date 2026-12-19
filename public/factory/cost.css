@@ -1,0 +1,39 @@
+body{max-width:1300px}h1{font-size:clamp(36px,3.8vw,60px)}
+.lead{display:grid;grid-template-columns:1.07fr 1fr;gap:5%;align-items:center;padding:12px 0 46px}.art{position:relative}.art img{width:100%;height:auto;display:block}
+.pin{position:absolute;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ac330d;border:2px solid white;color:white;line-height:1}.one{top:34%;left:12%}.two{top:36%;left:59%}.three{top:68%;left:69%}
+.key{display:flex;flex-wrap:wrap;gap:4px 13px;justify-content:space-between;font-size:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+#headline{display:flex;align-items:baseline;gap:10px 16px;flex-wrap:wrap}#headline strong{font-size:clamp(34px,3.7vw,55px);letter-spacing:-.05em}
+.ctrl{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 18px}label{font-size:14px;font-weight:600}select{display:block;width:100%;padding:10px 6px;font:inherit;font-size:16px;margin-top:5px;color:#132a24;background:#fff;border:1px solid #adb7b1}
+#decision{padding:20px;color:white;background:#163e3c;font-size:15px}#decision b{font-size:19px}#decision p{margin:9px 0 0}.note{margin-top:14px}
+.band{border-top:1px solid;padding:36px 0 46px}.wrap{overflow:auto;margin:20px 0 12px}.wrap td,.wrap th{padding:12px 8px;font-size:16px}.wrap th:first-child{position:sticky;left:0;background:white}.wrap thead th:first-child{background:var(--light)}
+.wrap .chosen,.wrap .chosen th{background:#e1efeb;font-weight:750;color:#0e5549}.bad{color:var(--rust)}.wrap table{min-width:695px}
+.wrap button{min-width:62px;min-height:36px;border:1px solid #95a9a3}.wrap button[aria-pressed=true]{background:#163e3c;color:white}
+#lines td:nth-child(2){text-align:left}#lines td[colspan]{text-align:right}#lines th:nth-child(2){text-align:left}
+#limits{background:#f4f4f0;padding:20px 24px;margin-top:26px}#limits h3{margin:0 0 8px}.ref{display:grid;grid-template-columns:23% 1fr}.ref>*{padding:19px 0;border-top:1px solid var(--line);margin:0}
+.credits a{display:block;margin:12px 0}.ref a,.credits a,.wrap a{color:var(--rust)}.bar{margin-top:16px}
+@media(max-width:960px){.lead,.title,.ref{grid-template-columns:1fr;gap:18px}.art{max-width:540px;margin:auto}.ref p{border:0;padding:0}.ref h3{padding-bottom:0}.scope{display:block}.scope a{display:block;margin-top:10px}.art img{max-height:350px;object-fit:contain}.art{max-width:445px}.lead{padding:0 0 22px}.title{margin:30px 0 18px}}
+@media(max-width:600px){.pin{width:24px;height:24px;font-size:13px}.key b{width:100%}.ctrl{gap:5px}.ctrl select{font-size:14px;padding:10px 1px}#decision{padding:15px}#decision b{font-size:16px}.wrap td,.wrap th{font-size:14px}.wrap table{min-width:590px}#lines th:first-child{min-width:125px}.band{padding:26px 0}header{gap:12px}header nav{gap:14px}}
+@media print{.lead,.title,header,.scope,footer,#compare,.bar,button,#sources .note{display:none!important}#measure:before{content:"DatumGuard　 /　 가상 조립동 · 공개 단가 적용분";font-weight:700}#sources{break-before:page}.band{padding:12px 0}.wrap{overflow:visible}.wrap table{min-width:0}.wrap td,.wrap th{font-size:12px;padding:8px 4px}.ref{grid-template-columns:23% 1fr}body{font-size:13px;width:96%}}
+.side .primary{padding:11px 15px;background:#193e39;color:white}.side .primary:hover{background:#ac330d}.side{min-width:0}.ctrl>*{min-width:0}.pin{pointer-events:none}.wrap:focus-visible{outline:2px solid var(--rust)}#lines .chosen th{min-width:100px}.key b{white-space:nowrap}@media(max-width:545px){#options th:first-child{min-width:80px}.wrap th:first-child{max-width:unset}.wrap{border-right:1px solid var(--line)}.art{width:100%}.scope{font-size:14px}}
+.frame{position:relative}.frame .pin{transform:translate(-50%,-50%)}.frame .one{left:13%;top:42%}.frame .two{top:44%;left:61%}.frame .three{top:81%;left:72%}
+.quick{display:flex;align-items:center;justify-content:space-between}.quick label{display:flex;align-items:center;gap:9px}.quick select{width:auto;padding:6px 12px;margin:0}
+@media screen and (max-width:700px){
+ #lines table,#options table{min-width:0}#options thead,#lines thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .wrap{border-right:none}#lines tbody,#options tbody,.wrap table{display:block}
+ #lines tr,#options tr{display:grid;align-items:center;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:8px 0;gap:4px}
+ #options tr{grid-template-columns:1fr 1fr 1fr}
+ #lines th:first-child,#options th:first-child{position:static;min-width:0;grid-row:1;grid-column:1/-1}
+ #options th:first-child{grid-column:1}
+ #lines td,#lines th,#options td,#options th{padding:4px 5px;border:0;font-size:15px;text-align:left;white-space:normal}
+ #lines th small{display:inline;margin-left:12px}
+ #lines td:nth-child(2){grid-column:1/-1;background:#f4f6f3;font-size:13px}
+ #lines td:last-child,#options td:last-child,#lines td[colspan]{grid-column:2/-1;grid-row:1;text-align:right;font-weight:720;color:#155b4a;background:transparent}
+ #options td:nth-child(5){grid-column:1}#options td:nth-child(3),#options td:nth-child(6){grid-column:2/-1}
+ #options td:nth-child(4){grid-row:4;grid-column:1/-1}
+ #options td:before,#lines td:before{display:block;color:#52615b;font-size:12px;font-weight:500}
+ #options td:nth-child(2):before{content:"문폭 mm"}#options td:nth-child(3):before{content:"개구 증가 ㎡"}#options td:nth-child(4):before{content:"제어반 이동 mm"}
+ #options td:nth-child(5):before{content:"최소 잔여 mm"}#options td:nth-child(6):before{content:"병행 일"}#options td:nth-child(7):before{content:"부분 소계 원"}
+ #lines td:nth-child(3):before{content:"물량"}#lines td:nth-child(4):before{content:"단가 원"}#lines td:nth-child(5):before{content:"금액 원"}
+ #lines th small{display:block;margin:0}#lines td:nth-child(5){grid-column:2}
+ #lines td[colspan]{font-size:17px}#decision b{font-size:15px}
+}

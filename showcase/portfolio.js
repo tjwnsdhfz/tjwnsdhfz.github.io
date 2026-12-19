@@ -30,8 +30,8 @@ const coverNotes=[
  ['한국과학기술회관 2관','탐지 후보 11개 중 채택','3','구간','입면 경계 비교','context','외장재 개념 렌더링'],
  ['국내 한 세대 · 2017. 04','일평균 방식의 오차가 더 작음','220','원','15일 예측 비교','hillu','가상 단지 실행 화면']
 ];
-const firstLink=(i)=>['factory/compare.html','context/index.html','#forecast'][i];
-const firstAction=(i)=>['공간·비용·공정 비교','11개 후보 검토','15일 예측 비교'][i];
+const firstLink=(i)=>['factory/cost.html','context/index.html','#forecast'][i];
+const firstAction=(i)=>['공개 단가 산출서','11개 후보 검토','15일 예측 비교'][i];
 function feature(i){
  const [site,caption,value,unit,act,key,media]=coverNotes[i];
  return `<a class="callout" href="#${key}" aria-label="${works[i].title} ${act}">
@@ -41,7 +41,7 @@ function feature(i){
 }
 function intro(i){
  const [title,line,explanation,cta,href]=[
-  ['도면을 읽고<br>설계 대안을 비교합니다.','제어반을 옮기면 반대편에는 얼마가 남을까요?','AI로 만든 가상 조립동 4개 안의 공간과 공사비, 작업일을 비교합니다.','공장 대안 비교','factory/compare.html'],
+  ['도면을 읽고<br>설계 대안을 비교합니다.','설계 변경으로 어떤 작업이 얼마나 늘어날까요?','가상 공장 6개 안을 Revit에서 대조하고, 공개 단가로 변경 물량의 비용을 계산했습니다.','공장 6안 비교','factory/cost.html'],
   ['사진에서 찾은 창을<br>도면과 대조합니다.','유리에 비친 창도 건물의 창일까요?','설계자가 AI의 제안을 보고 반영할 경계를 정하도록 검토 절차를 기획했습니다.','입면 검토 보기','#context'],
   ['한 달의 전기요금을<br>보름 만에 예측합니다.','AI는 단순한 일평균 계산보다 얼마나 정확할까요?','팀장으로 예산과 요금 기준을 기획하고, 후속 실험에서 두 예측을 비교했습니다.','15일 예측 비교','#forecast']
  ][i];
@@ -72,8 +72,8 @@ function index(own=false){
  <div class="links">${pdf}<a href="#awards">수상 내역　↗</a></div></div></div>`}
  <div class="spread sectionTitle">${own?'<h1>Selected work</h1>':'<h2>Selected work</h2>'}<span>01 — 03</span></div>
  ${works.map((w,i)=>`<article class="workrow"><figure><a class="thumb exhibit x${i}" href="${i===0?'factory/compare.html':'#'+w.id}" aria-label="${w.title} ${i===0?'가상 공장 검토':'프로젝트 보기'}"><img loading="lazy" alt="${['가상 공장의 반입구, 배관과 제어반 배치','유리 구간을 표시한 입면 시연 모델','국내 단지 7개월의 예측 오차 비교'][i]}" src="${['factory/R03.svg','context/model.png','assets/months.svg'][i]}"></a><figcaption>${['가상 조립동 R03 · AI로 만든 설계안과 변경 물량 비교','한국과학기술회관 2관 · 입면 모델 시연','국내 단지 월별 요금 환산 오차 · 매월 15일 기준'][i]}</figcaption></figure>
- <div><span class="label">${w.no}　/　${w.tag}</span><h2><a href="#${w.id}">${w.title} ${icon('up')}</a></h2><p>${i===0?"배관 간섭부터 가상 공장의 장비 반입까지 검토합니다.":w.short}</p>
- <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["과거 배관 조치 분류 · 설계 변경 대조","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>결과</b><span>${['학교 배관 73쌍 검토 · 가상 조립동 4안의 공간·물량·비용·공정 비교','시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건','국내 단지 7개월 중 4개월은 AI의 오차가 더 작음'][i]}</span></div>
+ <div><span class="label">${w.no}　/　${w.tag}</span><h2><a href="#${w.id}">${w.title} ${icon('up')}</a></h2><p>${i===0?"가상 조립동 6개 안의 부재 좌표 684개를 대조하고 5개 공종에 공개 단가를 적용했습니다.":w.short}</p>
+ <div class="brief"><b>내 역할</b><span>${w.role}</span><b>AI 활용</b><span>${["과거 배관 조치 분류 · 설계 변경 대조","사진에서 창과 문 후보 탐지","남은 기간의 전력 사용량 예측"][i]}</span><b>결과</b><span>${['학교 배관 73쌍 · 공장 6안의 공간·물량·비용·공정 비교','시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건','첫 알림 19건 중 적시 안내 AI 17건 · 일평균 16건'][i]}</span></div>
  <div class="links"><a href="#${w.id}" class="line">사례 읽기　↗</a><a href="${firstLink(i)}" class="line">${firstAction(i)}　↗</a>${i===0?'<a class="line" href="factory/">초기 검토　↗</a>':''}${i!==1?out(w.demo,w.action,'line'):''}</div></div></article>`).join('')}
  <div class="spread sectionTitle archive"><h2>Archive</h2><span>그 밖의 작업</span></div>
  <a class="more water" href="#water"><span>100 Days Without Rain</span><small>집수 계획과 물 수지 실험</small><b>↗</b></a>

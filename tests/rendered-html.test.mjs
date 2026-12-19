@@ -116,3 +116,25 @@ test("factory geometry and scope drive quantity, price and timeline independentl
   const home=await readFile(new URL("../out/index.html",import.meta.url),"utf8");
   assert.match(home,/href="factory\/compare.html"/);
 });
+
+test("public unit prices and IFC quantities stay distinct from the hypothetical four-plan study", async () => {
+  const out = (file) => readFile(new URL('../out/' + file, import.meta.url), 'utf8');
+  const box = {window:{}};
+  const vm = await import('node:vm');
+  for(const f of ['options-geometry','probes','cost-model']) {
+    vm.runInNewContext(await out('factory/'+f+'.js'), box);
+  }
+  const models = {...box.window.DG_BOXES,...box.window.DG_PROBES};
+  const calc = (key, ...args)=>box.DGCost.takeoff(models,key,...args);
+  assert.deepEqual(Object.keys(models).map(k=>calc(k).amount),[0,2425053,2414017,2416964,2415491,2416964]);
+  const sample = calc('T25');
+  assert.deepEqual(Array.from(sample.lines,l=>l.amount), [44968,1539920,181574,627176,21853]);
+  assert.equal(sample.min,25);
+  assert.equal(calc('T50').min,25);
+  assert.equal(calc('T50',0).min,50);
+  assert.equal(calc('R03',50).min,-25);
+  assert.equal(calc('T25',25,16,4).amount - sample.amount, 181574);
+  assert.equal(calc('T25',25,6).lines.at(-1).amount,12710);
+  assert.throws(()=>calc('T25',30));
+  assert.match(await out("index.html"), /factory\/cost\.html/);
+});

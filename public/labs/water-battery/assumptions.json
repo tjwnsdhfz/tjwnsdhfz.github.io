@@ -1,0 +1,32 @@
+{
+  "roof_area_m2": 45000,
+  "pedestrian_paving_m2": 35000,
+  "roof_coefficient": 0.9,
+  "paving_coefficient": 0.65,
+  "treatment_yield": 0.9,
+  "capacity_m3": 6000,
+  "reserve_m3": 500,
+  "daily_other_m3": 5,
+  "stages_days_litres_per_person": [
+    [
+      20,
+      32.5
+    ],
+    [
+      25,
+      27.5
+    ],
+    [
+      25,
+      22.5
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      5,
+      10
+    ]
+  ]
+}

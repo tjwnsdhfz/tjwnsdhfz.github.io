@@ -1,10 +1,12 @@
 import { PUBLISHED_PORTFOLIO_CONTENT } from "../lib/published-portfolio-content";
 import Portfolio from "./portfolio";
+import { ArrowUpRight } from "@untitledui/icons/ArrowUpRight";
 import "../showcase/base.css";
 import "../showcase/small.css";
 import "../showcase/studio.css";
 import "../showcase/edition.css";
 import "../showcase/b2-cover.css";
+import "../showcase/labs.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;
@@ -40,6 +42,9 @@ export default function Home() {
           __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
+      <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+        <defs><g id="external-link-icon"><ArrowUpRight size={16} /></g></defs>
+      </svg>
       <Portfolio />
     </>
   );

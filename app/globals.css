@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+@font-face{font-family:Pretendard;src:url("../public/assets/pretendard.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root {
   --paper: #f8f7f3;
@@ -7,13 +7,14 @@
   --line: #d8dbd1;
   --accent: #a7472e;
   --soft: #eeeee6;
-  --mono: "IBM Plex Mono", Consolas, monospace;
-  --display: "Manrope", "Noto Sans KR", sans-serif;
-  --body: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --mono: Pretendard, sans-serif;
+  --display: Pretendard, sans-serif;
+  --body: Pretendard, sans-serif;
   --gutter: clamp(20px, 4.2vw, 66px);
 }
 
 * { box-sizing: border-box; }
+button,input,select,textarea,code,kbd,samp,pre,tt,svg text{font-family:Pretendard,sans-serif}
 html { scroll-behavior: smooth; background: var(--paper); scroll-padding-top: 100px; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }

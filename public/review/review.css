@@ -1,7 +1,7 @@
-@font-face{font-family:Manrope;src:url(../assets/manrope.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Pretendard;src:url(../assets/pretendard.woff2) format("woff2");font-weight:100 950;font-display:swap}
+@font-face{font-family:Pretendard;src:url(../assets/pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
+button,input,select,textarea,code,kbd,samp,pre,tt,svg text{font-family:Pretendard,sans-serif}
 *{box-sizing:border-box}
-:root{--ink:#191a17;--line:#d3d6d0;--soft:#f2f3f0;--red:#ce3412;--faint:#62665e;font:16px/1.58 Manrope,Pretendard,sans-serif;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+:root{--ink:#191a17;--line:#d3d6d0;--soft:#f2f3f0;--red:#ce3412;--faint:#62665e;font:16px/1.58 Pretendard,sans-serif;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
 body{margin:0 auto;width:min(1160px,91%)}
 p,figure,h1,h2,h3{margin:0}
 header,nav,.split,.title,.bar,footer,.opts{display:flex;align-items:center;gap:1.2rem}

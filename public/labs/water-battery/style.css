@@ -1,0 +1,152 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #173943;
+  --muted: #46616a;
+  --teal: #006d66;
+  --line: #c0cfcc;
+  --risk: #a73b12;
+  --paper: #f9faf5;
+  font: 16px/1.5 Pretendard,sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+body, h1, h2 { margin: 0 }
+main { max-width: 1350px; padding: 20px 4% 54px; margin: auto }
+section, div, input { min-width: 0 }
+.mast, .headline, .inputs, .timeline, .zoomHead, .examples, h2, nav, .legend, .daily {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.mast { border-top: 3px solid; padding: 10px 0; font-weight: 700; color: var(--muted); font-size: .86rem }
+.headline { margin: 6px 0 18px }
+h1 { font-size: clamp(1.8rem, 3.5vw, 3.1rem); letter-spacing: -.06em; line-height: 1.2 }
+h1 span, h2 span, .answer, .daily b, td:last-child { color: var(--teal) }
+.answer { font-weight: 700; white-space: nowrap }
+.answer strong { margin-left: .25em; font-size: 2rem; letter-spacing: -.04em; line-height: 1 }
+.inputs { gap: 4%; padding: 12px 0; border-block: 1px solid var(--ink) }
+.field { display: grid; grid-template-columns: auto 1fr 86px auto; align-items: center; gap: 9px; flex: 1 }
+label, button, input, .field span { font: inherit; font-weight: 700 }
+button, input, a { min-height: 44px; min-width: 44px }
+button, input[type=range] { cursor: pointer; accent-color: var(--teal) }
+button { color: var(--ink); background: transparent; border: 1px solid #74918e; border-radius: 4px; padding: 6px 14px }
+button:hover, button[aria-pressed=true] { background: var(--ink); color: white }
+#reset { background: white; color: #17212b; border: 1px solid #869a9c; white-space: nowrap }
+#reset:hover { background: #eaf1ff }
+:focus-visible { outline: 3px solid #d65415; outline-offset: 2px }
+input { margin: 0; color: var(--teal); width: 100% }
+input[type=number] { background: white; text-align: center; border: 1px solid #74918e; font-size: 1.15rem; border-radius: 3px }
+input:invalid { border: 2px solid var(--risk) }
+.risk, #warning, td.risk, .daily .risk { color: var(--risk); fill: var(--risk) }
+.drawings { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5%; margin: 18px 0 8px }
+h2 { justify-content: flex-start; font-size: 1.25rem; letter-spacing: -.03em; gap: 8px }
+h2 span { font-size: .86em; letter-spacing: 0 }
+small { margin-left: auto; font-size: .86rem; font-weight: 400; color: var(--muted) }
+small b { color: var(--ink) }
+.drawings section { display: flex; flex-direction: column }
+svg { display: block; width: 100%; overflow: visible }
+svg text { fill: var(--ink) }
+#section { margin-top: 10px; font-size: 17px; flex: auto }
+#section .bold { font-weight: 700; fill: #004e52 }
+#section .big { font-size: 21px }
+.draft, .pipe { stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linejoin: round }
+.pipe { stroke: #02796f; stroke-width: 3 }
+.highlight { fill: none }
+.selected .highlight { fill: #21b0ae0d; stroke: #439389; stroke-dasharray: 4 4 }
+.legend { justify-content: flex-start; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; font-size: .85rem; margin: 12px 0 4px }
+.legend span::before { display: inline-block; width: 24px; content: ""; vertical-align: middle; margin-right: 6px }
+.base::before { border-top: 3px dashed var(--ink) }
+.now::before { border-top: 4px solid #048a81 }
+.chartKey { font-size: .82rem; color: var(--muted); padding-block: 3px }
+.chartKey span { font-weight: 700; color: var(--ink) }
+#chart { flex: 1; min-height: 230px; height: 0; font-size: 13px }
+.grid { stroke: var(--line) }
+.boundary { stroke: #91a69e; stroke-dasharray: 3 4 }
+.target { stroke: var(--risk); stroke-width: 1.5; stroke-dasharray: 6 3 }
+.cursor { stroke: var(--ink); stroke-width: 1.5 }
+.series, .reference { stroke: #048a81; stroke-width: 4.5; fill: none; stroke-linejoin: round }
+.reference { stroke: var(--ink); stroke-dasharray: 7 5; stroke-width: 2.3 }
+.event { fill: var(--risk) }
+.active, .original { fill: var(--teal); stroke: white; stroke-width: 1.5 }
+.original { fill: var(--ink) }
+.timeline { gap: 2%; background: #e4efeb; padding: 8px 16px }
+.timeline label { min-width: 116px }
+.timeline input { flex: 1 }
+.daily { gap: 1.6vw; font-size: .9rem; flex-wrap: wrap }
+.daily b { margin-left: 4px; font-size: 1rem }
+p { line-height: 1.7; color: var(--muted); margin: 10px 0 16px }
+.hint { font-size: .88rem; margin-top: 6px }
+.comparison, .panel, footer { margin-top: 30px; padding-top: 14px; border-top: 2px solid var(--ink) }
+table { border-collapse: collapse; width: 100%; margin-top: 12px; table-layout: fixed }
+th, td { padding: 7px 12px; text-align: right; border-bottom: 1px solid var(--line) }
+th:first-child { text-align: left }
+thead { background: #e9ede8 }
+td:last-child { font-weight: 700 }
+.examples, nav { justify-content: flex-start; flex-wrap: wrap; gap: 8px }
+.examples b { margin-right: 10px }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px }
+.steps button[aria-pressed=true] { background: var(--teal) }
+#formula { border-left: 4px solid var(--teal); padding: 12px 16px; white-space: pre-line; line-height: 1.8; background: #e4efeb; margin: 10px 0 18px }
+.sheet, .crop { position: relative }
+.sheet img, .crop img { display: block; width: 100%; height: auto }
+.sheet button { position: absolute; border: 2px dashed var(--ink); padding: 0; background: transparent }
+.sheet button span { position: absolute; top: 0; left: 0; color: white; background: var(--ink); width: 26px; line-height: 26px }
+.sheet button[aria-pressed=true], .sheet button:hover { border: 3px solid var(--risk); background: #ffb37721 }
+.sheet button[aria-pressed=true] span { background: var(--risk) }
+.zoomHead { margin: 14px 0 8px }
+.zoomHead button { flex-shrink: 0 }
+.viewer { overflow: auto; background: #e9ede8; max-height: 75vh }
+.crop { overflow: hidden; width: min(100%, 850px); margin: auto }
+.crop.large { width: min(200%, 1700px) }
+.crop img { position: absolute }
+nav a { display: inline-flex; align-items: center; padding-right: 12px; color: var(--teal) }
+@media (max-width: 1050px) {
+  .timeline { display: grid; grid-template-columns: auto 1fr; gap: 0 14px }
+  .daily { grid-column: 1 / -1; padding: 4px 0 }
+  .inputs { gap: 14px }
+  .field { gap: 6px; grid-template-columns: auto 1fr 76px auto }
+}
+@media (max-width: 850px) {
+  main { max-width: 670px; padding: 12px 4% 38px }
+  .headline, .mast { flex-wrap: wrap; gap: 5px }
+  .inputs { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 6px 0 }
+  #reset { grid-column: 2; grid-row: 1 / 3; padding: 6px 9px }
+  .drawings { grid-template-columns: 1fr; gap: 18px }
+  #chart { flex: auto; height: 260px }
+  .field { grid-template-columns: 85px 1fr 76px 34px }
+  .legend { margin-top: 6px }
+}
+@media (max-width: 560px) {
+  .mast { font-size: .75rem; padding: 7px 0 }
+  .headline { margin: 0 0 8px; gap: 14px; flex-direction: column; align-items: flex-start }
+  .answer strong { font-size: 1.55rem }
+  #reset { position: absolute; right: 0; bottom: calc(100% + 3px); font-size: .88rem }
+  .inputs { position: relative; grid-template-columns: 1fr; font-size: .92rem }
+  .field { grid-template-columns: 76px 1fr 69px 30px }
+  h2 { font-size: 1.06rem; gap: 5px }
+  small { font-size: .78rem }
+  .drawings { margin-top: 12px; gap: 10px }
+  .legend { font-size: .77rem; column-gap: 10px }
+  .legend span::before { width: 16px; margin-right: 3px }
+  #chart { height: 237px; font-size: 12px }
+  .daily { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px }
+  .daily span { display: flex; justify-content: space-between; align-items: baseline }
+  .daily b { font-size: .9rem }
+  .timeline { padding: 6px 8px; font-size: .92rem }
+  .timeline label { min-width: 95px }
+  table, .examples, .panel, p, nav { font-size: .89rem }
+  th, td { padding: 9px 2px }
+  th:first-child { width: 36% }
+  .examples b { width: 100% }
+  .examples button { padding: 6px 10px }
+  .steps button { padding: 6px 3px; font-size: .88rem }
+  #formula { padding: 9px; word-break: normal }
+  .zoomHead { font-size: .82rem }
+  .sheet button span { width: 19px; line-height: 19px }
+}
+@media (max-width: 355px) {
+  .daily { grid-template-columns: 1fr }
+  h1 { font-size: 1.6rem }
+  .field { grid-template-columns: 74px 1fr 65px 28px }
+  table { font-size: .81rem }
+}

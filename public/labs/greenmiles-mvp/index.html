@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self'; font-src 'self' file:">
+  <title>두 영수증 비교 실험 · GreenMiles</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="pretendard.css">
+</head>
+<body>
+<div class="lab-nav"><a href="../../#labs" aria-label="기술 실험 목록으로 돌아가기"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg>실험 목록</a><b>GreenMiles</b><a href="https://github.com/tjwnsdhfz/greenmiles-mvp" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7m0 0H7m10 0v10"></path></svg></a></div>
+<main>
+  <header>
+    <div class="brand"><b>GreenMiles</b> / 영수증 실험</div>
+    <button id="reset" type="button">↺ 초기화</button>
+  </header>
+  <h1>품목을 바꾸면 무엇이 달라질까?</h1>
+  <p id="delta" role="status"></p>
+  <p class="hint">구매액은 시연용입니다. 품목을 고르면 거리와 인증이 바뀝니다. <strong>영수증의 값을 누르면 계산식이 보입니다.</strong></p>
+  <noscript>이 실험을 실행하려면 자바스크립트를 켜세요.</noscript>
+  <section id="receipts" aria-label="변경 전후 영수증">
+    <div class="pair" id="inputs"></div>
+    <div id="totals"></div>
+    <div id="steps"></div>
+    <div class="pair ends" aria-hidden="true"><div></div><div></div></div>
+  </section>
+  <aside id="trace" aria-live="polite" aria-atomic="true"></aside>
+  <section class="plot" aria-labelledby="plot-title">
+    <h2 id="plot-title">거리만 바꿔 보면</h2>
+    <p>각 영수증의 구매액과 인증을 고정했습니다. 50km를 넘으면 지역 혜택이 사라지고, 200km를 넘으면 거리 배수가 다시 낮아집니다. 막대 길이는 지표별 최댓값을 기준으로 합니다.</p>
+    <p class="legend"><b class="before">● 변경 전</b> <b class="after">■ 변경 후</b> · 테두리는 현재 거리</p>
+    <div id="chart"></div>
+    <p class="limit"><strong>포인트와 예상 탄소 기여도의 순서가 뒤집힐 수 있습니다.</strong>
+      시연 예시에서 포인트는 딸기가 높지만, 바나나는 긴 거리에 계수를 곱해 예상 탄소 기여도가 더 큽니다.
+      식에 중량과 운송수단이 없고 코드에는 0.00018의 출처가 없습니다. 이 수치로 친환경 우열을 판단할 수 없습니다.</p>
+  </section>
+  <footer>품목 4개는 data.ts의 시연 자료입니다. 별도 적립 기록은 사용하지 않습니다.
+    구매 인증이나 지갑 적립 없이 calculate.ts의 계산만 재현합니다. <strong>MRV 미제출</strong></footer>
+</main>
+<template id="ticket">
+  <div class="ticket">
+    <div class="label"><b></b><span>MRV 미제출</span></div>
+    <select></select>
+    <div class="fields">
+      <label data-input="amount">구매액 (원)<input type="number" min="0" step="1" inputmode="numeric" required></label>
+      <label data-input="distance">거리 (km)<input type="number" min="0" step="any" inputmode="decimal" required></label>
+      <label data-input="cert"><input type="checkbox">저탄소 인증 <b></b></label>
+    </div>
+    <div class="state"></div>
+    <div class="error" role="alert"></div>
+  </div>
+</template>
+</body>
+</html>

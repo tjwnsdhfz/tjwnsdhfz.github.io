@@ -1,0 +1,437 @@
+/* Loaded after the three former covers. Keep shell and route typography in sync. */
+:root {
+  --ink: #17212b;
+  --low: #59616b;
+  --paper: #f3f5f7;
+  --rule: #d9dfe5;
+  --action: #1452cc;
+  --on-dark: #7fb0ff;
+  --red: var(--action);
+  --accent: var(--action);
+  --pad: clamp(24px, 5vw, 104px);
+  --mast-height: 72px;
+  --section-size: 40px;
+  --title-size: 64px;
+  font: 400 17px/1.6 Pretendard;
+  color: var(--ink);
+  background: white;
+}
+#folio, #folio *, #folio ::before, #folio ::after { font-family: Pretendard; }
+#folio { font-size: 17px; line-height: 1.6; }
+#folio :is(h1,h2,h3,b,strong) { font-weight: 700; }
+#folio h1 { font-size: var(--title-size); }
+#folio h2 { font-size: var(--section-size); }
+#folio :is(h1,h2,h3) { letter-spacing: -.045em; line-height: 1.2; }
+#folio :is(small,button,summary,.label,.line,.links,.primary,.path) { font-weight: 600; }
+#folio :is(a,button,summary,input,select):focus-visible { outline: 3px solid var(--action); outline-offset: 4px; }
+#folio :is(button,select,input[type="range"],.primary,.line,.links a,.sources a) { min-height: 48px; }
+#folio :is(.primary,.line,.links a,.sources a) { display: inline-flex; align-items: center; gap: 8px; }
+#folio .primary { background: var(--action); color: white; border-radius: 100px; padding: 12px 20px; }
+#folio .primary:hover, #folio .b2-cta:hover { background: var(--ink); color: white; }
+#folio .ico { width: 1.15em; height: 1.15em; }
+#folio :is(a,button) { transition: color .18s, background-color .18s, border-color .18s; }
+#folio .wrap, #folio #mast { width: min(calc(100% - 2 * var(--pad)), 1480px); margin-inline: auto; }
+#folio #mast, #folio.home #mast {
+  position: relative;
+  height: var(--mast-height);
+  gap: 24px;
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+}
+#folio.home #mast { border-bottom: 0; }
+#mast .name { font-size: 24px; gap: 8px; font-weight: 700; }
+#mast .discipline { color: var(--low); font-weight: 400; }
+#mast .discipline b, #mainlinks { font-weight: 600; }
+#mainlinks a, #mast .name, #mobile a, #mobile button, #zoom button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+#folio #mainlinks .download { border: 1px solid var(--rule); border-radius: 100px; gap: 8px; font-size: 14px; }
+#folio.home #mast a:hover, #folio #mainlinks a[aria-current], #mobile a[aria-current] { color: var(--action); }
+#folio #mainlinks .download:hover, #folio.home #mainlinks .download:hover {
+  color: var(--action);
+  border-color: var(--action);
+  background: var(--paper);
+}
+#mainlinks a::after { bottom: 4px; height: 2px; }
+#mobile nav { gap: 8px; margin: 24px 0 8px; font-weight: 600; }
+#mobile nav a, #mobile button, #zoom button { gap: 8px; }
+#mobile nav a[href^="mailto"] { font-size: 17px; }
+#folio #foot { padding-inline: max(var(--pad), (100% - 1480px) / 2); gap: 24px; }
+#foot .label { color: var(--rule); }
+#foot .links { gap: 8px 24px; }
+#foot button { width: 48px; display: grid; place-items: center; }
+#foot .links .ico { width: 18px; }
+#folio #foot :is(a,button):hover { color: var(--on-dark); }
+#folio #foot :focus-visible { outline-color: var(--on-dark); }
+#folio #foot a[href^="mailto"] { font-size: clamp(26px, 3vw, 48px); font-weight: 600; }
+
+/* The model and its callout share an uncropped coordinate space inside the viewport. */
+.b2-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(496px, calc(100svh - var(--mast-height) - 120px), 960px);
+  background: var(--paper);
+  overflow: hidden;
+}
+.b2-copy { padding-block: 64px; pointer-events: none; }
+.b2-copy > * { width: fit-content; pointer-events: auto; }
+.b2-kicker, .case-topic { color: var(--low); font-size: 15px; font-weight: 600; }
+#folio .b2-copy h1 {
+  font-size: min(4.4vw, var(--title-size));
+  letter-spacing: -.055em;
+  line-height: 1.16;
+  margin: 16px 0 24px;
+  text-wrap: initial;
+}
+.b2-copy h1 span { display: block; }
+.b2-intro { max-width: 36vw; color: var(--low); }
+.b2-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; }
+.b2-actions a, .lab-heading a, .lab-return, .lab-related, .lab-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.b2-actions .b2-cta {
+  min-height: 56px;
+  padding: 12px 24px;
+  gap: 16px;
+  background: var(--action);
+  color: white;
+  border-radius: 100px;
+}
+.b2-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.b2-model {
+  position: absolute;
+  width: 75%;
+  background: var(--paper);
+  left: 42%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.b2-model picture, .b2-model img { display: block; width: 100%; height: auto; }
+.b2-model picture, .workrow:first-of-type .case-cover img { mix-blend-mode: multiply; }
+
+/* Center of the supply duct at (910, 554) in the 1700 × 1148 Revit view. */
+.duct-link {
+  position: absolute;
+  left: 53.53%;
+  bottom: 51.74%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  height: clamp(120px, 26%, 236px);
+  color: var(--action);
+}
+.duct-link span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 16px;
+  gap: 8px;
+  background: white;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  white-space: nowrap;
+  transition: color .18s, background-color .18s;
+}
+.duct-link::before, .duct-link::after {
+  content: "";
+  position: absolute;
+  background: var(--action);
+}
+.duct-link::before { top: 48px; bottom: 0; width: 2px; }
+.duct-link::after { width: 16px; height: 16px; bottom: -8px; border-radius: 50%; border: 3px solid white; }
+.duct-link:is(:hover,:focus-visible) span { background: var(--action); border-color: var(--action); color: white; }
+
+/* The home grid and gallery use the same 16:10 artwork, without cropping. */
+.lab-strip { padding-block: 40px 72px; scroll-margin-top: 8px; }
+#folio .lab-strip:focus { outline: none; }
+.lab-heading, .lab-toolbar, .lab-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.lab-heading { margin-bottom: 24px; }
+.lab-heading a { color: var(--action); }
+.lab-heading a:hover, .lab-return:hover, .lab-related:hover, .lab-source:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lab-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px 24px; }
+.lab-card { position: relative; min-width: 0; }
+.lab-card[hidden] { display: none; }
+.lab-demo { display: block; height: 100%; border-radius: 16px; }
+.lab-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 16px;
+  background: var(--paper);
+  outline: 1px solid rgb(23 33 43 / 10%);
+  outline-offset: -1px;
+  transition: outline-color .18s;
+}
+.lab-demo:is(:hover,:focus-visible) .lab-preview { outline: 2px solid var(--action); outline-offset: -2px; }
+.lab-name, .lab-source { font-size: 14px; color: var(--low); }
+.lab-name { display: flex; align-items: center; min-height: 48px; font-weight: 600; padding-right: 80px; }
+.lab-source {
+  position: absolute;
+  right: 0;
+  top: 0;
+  /* Percent margins resolve against the article width. Start below the preview. */
+  margin-top: 62.5%;
+  gap: 4px;
+}
+#folio .lab-source, #folio .lab-related { width: max-content; max-width: 100%; white-space: nowrap; }
+#folio .lab-source svg, #folio .lab-related svg { flex: 0 0 16px; width: 16px; height: 16px; }
+#folio .lab-source { justify-content: flex-end; min-width: 74px; }
+#folio .lab-related:hover, #folio .lab-source:hover { color: var(--action); }
+#folio .lab-card h3 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -.035em;
+}
+.lab-card h3 small {
+  color: var(--low);
+  background: var(--paper);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+.lab-card h3::after {
+  content: "";
+  flex: 0 0 9px;
+  height: 9px;
+  margin: 0 5px 0 auto;
+  border: solid var(--action);
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.lab-card p { color: var(--low); font-size: 16px; line-height: 1.5; margin-top: 8px; }
+.lab-related { gap: 8px; font-size: 15px; }
+.lab-related span { color: var(--low); margin-right: 8px; font-size: 14px; font-weight: 400; }
+.lab-strip .lab-related { margin-top: 24px; }
+#folio .lab-gallery { max-width: 1200px; padding-top: 24px; }
+.lab-return { font-size: 15px; }
+.lab-gallery h1 { margin-top: 24px; }
+.lab-gallery .lab-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 48px 32px; }
+.lab-gallery .lab-name { font-size: 15px; }
+#folio .lab-gallery .lab-card h3 { font-size: 28px; }
+.lab-gallery .lab-card p { font-size: 17px; line-height: 1.6; }
+.lab-toolbar { margin: 32px 0; }
+.lab-count { color: var(--low); font-size: 15px; font-variant-numeric: tabular-nums; }
+/* Untitled UI text group with a Material selection indicator and larger touch targets. */
+.lab-filters {
+  display: grid;
+  grid-template-columns: 106px 144px 160px 112px;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 5%);
+}
+.lab-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 8px;
+  border-radius: 0;
+  background: white;
+  border: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-filters button:first-child { border-radius: 9px 0 0 9px; }
+.lab-filters button:last-child { border-radius: 0 9px 9px 0; }
+.lab-filters button:hover { color: var(--action); background: #f6f8fb; }
+.lab-filters button:focus-visible { position: relative; z-index: 1; }
+.lab-filters button[aria-pressed="true"] { background: #eaf1ff; color: #104cbf; }
+.lab-filters button[aria-pressed="true"]::before {
+  content: "";
+  width: 12px;
+  height: 7px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.lab-end { border-top: 1px solid var(--rule); padding-top: 24px; margin-top: 48px; }
+
+/* Case index, profile, awards and retained interactive case pages. */
+#folio .listing .sectionTitle { padding: 0 0 24px; }
+#folio .workrow { padding: 64px 0; gap: 5%; }
+.case-cover {
+  display: block;
+  background: var(--paper);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.case-cover picture, .case-cover img { display: block; width: 100%; height: auto; }
+.case-cover img { transition: transform .45s; }
+.case-cover:hover img { transform: scale(1.025); }
+#folio .workrow h2 { margin: 8px 0 16px; }
+#folio .workrow h2 .ico { width: .6em; height: .6em; vertical-align: .15em; }
+#folio .workrow p, #folio :is(.greeting,.bio,.block,.more,.summary,.process,.description) p {
+  font-size: 17px;
+  color: var(--low);
+  font-weight: 400;
+  line-height: 1.6;
+}
+#folio .workrow .brief { margin-top: 24px; gap: 8px 16px; font-size: 15px; }
+#folio .workrow .brief b { font-weight: 600; }
+#folio .workrow .links { margin-top: 24px; gap: 8px 16px; }
+#folio .workrow figcaption { font-size: 14px; }
+#folio .greeting { padding: 96px 0 64px; }
+#folio .greeting p { margin: 16px 0; }
+#folio .greeting .label::before, #folio .head .label::before { content: none; }
+.career-list { border-top: 1px solid var(--rule); }
+.career-list .bio { padding-top: 0; }
+.career-list .block:first-child { margin-top: 0; }
+.home-awards, #folio .listing .archive { margin-top: 96px; }
+.home-awards .awardlist { margin-top: 0; }
+#folio .honor h2 { font-size: clamp(21px, 2vw, 28px); }
+#folio .honor em { color: var(--action); }
+#folio :is(.profile,.head) h2 { font-size: clamp(22px, 2vw, 32px); }
+#folio .case .path { align-items: center; gap: 8px; }
+#folio :is(.summary,.process,.case .row) h3, #folio .b2-main .label,
+#folio .audit .winner, #folio .triple > div:last-child b { color: var(--ink); }
+#folio :is(.b2-main,.factorySpot,.decisionBox,.audit tr.sel) { color: var(--ink); background: var(--paper); }
+#folio :is(.b2-main,.factorySpot,.lab,.trial,.decisionBox) { border-radius: 16px; }
+#folio .decisionBox { border-left-color: var(--rule); }
+#folio .options { gap: 0; }
+#folio .options button { border-color: var(--rule); background: white; }
+#folio .options button:first-child { border-radius: 16px 0 0 16px; }
+#folio .options button:last-child { border-radius: 0 16px 16px 0; }
+#folio .options button[aria-pressed="true"] { color: white; border-color: var(--action); background: var(--action); }
+#folio .options button:focus-visible { position: relative; z-index: 1; }
+#folio input[type="range"] { accent-color: var(--action); }
+#folio .image span { display: grid; place-items: center; width: 48px; height: 48px; }
+#folio .case .next h2 { font-size: clamp(24px, 3vw, 40px); }
+#folio :is(.case,.listing) :is(.head,.workrow,.lab,.split,.duo,.description,.profile) > * { min-width: 0; }
+
+@media (max-width: 1180px) {
+  .lab-strip .lab-grid { gap: 32px 16px; }
+  #folio .lab-card h3 { font-size: 20px; }
+  .lab-name { font-size: 13px; }
+  #folio .workrow { gap: 4%; }
+  #folio #foot { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 1080px) {
+  .lab-strip .lab-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 24px; }
+  .lab-name { font-size: 14px; }
+  .b2-actions { gap: 8px 16px; }
+  .b2-actions .b2-cta { padding-inline: 16px; gap: 8px; }
+  #folio .workrow h2 { font-size: 34px; }
+  #folio .case .head h1 { font-size: 48px; }
+}
+@media (max-width: 900px) {
+  :root { --section-size: 34px; --title-size: 48px; }
+  #folio #mast { gap: 12px; }
+  #mast .discipline { display: none; }
+  #mainlinks { gap: 16px; }
+  #mast .name { font-size: 22px; }
+  .b2-hero { grid-template-rows: auto 1fr; min-height: 0; }
+  .b2-copy { padding: 40px 0 0; }
+  #folio .b2-copy h1 { font-size: var(--title-size); margin: 12px 0 16px; }
+  .b2-intro { max-width: 100%; }
+  .b2-actions { margin-top: 24px; }
+  .b2-scene { position: relative; width: 100%; height: clamp(360px, 48svh, 64vw); }
+  .b2-model { width: 112%; left: 50%; transform: translate(-50%, -50%); }
+  .duct-link { height: min(30%, 20svh); }
+  #folio .workrow, #folio .workrow:nth-of-type(even) {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    padding: 40px 0;
+  }
+  #folio .workrow:nth-of-type(even) > figure { order: 0; }
+  .lab-gallery .lab-grid { gap: 40px 24px; }
+  #folio .lab-gallery .lab-card h3 { font-size: 24px; }
+  #folio .case .head { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  #folio .case .summary { gap: 16px; }
+}
+@media (max-width: 760px) {
+  :root { --pad: 5.5vw; --mast-height: 64px; --title-size: 36px; --section-size: 28px; }
+  #folio #mast, #folio.home #mast { gap: 8px; }
+  #mast .name { font-size: 21px; }
+  #folio #mast #mainlinks { display: flex; font-size: 14px; }
+  #folio #mast #mainlinks a:not([href="#labs"]) { display: none; }
+  #mast .hamb { width: 48px; margin: 0 -8px 0 0; align-items: center; gap: 6px; }
+  #mast .hamb i { width: 24px; }
+  #folio #foot { padding-block: 40px; }
+  #foot .links { gap: 0 16px; }
+  .b2-copy { padding-top: 32px; }
+  .b2-kicker, .case-topic { font-size: 14px; }
+  #folio .b2-copy h1 { font-size: min(10vw, var(--title-size)); line-height: 1.2; }
+  .b2-intro { max-width: 22em; text-wrap: balance; }
+  .b2-actions { gap: 8px 16px; margin-top: 20px; }
+  .b2-actions a { font-size: 15px; gap: 4px; }
+  .b2-actions .b2-cta { min-height: 48px; }
+  .b2-scene { height: clamp(256px, calc(100svh - 480px), 88vw); margin-top: 16px; }
+  .b2-model { width: max(110%, min(154%, 78svh)); }
+  .duct-link { height: clamp(96px, 25%, 132px); }
+  .duct-link span { font-size: 14px; padding-inline: 12px; }
+  .lab-strip { padding: 32px 0 48px; }
+  .lab-heading { margin-bottom: 16px; gap: 4px 8px; }
+  .lab-heading a { font-size: 14px; gap: 4px; }
+  .lab-strip .lab-grid, .lab-gallery .lab-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  #folio .lab-gallery { padding-top: 8px; }
+  .lab-gallery h1 { margin-top: 16px; }
+  .lab-toolbar { margin: 24px 0 16px; }
+  .lab-filters { width: 100%; }
+  .lab-filters button { padding-inline: 12px; font-size: 15px; gap: 6px; }
+  .lab-count { font-size: 14px; }
+  #folio .lab-card h3, #folio .lab-gallery .lab-card h3 { font-size: 22px; }
+  .lab-card p { font-size: 17px; line-height: 1.6; }
+  .lab-gallery .lab-name { font-size: 14px; }
+  .lab-end { margin-top: 32px; padding-top: 16px; }
+  #folio .listing .sectionTitle { padding-bottom: 16px; }
+  #folio .workrow, #folio .workrow:nth-of-type(even) { padding: 32px 0; }
+  #folio .workrow h2 { font-size: 28px; }
+  #folio .workrow figcaption { font-size: 13px; }
+  #folio .greeting { padding: 64px 0 40px; }
+  #folio .greeting .introId br { display: initial; }
+  .home-awards, #folio .listing .archive { margin-top: 64px; }
+  #folio .case .head h1 { font-size: var(--title-size); }
+  #folio .case :is(.lead h2,.process h2,.b2-main h2,.factorySpot h2) { font-size: 24px; }
+  #folio .case .b2delta table { font-size: 12px; }
+  #folio .case .b2delta th { white-space: normal; }
+  #folio .case .audit { overflow-x: auto; }
+  #folio .case .next { flex-wrap: wrap; }
+  #folio .case .entryLinks { gap: 8px 16px; }
+}
+@media (max-width: 640px) {
+  .lab-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .lab-filters button:first-child { border-radius: 9px 0 0; }
+  .lab-filters button:nth-child(2) { border-radius: 0 9px 0 0; }
+  .lab-filters button:nth-child(3) { border-radius: 0 0 0 9px; }
+  .lab-filters button:last-child { border-radius: 0 0 9px; }
+}
+@media (max-width: 380px) {
+  .b2-actions { column-gap: 12px; }
+  .b2-actions .b2-cta { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #folio *, #folio *::before, #folio *::after { animation: none !important; transition: none !important; }
+  .case-cover:hover img { transform: none; }
+}

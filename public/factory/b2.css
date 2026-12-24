@@ -7,7 +7,7 @@
 .intro,.verdict{font-size:clamp(16px,1.15vw,20px)}
 .intro strong{color:var(--ink)}
 .presets{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 15px}
-.presets button,.choices select{border:1px solid var(--line);border-radius:4px;cursor:pointer;background:white;font:610 15px/1.4 Manrope,Pretendard,sans-serif;letter-spacing:-.02em;color:inherit;padding:10px 14px}
+.presets button,.choices select{border:1px solid var(--line);border-radius:4px;cursor:pointer;background:white;font:610 15px/1.4 Pretendard,sans-serif;letter-spacing:-.02em;color:inherit;padding:10px 14px}
 .presets button:hover{border-color:var(--ink)}
 .presets button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
 .choices{display:grid;grid-template-columns:1fr 1fr 2fr;gap:26px;padding:24px 0;border-top:1px solid var(--line)}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>한 번의 비와 100일 물수지 | 워터 배터리</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="pretendard.css">
+</head>
+<body>
+<div class="lab-nav"><a href="../../#labs" aria-label="기술 실험 목록으로 돌아가기"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg>실험 목록</a><b>Water Battery</b><a href="https://github.com/tjwnsdhfz/water-battery" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7m0 0H7m10 0v10"></path></svg></a></div>
+<main>
+  <header>
+    <div class="mast"><span>워터 배터리　/　영남대학교 천마아트센터 일대</span><span>개념 설계 · 가상 시나리오</span></div>
+    <div class="headline">
+      <h1>한 번의 비로 <span>얼마나 버틸까?</span></h1>
+      <div class="answer" aria-live="polite">500㎥ 이상 유지 <strong id="kept"></strong></div>
+    </div>
+  </header>
+  <section class="inputs" aria-label="실험 조건">
+    <div class="field">
+      <label for="rain">첫날 강수량</label>
+      <input type="range" id="rain" min="40" max="160" step="1" value="100">
+      <input type="number" id="rainNum" aria-label="첫날 강수량 직접 입력, 밀리미터" inputmode="numeric" min="40" max="160" step="1" value="100" required><span>mm</span>
+    </div>
+    <div class="field">
+      <label for="people">이용 인원</label>
+      <input type="range" id="people" min="1000" max="3000" step="1" value="2000">
+      <input type="number" id="peopleNum" aria-label="이용 인원 직접 입력, 명" inputmode="numeric" min="1000" max="3000" step="1" value="2000" required><span>명</span>
+    </div>
+    <button id="reset">초기화</button>
+  </section>
+  <p id="warning" role="alert" hidden>강수량 40~160mm, 인원 1,000~3,000명 범위의 정수를 입력하세요. 마지막 유효 조건을 표시 중입니다.</p>
+  <div class="drawings">
+    <section>
+      <h2>집수와 저장 <small>집수 직후 <b id="start"></b></small></h2>
+      <svg viewBox="0 0 500 315" id="section" role="img" aria-labelledby="sectionTitle sectionDesc">
+        <title id="sectionTitle">빗물 집수와 처리, 저장조에서 중정까지의 단면</title><desc id="sectionDesc"></desc>
+        <defs>
+          <pattern id="soil" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9L9 0" stroke="#ced6ce" stroke-width="1"/></pattern>
+          <pattern id="rainfall" width="16" height="17" patternUnits="userSpaceOnUse"><path d="M8 0L4 10" stroke="#338da8" stroke-width="1.6"/></pattern>
+          <pattern id="gravel" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2" fill="#658981"/></pattern>
+          <marker id="flow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5 0 5Z" fill="#02796f"/></marker>
+          <g id="person" fill="currentColor"><circle cy="-25" r="3.5"/><path d="M-3 -20H3L5 -9H3L2 0H0L-1 -9 -3 0H-5L-3 -10H-5Z"/></g>
+          <g id="tree" class="draft"><path d="M0 0V-49M0 -13L-14 -34M0 -25L12 -41"/><path d="M-18 -21Q-34 -30 -19 -49Q-15 -70 0 -63Q15 -70 17 -53Q33 -31 17 -21Q1 -13 -18 -21Z"/></g>
+        </defs>
+        <path fill="url(#soil)" d="M0 155H500V315H0Z"/>
+        <path fill="#f9faf5" d="M0 170H494V307H0Z"/>
+        <path class="draft" d="M0 155H500M0 162H500"/>
+        <g data-zone="roof">
+          <rect class="highlight" x="7" y="4" width="303" height="143"/>
+          <rect id="rainfallArea" x="12" y="30" width="294" height="43" fill="url(#rainfall)"/>
+          <text x="17" y="24" id="rainText" class="bold"></text>
+          <path class="draft" d="M14 76L109 91 204 76 197 84 118 100V155H100V100L21 84Z" fill="#e0e9e5"/>
+          <path class="draft" d="M21 84L100 115M197 84L118 115M57 90L100 122M161 90L118 122M15 151H202M212 149H303M216 149V155M236 149V155M256 149V155M276 149V155M296 149V155"/>
+          <path class="pipe" d="M18 73L109 88 200 73M109 88V180M258 151V166H126V180"/>
+          <text x="14" y="117">지붕</text><text x="14" y="139" id="roofText" class="bold"></text>
+          <text x="211" y="117">포장</text><text x="211" y="139" id="pavingText" class="bold"></text>
+        </g>
+        <g data-zone="store">
+          <rect class="highlight" x="8" y="177" width="186" height="131"/>
+          <rect class="highlight" x="317" y="4" width="178" height="65"/>
+          <path d="M96 181H138V214H96Z" fill="url(#gravel)" stroke="currentColor" stroke-width="2"/>
+          <text x="16" y="204">처리</text>
+          <path class="pipe" d="M138 197H206" marker-end="url(#flow)"/>
+          <text x="16" y="240">처리 손실</text><text x="16" y="262" id="lossText" class="bold"></text>
+          <text x="16" y="294" id="collectedText"></text>
+          <path class="draft" d="M382 181V71H489" stroke-dasharray="4 4"/>
+          <text x="324" y="24">월류량</text><text x="324" y="47" class="bold" id="overflowText"></text>
+          <rect x="324" y="55" width="164" height="8" fill="#d9dfdb"/><rect x="324" y="55" height="8" fill="#b4441c" id="overflowBar"/>
+        </g>
+        <g data-zone="use">
+          <rect class="highlight" x="200" y="171" width="291" height="137"/>
+          <use href="#tree" x="347" y="155"/><use href="#person" x="398" y="155"/><use href="#person" x="415" y="155"/>
+          <path fill="#dfe7e2" stroke="currentColor" stroke-width="2" d="M206 175H390V288H206Z"/>
+          <rect x="213" y="181" width="170" height="100" fill="#fff"/>
+          <rect x="213" width="170" fill="#62c9cb" id="water"/>
+          <path d="M213 272.667H383" stroke="#ac4019" stroke-dasharray="6 3" stroke-width="2"/>
+          <text x="298" y="212" text-anchor="middle" id="tankDay"></text>
+          <text x="298" y="238" text-anchor="middle" class="bold big" id="tankText"></text>
+          <text x="298" y="306" text-anchor="middle">상한 6,000㎥</text>
+          <path class="pipe" id="outlet" d="M383 265H460V143" marker-end="url(#flow)"/>
+          <text x="487" y="98" text-anchor="end">공급</text>
+          <text x="487" y="120" class="bold" text-anchor="end" id="supplyText"></text>
+          <text x="398" y="287" class="risk">목표 500</text>
+        </g>
+      </svg>
+    </section>
+    <section>
+      <h2>저장량 변화 <small>추가 강우 없이 100일</small></h2>
+      <div class="legend"><span class="base">초기 100mm · 2,000명</span><span class="now" id="current"></span></div>
+      <svg id="chart" role="img" aria-label="0일부터 100일까지 초기 조건과 현재 조건의 일별 저장량 비교"></svg>
+      <div class="chartKey">세로 점선은 사용량 변경 경계입니다. <span id="lineNote"></span></div>
+    </section>
+  </div>
+  <section class="timeline" aria-label="일별 물수지">
+    <label for="day">관찰일 <b id="dayLabel"></b></label>
+    <input id="day" type="range" min="0" max="100" value="100" step="1">
+    <div class="daily" aria-live="polite">
+      <span>수요 <b id="demand"></b></span><span>공급 <b id="supplied"></b></span>
+      <span>당일 부족 <b id="shortage"></b></span><span>잔량 <b id="remaining"></b></span>
+    </div>
+  </section>
+  <p class="hint" id="dailyHint"></p>
+  <section class="comparison">
+    <h2>100일 결과 <small>목표 잔량 500㎥</small></h2>
+    <table>
+      <thead><tr><th scope="col">비교 항목</th><th scope="col">초기 조건</th><th scope="col">현재 조건</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p>하루가 끝날 때 잔량이 500㎥ 미만이면 목표 미달입니다. 500㎥ 아래에서도 공급하며, 당일 수요를 다 채우지 못할 때부터 공급 부족으로 셉니다.</p>
+    <div class="examples"><b>조건 바꿔 보기</b><button data-case="100,2018">2,018명</button><button data-case="100,2019">2,019명</button><button data-case="100,2500">2,500명</button><button data-case="106,2000">106mm · 2,000명</button></div>
+    <p class="hint">인원만 적힌 예시는 모두 강수량 100mm입니다. 예시를 누르면 관찰일이 100일로 돌아갑니다.</p>
+  </section>
+  <section class="panel">
+    <h2>설계 패널과 계산 근거</h2>
+    <p>계산 단계나 원본 패널 하단의 번호를 누르면 같은 부분이 강조됩니다. 패널과 중정 그림은 콘셉트 이미지이며 계산 결과를 나타내지 않습니다.</p>
+    <div class="steps">
+      <button data-step="roof">① 지붕·포장 집수</button>
+      <button data-step="store">② 처리·월류</button>
+      <button data-step="use">③ 저장·공급</button>
+    </div>
+    <div id="formula" aria-live="polite"></div>
+    <div class="sheet">
+      <img src="../../assets/panel.webp" width="1257" height="714" alt="비 없는 100일 캠퍼스 원본 패널. 하단 왼쪽부터 저장·공급 단면, 저류·월류, 지붕 집수 도해">
+      <button data-step="roof" aria-label="① 지붕·포장 집수 ROOF TO RESERVOIR"><span>1</span></button>
+      <button data-step="store" aria-label="② 처리·월류 RETENTION / OVERFLOW LOGIC"><span>2</span></button>
+      <button data-step="use" aria-label="③ 저장·공급 WATER BATTERY SECTION"><span>3</span></button>
+    </div>
+    <div class="zoomHead"><b id="detailLabel"></b><button id="zoom" aria-pressed="false">2배 확대</button></div>
+    <div class="viewer" tabindex="0" role="region" aria-label="선택한 패널 도해 확대 보기. 확대 후에는 스크롤로 이동">
+      <div class="crop"><img src="../../assets/panel.webp" alt="선택한 도해 원본 부분 확대"></div>
+    </div>
+    <p class="hint">확대 후 좌우로 밀거나 방향키로 이동하세요. 도해 속 설계 개념과 물수지 계산에 사용한 항목은 다를 수 있습니다.</p>
+  </section>
+  <footer>
+    <h2>가정과 한계</h2>
+    <p>영남대학교 천마아트센터 일대의 비음용수 사용을 가정한 개념 설계입니다. 실측값이 아닌 가상 시나리오로, 음용·조리·소방용수와 캠퍼스 전체 수요, 증발과 누수는 제외합니다.</p>
+    <p>집수 직후가 0일입니다. 하루 1인 사용량은 1~20일 32.5L, 21~45일 27.5L, 46~70일 22.5L, 71~95일 15L, 96~100일 10L이며 매일 기타 수요 5㎥를 더합니다.</p>
+    <p>저장조 수위와 월류 막대는 각각 6,000㎥를 기준으로 합니다. 건물과 배관은 흐름을 설명하는 모식도입니다.</p>
+    <nav><a href="assumptions.json">가정값</a><a href="reference.txt">원본 계산식</a><a href="logic.js">실험 코드</a><a href="SOURCE.md">출처</a></nav>
+  </footer>
+</main>
+</body>
+</html>

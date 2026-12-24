@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; font-src 'self' file:">
+  <title>채색 후에도 원래 선이 남았을까? · 선 보호 실험</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="app.js"></script>
+<link rel="stylesheet" href="pretendard.css">
+</head>
+<body>
+<div class="lab-nav"><a href="../../#labs" aria-label="기술 실험 목록으로 돌아가기"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 7 7m-7-7 7-7"></path></svg>실험 목록</a><b>Architectural Line Lock</b><a href="https://github.com/tjwnsdhfz/architectural-line-lock" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7m0 0H7m10 0v10"></path></svg></a></div>
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">선 보호 실험　/　합성 배치도 · 192 × 152 px</p>
+      <h1>채색 후에도 원래 선이 남았을까?</h1>
+    </div>
+    <div class="actions">
+      <button id="omit">치수선 누락 반례</button>
+      <button id="reset">초기화</button>
+    </div>
+  </header>
+  <div class="controls">
+    <fieldset>
+      <legend>선 밀림 <small>오른쪽·아래 각각</small></legend>
+      <div class="shifts">
+        <label><input type="radio" name="shift" value="0">0 px</label>
+        <label><input type="radio" name="shift" value="1">1 px</label>
+        <label><input type="radio" name="shift" value="2" checked>2 px</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>마스크로 보호할 선 <small>체크를 풀어 누락 확인</small></legend>
+      <div id="layers"></div>
+    </fieldset>
+  </div>
+  <section aria-label="판정 결과" aria-live="polite" aria-atomic="true">
+    <dl>
+      <div><dt>마스크 검사</dt><dd id="verdict"></dd></div>
+      <div><dt>보호 픽셀</dt><dd id="count"></dd></div>
+      <div><dt>보호 영역 RGB 차이</dt><dd id="diff"></dd></div>
+      <div><dt>누락 선 훼손</dt><dd id="loss"></dd></div>
+    </dl>
+    <p id="message"></p>
+  </section>
+  <section aria-label="연동 도면과 확대 창">
+    <div class="guide">
+      <p>도면을 누르거나 초점을 두고 방향키로 이동하세요. 네 확대 창이 같은 위치를 보여 줍니다.</p>
+      <strong id="location"></strong>
+    </div>
+    <div id="plans"></div>
+    <p id="pixel"></p>
+    <div class="key" aria-label="차이 지도 범례">
+      <span><i class="repair"></i>복원된 선 <b id="restored"></b></span>
+      <span><i class="missing"></i>누락 선 훼손 <b id="damaged"></b></span>
+      <span><i class="color"></i>의도한 채색 <b id="fill"></b></span>
+      <span><i class="extra"></i>밀려 남은 잉크 <b id="spill"></b></span>
+      <span><i class="same"></i>그대로인 선</span>
+    </div>
+  </section>
+  <footer>
+    <p><strong>마스크가 흰색(255)이면 원본 RGB, 검정(0)이면 처리본 RGB를 씁니다.</strong>
+      한 채널이라도 다르면 1픽셀로 셉니다. 검사는 흰색 영역에만 적용되며 밀려 나온 잉크는 지우지 않습니다.</p>
+    <p>합성 예시라 원래 선의 위치를 모두 알아 누락 선의 훼손을 셀 수 있습니다.
+      실제 도면에서는 사람이 마스크가 모든 선을 덮는지, 두 이미지의 위치가 맞는지 확인해야 합니다.</p>
+  </footer>
+</main>
+</body>
+</html>

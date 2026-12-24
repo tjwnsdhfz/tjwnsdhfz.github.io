@@ -17,6 +17,7 @@
     "lint": "eslint app lib scripts tests"
   },
   "dependencies": {
+    "@untitledui/icons": "0.0.23",
     "next": "^16.5.3",
     "react": "19.2.6",
     "react-dom": "19.2.6"

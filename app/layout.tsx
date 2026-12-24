@@ -7,8 +7,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tjwnsdhfz.github.io
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const canonicalPath = `${basePath}/` || "/";
 
-const title = `${published.identity.name} | 제조시설 건축 · BIM 설계 검토 | Seojun Kim`;
-const description = "김서준의 제조시설 건축·BIM 포트폴리오. DatumGuard B2에서 가상 조립공장 설계 변경과 복구를 Revit으로 시연하고 원안과 조정안 6개의 공사비·공기·생산 중단 영향을 비교합니다.";
+const title = `${published.identity.name} | 건축 · BIM · AI 포트폴리오 | Seojun Kim`;
+const description = "김서준의 학력, 경력, 활동 및 수상과 건축·AI 프로젝트 8개를 소개합니다. 제조시설 건축부터 건물 에너지까지, 설계와 운영의 판단 기준을 직접 바꿔 보세요.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),

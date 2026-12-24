@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readFile, stat } from "node:fs/promises";
 import test from "node:test";
 
 test("the retained resume contains the original information architecture", async () => {
@@ -39,6 +39,62 @@ test("accessibility and motion safeguards remain wired", async () => {
   assert.match(css, /details\[open\]/);
   assert.match(css, /disclosure-mark/);
   assert.match(css, /@media \(max-width: 760px\)/);
+});
+
+test("the exported home introduces the applicant before the eight linked projects", async () => {
+  const html = await readFile(new URL("../out/index.html", import.meta.url), "utf8");
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1];
+  assert.ok(main, "Expected a static main element");
+  const headings = {
+    education: /학력/,
+    career: /경력/,
+    activities: /활동\s*(?:및|·|&amp;)\s*수상/,
+    projects: /프로젝트/,
+  };
+  // Track nested sections so links in a later archive cannot satisfy the project checks.
+  const stack = [];
+  const sections = new Map();
+  for (const tag of main.matchAll(/<\/?section\b[^>]*>/gi)) {
+    if (!tag[0].startsWith("</")) {
+      stack.push(tag);
+      continue;
+    }
+    const start = stack.pop();
+    assert.ok(start, "Unmatched closing section");
+    const id = start[0].match(/\sid="([^"]+)"/)?.[1];
+    if (!Object.hasOwn(headings, id)) continue;
+    assert.ok(!sections.has(id), `Duplicate section #${id}`);
+    assert.doesNotMatch(start[0], /\s(?:hidden\b|aria-hidden="true")/);
+    const body = main.slice(start.index, tag.index);
+    const title = body.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1] ?? "";
+    assert.match(title.replace(/<[^>]+>/g, ""), headings[id], `Heading for #${id}`);
+    sections.set(id, body);
+  }
+  assert.deepEqual([...sections.keys()], Object.keys(headings));
+  const articles = [...sections.get("projects").matchAll(/<article\b[^>]*>[\s\S]*?<\/article>/gi)]
+    .map(([markup]) => [...markup.matchAll(/<a\b[^>]*\shref="\/?([^"]+)"/gi)].map((link) => link[1]));
+  const linked = new Set();
+  for (const slug of [
+    "datumguard", "context-bim", "hillu", "water-battery",
+    "archipanel-studio", "architectural-line-lock", "greenmiles-mvp", "modu-brain",
+  ]) {
+    const file = `labs/${slug}/index.html`;
+    const article = articles.find((hrefs) => hrefs.includes(file));
+    assert.ok(article, `Missing project link for ${slug}`);
+    linked.add(article);
+    await access(new URL("../out/" + file, import.meta.url));
+  }
+  assert.equal(linked.size, 8, "Each experiment needs its own project article");
+});
+
+test("the home links to the published A3 PowerPoint and PDF", async () => {
+  const html = await readFile(new URL("../out/index.html", import.meta.url), "utf8");
+  for (const extension of ["pptx", "pdf"]) {
+    const asset = `assets/Seojun-Kim-Portfolio-A3.${extension}`;
+    assert.ok(html.includes(`href="/${asset}"`), `Missing download for ${asset}`);
+    const info = await stat(new URL("../out/" + asset, import.meta.url));
+    assert.ok(info.isFile() && info.size > 0, `Empty export for ${asset}`);
+  }
 });
 
 test("public cover has independent project and demo links on first render", async () => {

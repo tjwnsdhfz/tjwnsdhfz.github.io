@@ -22,6 +22,11 @@ const demos = [
     result: '14개월간 세 집단을 비교한 결과, 국내 단지에서만 AI가 일평균보다 정확했습니다.',
   },
   {
+    slug: 'water-battery', group: 'environment', name: 'Water Battery',
+    title: '100일 물 수지', sample: '가정',
+    result: '비가 그친 뒤 100일 동안 물을 쓰고도 542.5㎥가 남는 조건을 확인합니다.',
+  },
+  {
     slug: 'archipanel-studio', group: 'architecture', name: 'ArchiPanel Studio',
     title: '패널 밀도와 여백', sample: '예시',
     result: '1,600칸 중 여백을 늘리면 도면에 쓸 수 있는 칸은 얼마나 줄까요?',
@@ -40,11 +45,6 @@ const demos = [
     slug: 'modu-brain', group: 'data', name: 'Modu Brain',
     title: '대화 근거 찾기', sample: '합성',
     result: '합성 회의록의 결정 사항을 뒷받침하는 원문은 어디에 있을까요?',
-  },
-  {
-    slug: 'water-battery', group: 'environment', name: 'Water Battery',
-    title: '100일 물 수지', sample: '가정',
-    result: '비가 그친 뒤 100일 동안 물을 쓰고도 542.5㎥가 남는 조건을 확인합니다.',
   },
 ];
 
@@ -72,17 +72,33 @@ function cards() {
 }
 
 export function homeLabs(icon) {
-  return `<section class="lab-strip" id="home-labs" aria-labelledby="demo-title" tabindex="-1">
-    <div class="lab-heading">
-      <h2 id="demo-title">기술 실험</h2>
-      <a href="#labs">8개 실험을 그림으로 보기 ${icon('right')}</a>
-    </div>
-    <ol class="experiment-index">${demos.map(({slug, name, title}, i) => `
-      <li><a data-demo="${slug}" href="labs/${slug}/index.html">
-        <small>${String(i + 1).padStart(2, '0')}</small><b>${name}</b><span>${title}</span>${icon('up')}
-      </a></li>`).join('')}</ol>
-    ${related}
-  </section>`;
+  const list=demos.slice(3);
+  const stories={
+    'water-battery':'가뭄이 100일간 지속될 때 캠퍼스에 필요한 물의 양을 계산했습니다. 이용자가 2,000명에서 2,500명으로 늘면 84일째 물이 부족해집니다.',
+    'archipanel-studio':'같은 도면도 여백에 따라 읽히는 순서가 달라집니다. A3 판을 1,600칸으로 나눠 여백과 도면의 분포를 비교했습니다.',
+    'architectural-line-lock':'도면을 채색한 뒤 치수선이 그대로 남았는지 확인했습니다. 합성 도면에서 보호 범위를 벗어난 189픽셀의 누락을 찾았습니다.',
+    'greenmiles-mvp':'모의 영수증에 생산지와 인증 정보를 연결했습니다. 적립 포인트가 늘어도 탄소 추정치가 줄어드는 이유를 계산식으로 살펴봅니다.',
+    'modu-brain':'회의 요약에서 결정의 근거가 된 발언으로 돌아갈 수 있게 기획했습니다. 합성 회의록에서 문장 하나를 바꿔 판단이 어떻게 달라지는지 확인합니다.',
+  };
+  return `<div class="cv-work-grid">${list.map(({slug,name,title},i)=>{
+    const water=slug==='water-battery';
+    const link=water?'#water':'labs/'+slug+'/index.html';
+    return `<article class="cv-work ${water?'cv-water':''}">
+      <a class="cv-plate" href="${link}" aria-label="${name} ${water?'사례 읽기':'시각화 열기'}">
+       <img src="${water?'assets/court.webp':'labs/'+slug+'/preview.svg'}" alt="${water?'집수 지붕과 중정의 AI 시각화':title}" loading="lazy">
+      </a>
+      <div>
+        <span class="case-topic">0${i+4}　/　${water?'100 Days Without Rain':title}</span>
+        <h3>${name}</h3><p>${stories[slug]}</p>
+        <div class="cv-work-links">
+         ${water?`<a href="#water">사례 읽기 ${icon('right')}</a>`:''}
+         ${['greenmiles-mvp','modu-brain'].includes(slug)?`<a href="#${slug.replace('-mvp','')}">기획 자료 ${icon('right')}</a>`:''}
+         <a href="labs/${slug}/index.html" data-demo="case-${slug}">${water?'100일 물 수지 실험':'시각화 열기'} ${icon('up')}</a>
+         <a href="https://github.com/tjwnsdhfz/${slug}" target="_blank" rel="noopener">GitHub ${icon('up')}</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
 }
 
 export function gallery(icon) {
@@ -91,7 +107,7 @@ export function gallery(icon) {
       ${label} <span>${matching(key).length}</span>
     </button>`).join('');
   return `<section class="wrap lab-gallery" aria-labelledby="gallery-title">
-    <a class="lab-return" href="#home-labs">${icon('left')} 홈의 실험 목록</a>
+    <a class="lab-return" href="#projects">${icon('left')} 프로젝트로 돌아가기</a>
     <h1 id="gallery-title">기술 실험</h1>
     <div class="lab-toolbar">
       <div class="lab-filters" role="group" aria-label="실험 분야">${filters}</div>

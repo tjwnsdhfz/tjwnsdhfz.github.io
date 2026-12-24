@@ -26,7 +26,8 @@ function withIcons(markup) {
 const email = "thatsceo@naver.com";
 const pdf = `<a href="Seojun-Kim.pdf" target="_blank" rel="noopener">이전 포트폴리오 PDF ${icon('pdf')}</a>`;
 const contact = `<a href="mailto:${email}">${email} ${icon('up')}</a>`;
-const navigation = `<a href="#works">프로젝트</a><a href="#labs">기술 실험</a><a href="#about">소개와 경력</a><a href="#awards">수상 내역</a>`;
+const sections = {education:'학력',career:'경력',activities:'활동 및 수상',projects:'프로젝트'};
+const navigation = Object.entries(sections).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
 const sheets = `<a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pdf" target="_blank" rel="noopener" aria-label="A3 포트폴리오 PDF 새 창에서 보기">A3 PDF ${icon('up')}</a>
   <a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pptx" download aria-label="편집 가능한 A3 포트폴리오 PPTX 내려받기">A3 PPTX ${icon('pdf')}</a>`;
 const buttons = navigation + sheets;
@@ -56,22 +57,64 @@ function picture(work, first = false) {
   </picture>`;
 }
 
-function hero() {
-  return `<section class="wrap b2-hero" aria-labelledby="portfolio-title">
-    <div class="b2-copy">
-      <p class="b2-kicker">김서준　 /　 건축 · BIM · AI</p>
-      <h1 id="portfolio-title">장비를 들인 뒤,<span>통로가 남을까?</span></h1>
-      <p class="b2-intro">셀프스토리지에서 통로 폭을 재며 배운 질문을 공장 설계로 옮겼습니다. 장비 반입과 정비에 필요한 공간을 정하고, AI와 함께 설계 변경의 영향을 비교하는 도구를 만들었습니다.</p>
-      <div class="b2-actions">${sheets}</div>
-    </div>
-    <figure class="b2-scene">
-      <a class="b2-model" href="#datum" aria-label="DatumGuard B2 프로젝트 읽기">${picture(works[0], true)}</a>
-      <figcaption>
-        <span>01　/　DatumGuard B2 · 제조시설 건축 · 가상 조립공장 864㎡</span>
-        <a href="factory/b2.html#decision">설계안 비교 ${icon('up')}</a>
-      </figcaption>
-    </figure>
-  </section>`;
+function cvTitle(id,extra='') {
+ const n = Object.keys(sections).indexOf(id)+1;
+ return `<div class="cv-title"><h2><span>0${n}</span>${sections[id]}</h2>${extra}</div>`;
+}
+
+const distinctions=[
+ ['2026 SVC Seoul AI 해커톤 with 현대건설','대상','우리 집 AI 비서, 힐루','hillu'],
+ ['KIBIM Student Competition','우수상','Context-BIM','context'],
+ ['AI 건축문화경진대회','장려상','100 Days Without Rain','water'],
+ ['경북대학교 우수 취업동아리','장려상','KREIA 대체투자학회'],
+ ['Google AI 노코드 해커톤','우수상','골목상권 재고 관리와 마감 할인 판매 앱 기획'],
+];
+
+function profile() {
+ const events = [5,6,3,2,4,7,8,9,0,1].map(i=>activities[i]);
+ const rows = entries=>entries.map(([date,org,role,task])=>`
+    <li><span class="cv-date">${date==='활동'?'':date}</span>
+     <div><strong>${org}</strong>${task?`<span class="cv-role">${role}</span>`:''}
+     ${task||role?`<p>${task||role}</p>`:''}</div></li>`).join('');
+ return `<div class="wrap cv">
+  <aside class="cv-person" aria-labelledby="person">
+   <img src="profile/kim-seojun.jpg" alt="김서준" width="551" height="709" fetchpriority="high">
+   <div><h1 id="person">김서준</h1><p lang="en">Seojun Kim</p></div>
+   <div class="cv-story">
+    <p>건축과 경제통상을 공부하며 공간을 바꾸면 일하는 방식과 비용이 어떻게 달라지는지 살핍니다.</p>
+    <p>셀프스토리지에서 짐이 통로를 지날 수 있는지 재던 경험을 공장 설계로 옮겼습니다. AI와 함께 장비를 들인 뒤의 정비 공간과 공사비를 비교하는 도구를 만들었습니다.</p>
+   </div>
+   <div class="cv-contact">${contact}${out('https://github.com/tjwnsdhfz','GitHub')}<a href="#about">소개와 자격 ${icon('right')}</a></div>
+   <div class="cv-download">${sheets}</div>
+  </aside>
+  <div class="cv-records">
+   <section id="education">
+    ${cvTitle('education')}
+    <ul class="cv-list"><li><span class="cv-date">2028.02 졸업 예정</span><div>
+     <strong>경북대학교</strong><span class="cv-role">건축학부 건축학전공 5년제 재학</span>
+     <p>경제통상학부 복수전공</p>
+     <p class="cv-courses">건물시스템계획 1·2, 건축환경계획, 인공지능과 건축, 그린리모델링 실무, 건축시공, 건축과 테크놀로지</p>
+    </div></li></ul>
+   </section>
+   <section id="career">
+    ${cvTitle('career')}
+    <ul class="cv-list">${rows(career)}</ul>
+   </section>
+   <section id="activities">
+    ${cvTitle('activities')}
+    <h3>활동</h3>
+    <ul class="cv-list">${rows(events.slice(0,4))}</ul>
+    <details class="cv-others"><summary>교육·해커톤·봉사 활동 6건</summary>
+     <ul class="cv-list">${rows(events.slice(4))}</ul>
+    </details>
+    <h3>수상</h3>
+    <ul class="cv-list cv-awards">${distinctions.map(([competition,prize,entry,id])=>`
+     <li><span class="cv-date">${prize}</span><div><strong>${competition}</strong>
+     <p>${id?`<a href="#${id}">${entry} ${icon('right')}</a>`:entry}</p></div></li>`).join('')}</ul>
+    <a class="cv-evidence" href="#awards">공동 수상과 증빙 내역 ${icon('right')}</a>
+   </section>
+  </div>
+ </div>`;
 }
 
 function b2Details() {
@@ -89,8 +132,8 @@ function b2Details() {
 
 const caseNotes = [
   {
-    caption: 'B2 · Revit 반입문과 급기 덕트 변경 전후',
-    slug: 'datumguard', lab: '별도 DXF 오차 실험',
+    caption: '제조시설 건축 · Revit으로 만든 864㎡ 가상 조립공장',
+    slug: 'datumguard', lab: 'DXF 오차 실험',
     ai: 'Codex로 Revit 연동과 검증 구현 · 결정트리로 검토 순서 제안',
     result: '12개 조합 중 6개 통과 · 원안까지 7개 비교 · 관통부 1건 미결',
     action: '생산 중단 조건 바꾸기', href: 'factory/b2.html#decision',
@@ -116,8 +159,9 @@ function caseRow(work, i) {
   const b2 = work.id === 'datum';
   return `<article class="workrow">
     <figure>
-      <a class="case-cover" href="${b2 ? work.demo : '#' + work.id}" aria-label="${work.title} ${b2 ? 'Revit 시연' : '사례 읽기'}">${b2 ? b2Details() : picture(work)}</a>
+      <a class="case-cover" href="${b2 ? work.demo : '#' + work.id}" aria-label="${work.title} ${b2 ? 'Revit 시연' : '사례 읽기'}">${picture(work)}</a>
       <figcaption>${caption}</figcaption>
+      ${b2?`<details class="cv-revit"><summary>반입문과 급기 덕트 변경 전후 보기</summary>${b2Details()}</details>`:''}
     </figure>
     <div>
       <span class="case-topic"><b>${work.no}</b>　/　${work.tag}</span>
@@ -131,48 +175,35 @@ function caseRow(work, i) {
       <div class="links">
         <a href="#${work.id}" class="case-link">사례 읽기 ${icon('right')}</a>
         <a href="labs/${slug}/index.html" class="line" data-demo="case-${slug}">${lab} ${icon('up')}</a>
-        <a href="${href}" class="line">${action}</a>
+        ${out('https://github.com/tjwnsdhfz/'+slug, 'GitHub','line')}
+      </div>
+      <details class="cv-other-links"><summary>${b2?'설계안 비교와 Revit 검증 자료':work.id==='hillu'?'전력 예측 비교와 서비스 시연':'사진과 모델 대조 기록'}</summary>
+       <div class="links"><a href="${href}" class="line">${action}</a>
         ${b2 ? `<a href="factory/b2.html" class="line">Revit 적용·복구 영상 ${icon('up')}</a>
           <a class="line" href="factory/b2-evidence.html">AI 대조 실험 ${icon('up')}</a>` : ''}
         ${work.id === 'hillu' ? out(work.demo, work.action, 'line') : ''}
-      </div>
+       </div>
+      </details>
     </div>
   </article>`;
 }
 
-function homeProfile() {
-  return `<div class="split greeting"><div class="introId"><div class="label">김서준　/　Seojun Kim</div>
- <p>경북대학교 건축학전공 5년제<br>경제통상학부 복수전공<br>2028년 2월 졸업 예정</p><a class="line" href="#about">소개와 경력 ${icon('right')}</a></div><div>
- <h2>통로를 실측하며 배운 것</h2>
- <p>셀프스토리지에서 고객의 짐이 통로를 지날 수 있는지 재고, 보관실 크기와 동선을 평면에 반영했습니다. 공장에서도 비슷한 질문이 생깁니다. 장비가 문을 통과해도, 설치하고 나면 정비할 자리가 남을까요?</p>
-  <p>DatumGuard B2에서는 설계 변경 한 건이 간섭·물량·공사비·공기·투자 판단에 미치는 영향을 한 번에 보고, 적용 직전으로 되돌릴 수 있게 해 달라고 요청했습니다. Codex가 가상 모델과 코드를 만들고 Revit에서 적용과 복구를 시험했습니다.</p>
- <div class="links">${pdf}<a href="#awards">수상 내역 ${icon('right')}</a></div></div></div>
-  <details class="more career-list">
-    <summary><span>경력과 활동</span><small>학력 · 경험 · 자격과 어학</small></summary>
-    <div class="bio">${background()}</div>
-  </details>
-  <section class="home-awards">
-    <div class="lab-heading"><h2>수상 내역</h2><a href="#awards">전체 보기 ${icon('right')}</a></div>
-    ${originalAwards}
-  </section>`;
-}
-
 function index(own = false) {
-  return `<section id="listing" class="wrap listing ${own ? 'own' : ''}">
-    <div class="spread sectionTitle">${own ? '<h1>프로젝트</h1>' : '<h2>대표 프로젝트</h2><small lang="en">Selected Works　 /　 01–03</small>'}</div>
+  return `<section id="projects" class="wrap listing ${own ? 'own' : ''}">
+    ${own?`<div class="cv-title"><h1>프로젝트</h1><a href="#labs">시각화 모아보기 ${icon('right')}</a></div>`:cvTitle('projects',`<a href="#labs">시각화 8개 모아보기 ${icon('right')}</a>`)}
+    <p class="cv-projtext">제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 Codex를 활용했습니다. 프로젝트별 실험에서 조건을 직접 바꿔 볼 수 있습니다.</p>
     ${works.map(caseRow).join('')}
+    ${homeLabs(icon)}
+    <div class="spread sectionTitle archive"><h2>추가 자료</h2></div>
     <details class="more"><summary><span>DatumGuard 이전 실험</span><small>B2와 다른 모델 · 원자료 보기</small></summary><div class="links"><a class="line" href="factory/">초기 검토 ${icon('up')}</a><a class="line" href="factory/compare.html">R03 공간 비교 ${icon('up')}</a><a class="line" href="factory/cost.html">공개 단가 산출서 ${icon('up')}</a><a class="line" href="factory/operations.html">T25 운영 비교 ${icon('up')}</a>${out('datum/Revit-3D.html#53','신암초 3D','line')}</div></details>
-    ${own ? '' : homeLabs(icon) + homeProfile()}
-    <div class="spread sectionTitle archive"><h2>이전 작업</h2></div>
- <a class="more water" href="#water"><span>100 Days Without Rain</span><small>집수 계획과 물 수지 실험</small><b>${icon('up')}</b></a>
- ${studies.map(([title,cat,desc,file,cap,repo],i)=>`<details data-study="${['kreia','greenmiles','modu-brain','baram-2026'][i]}" class="more"><summary><span>${title}</span><small>${cat}</small></summary><div class="duo"><div><p>${desc}</p>${repo?out('https://github.com/tjwnsdhfz/'+repo,'GitHub 저장소','line'):''}</div>${fig('projects/'+file,cap)}</div></details>`).join('')}
+ ${studies.map(([title,cat,desc,file,cap,repo],i)=>`<details data-study="${['kreia','greenmiles','modu-brain','baram-2026'][i]}" class="more"><summary><span>${title}</span><small>${cat}</small></summary><div class="duo"><div><p>${desc}</p>${repo?`<div class="cv-work-links"><a href="labs/${repo}/index.html" data-demo="archive-${repo}">시각화 열기 ${icon('up')}</a>${out('https://github.com/tjwnsdhfz/'+repo,'GitHub 저장소')}</div>`:''}</div>${fig('projects/'+file,cap)}</div></details>`).join('')}
  <a class="line history" href="resume/">이전 CAD 실험과 상세 이력 ${icon('right')}</a>
 
   </section>`;
 }
 
 function homePage() {
-  return hero() + index();
+  return profile() + index();
 }
 
 export function landing() {
@@ -196,19 +227,23 @@ function water(){
 }
 
 
-const redirects={forecast:'hillu',projects:'works',view:'works',profile:'about',education:'about',career:'about',activities:'about',credentials:'about',datumguard:'datum','modu-brain':'works',greenmiles:'works','baram-2026':'works',contact:'home','home-labs':'home'};
+const redirects={forecast:'hillu',projects:'home',view:'works',profile:'about',education:'home',career:'home',activities:'home',credentials:'about',datumguard:'datum','modu-brain':'works',greenmiles:'works','baram-2026':'works',contact:'home','home-labs':'home'};
 
 const titles = {
   awards: '수상 내역', about: '소개와 경력', works: '프로젝트', labs: '기술 실험',
-  home: '제조시설 건축 · DatumGuard B2', water: 'Water Battery',
+  home: '건축 · BIM · AI 포트폴리오', water: 'Water Battery',
 };
 
 function renderPage(mode, work) {
-  if (work) return detail(work);
+  if (work || mode==='water') {
+    const item=work ? caseNotes[works.indexOf(work)] : {slug:'water-battery',lab:'100일 물 수지 실험'};
+    return `<nav class="wrap case-quick" aria-label="관련 프로젝트 자료"><a href="#projects">${icon('left')} 프로젝트</a>
+      <a href="labs/${item.slug}/index.html" data-demo="detail-${item.slug}">${item.lab} ${icon('up')}</a>
+      ${out('https://github.com/tjwnsdhfz/'+item.slug,'GitHub')}</nav>`+(work ? detail(work) : water());
+  }
   if (mode === 'labs') return gallery(icon);
   if (mode === 'works') return index(true);
   if (mode === 'about') return about();
-  if (mode === 'water') return water();
   if (mode === 'awards') return `<article class="wrap honors"><div class="label">Seojun Kim　/　수상 내역</div>
     <h1>Awards</h1>${originalAwards}<a class="line" href="#works">프로젝트 목록 ${icon('right')}</a></article>`;
   return homePage();
@@ -222,9 +257,9 @@ function destinationFor(hash) {
   }
   if (hash === 'forecast') return $('lab');
   if (hash === 'contact') return $('foot');
-  if (hash === 'home-labs') return $('home-labs');
-  const section = ['education', 'career', 'activities', 'credentials'].indexOf(hash);
-  if (section >= 0) return all('.bio .block')[section + 1];
+  if (hash === 'home-labs') return $('projects');
+  if (Object.hasOwn(sections,hash)) return $(hash);
+  if (hash === 'credentials') return all('.bio .block')[4];
 }
 
 function scrollToRoute(hash) {
@@ -240,7 +275,7 @@ function scrollToRoute(hash) {
 
 export function activate(){
  const abort=new AbortController(),on=(e,t,f)=>e.addEventListener(t,f,{signal:abort.signal});
- let first=true;
+ let first=true, wasHome=true;
  const prevRestoration=history.scrollRestoration;
  history.scrollRestoration='manual';
  function draw(){
@@ -250,12 +285,13 @@ export function activate(){
   const home=mode==='home';
   $('folio').classList.toggle('home',home);
   all('dialog[open]').forEach(e=>e.close());
-  const active=['work','water'].includes(mode)?'works':mode;
+  const active=home?hash:mode==='awards'?'activities':mode==='about'?'career':'projects';
   all('#mainlinks a, #mobile nav a').forEach(a=>{
     if(a.hash==='#'+active) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  if(!first||!home) $('stage').innerHTML=withIcons(renderPage(mode,w));
+  if(!wasHome||!home) $('stage').innerHTML=withIcons(renderPage(mode,w));
+  wasHome=home;
   document.title=(w?.title||titles[mode])+' — 김서준 · Seojun Kim';
   if(mode==='labs')bindGallery($('stage'));
   if(key==='datum'){shift(0);testScope(true);$('move').oninput=e=>shift(+e.target.value)}

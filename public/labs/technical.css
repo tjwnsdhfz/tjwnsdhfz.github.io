@@ -1,0 +1,13 @@
+/* Full controls share the comparison sheets' drafting palette. */
+:root { --lab-ink:#17354c; --lab-blue:#095edc; --lab-divider:#cfdae4; }
+html body { background:#fff; color:var(--lab-ink); }
+body .lab-nav { padding-inline:max(4%,(100% - 1340px)/2); border-top:3px solid #1169f4; }
+body .lab-nav .back-study { display:inline-flex; color:var(--lab-ink); gap:12px; }
+body .lab-nav .back-study span { padding-left:12px; border-left:1px solid var(--lab-divider); color:var(--lab-blue); }
+body :is(main,.lab-content) :is(section,article,figure,aside,details,button,input,select,.controls,.summary,.card,.panel,.box) { border-radius:2px; box-shadow:none; }
+body :is(main,.lab-content) h1 { color:var(--lab-ink); }
+body :is(button,select,input,summary):focus-visible { outline:2px solid var(--lab-blue); outline-offset:2px; }
+@media (max-width:680px) {
+ body .lab-nav .back-study b { display:none; }
+ body .lab-nav .back-study span { padding-left:0; border:0; }
+}

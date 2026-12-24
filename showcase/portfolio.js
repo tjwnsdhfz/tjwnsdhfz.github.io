@@ -2,7 +2,8 @@ import { $, el, all, fig, out, row } from "./tools";
 import { works } from "./projects";
 import { career, activities, studies, originalAwards, waterCase, calculate } from "./archive";
 import { detail, shift, testScope, choose, predict, benchmark, monthGrid } from "./experiments";
-import { homeLabs, gallery, bindGallery } from "./labs";
+import { homeLabs } from "./labs";
+import { gallery, bindGallery } from "./study";
 
 // All templates use fixed portfolio data. Fragments select a route, never HTML.
 const icons = {
@@ -30,7 +31,7 @@ const sections = {education:'학력',career:'경력',activities:'활동 및 수�
 const navigation = Object.entries(sections).map(([id,label])=>`<a href="#${id}">${label}</a>`).join('');
 const sheets = `<a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pdf" target="_blank" rel="noopener" aria-label="A3 포트폴리오 PDF 새 창에서 보기">A3 PDF ${icon('up')}</a>
   <a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pptx" download aria-label="편집 가능한 A3 포트폴리오 PPTX 내려받기">A3 PPTX ${icon('pdf')}</a>`;
-const buttons = navigation + sheets;
+const buttons = navigation + '<a href="#labs">기술 실험</a>' + sheets;
 const mast = `<a href="#stage" class="skip">본문 바로가기</a>
 <header id="mast">
  <a class="name" href="#home" aria-label="김서준 포트폴리오 홈"><svg aria-hidden="true" viewBox="0 0 40 41"><path d="M2 13 20 3l18 10-9 5-9-5-9 5zm0 10 9-5 9 5 9-5 9 5-18 10zm0 0v8l18 10v-8zm18 10v8l18-10v-8z" fill="currentColor"/></svg>Seojun Kim</a>
@@ -174,6 +175,7 @@ function caseRow(work, i) {
       </div>
       <div class="links">
         <a href="#${work.id}" class="case-link">사례 읽기 ${icon('right')}</a>
+        <a href="#labs/${slug}" class="line">비교 실험 ${icon('right')}</a>
         <a href="labs/${slug}/index.html" class="line" data-demo="case-${slug}">${lab} ${icon('up')}</a>
         ${out('https://github.com/tjwnsdhfz/'+slug, 'GitHub','line')}
       </div>
@@ -190,7 +192,7 @@ function caseRow(work, i) {
 
 function index(own = false) {
   return `<section id="projects" class="wrap listing ${own ? 'own' : ''}">
-    ${own?`<div class="cv-title"><h1>프로젝트</h1><a href="#labs">시각화 모아보기 ${icon('right')}</a></div>`:cvTitle('projects',`<a href="#labs">시각화 8개 모아보기 ${icon('right')}</a>`)}
+    ${own?`<div class="cv-title"><h1>프로젝트</h1><a href="#labs">시각화 모아보기 ${icon('right')}</a></div>`:cvTitle('projects',`<a href="#labs">기술 실험 8개 비교하기 ${icon('right')}</a>`)}
     <p class="cv-projtext">제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 Codex를 활용했습니다. 프로젝트별 실험에서 조건을 직접 바꿔 볼 수 있습니다.</p>
     ${works.map(caseRow).join('')}
     ${homeLabs(icon)}
@@ -238,7 +240,7 @@ function renderPage(mode, work) {
   if (work || mode==='water') {
     const item=work ? caseNotes[works.indexOf(work)] : {slug:'water-battery',lab:'100일 물 수지 실험'};
     return `<nav class="wrap case-quick" aria-label="관련 프로젝트 자료"><a href="#projects">${icon('left')} 프로젝트</a>
-      <a href="labs/${item.slug}/index.html" data-demo="detail-${item.slug}">${item.lab} ${icon('up')}</a>
+      <a href="#labs/${item.slug}">비교 실험 ${icon('right')}</a><a href="labs/${item.slug}/index.html" data-demo="detail-${item.slug}">${item.lab} ${icon('up')}</a>
       ${out('https://github.com/tjwnsdhfz/'+item.slug,'GitHub')}</nav>`+(work ? detail(work) : water());
   }
   if (mode === 'labs') return gallery(icon);
@@ -280,12 +282,12 @@ export function activate(){
  history.scrollRestoration='manual';
  function draw(){
   const hash=location.hash.slice(1)||'home';
-  const key=Object.hasOwn(redirects,hash)?redirects[hash]:hash,w=works.find(v=>v.id===key);
+  const key=hash.startsWith('labs/')?'labs':Object.hasOwn(redirects,hash)?redirects[hash]:hash,w=works.find(v=>v.id===key);
   const mode=w?'work':Object.hasOwn(titles,key)?key:'home';
   const home=mode==='home';
   $('folio').classList.toggle('home',home);
   all('dialog[open]').forEach(e=>e.close());
-  const active=home?hash:mode==='awards'?'activities':mode==='about'?'career':'projects';
+  const active=home?hash:mode==='labs'?'labs':mode==='awards'?'activities':mode==='about'?'career':'projects';
   all('#mainlinks a, #mobile nav a').forEach(a=>{
     if(a.hash==='#'+active) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -311,7 +313,7 @@ export function activate(){
  on(el('.hamb'),'click',()=>{el('.hamb').setAttribute('aria-expanded','true');$('mobile').showModal()});
  on($('mobile'),'close',()=>el('.hamb').setAttribute('aria-expanded','false'));
  on($('folio'),'click',e=>{
-  const b=e.target.closest('button,a,dialog');if(!b)return;const v=b.dataset;
+  const b=e.target.closest('button,a,dialog');if(!b||e.defaultPrevented)return;const v=b.dataset;
   if(b.matches('[data-close],#mobile a')||e.target===b&&b.tagName==='DIALOG')b.closest('dialog').close();
   if(b.matches('.skip')){
     e.preventDefault();

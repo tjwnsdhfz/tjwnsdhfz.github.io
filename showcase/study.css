@@ -1,0 +1,130 @@
+#folio .atlas .lab-card { position:relative; min-width:0; }
+/* Technical plates. Keep numbers comparable across both drawings. */
+#folio .atlas {
+  --navy:#172f44; --muted:#536a7e; --grid:#cfdae4; --blue:#085ee4;
+  color:var(--navy); max-width:1240px; display:grid; grid-template-columns:195px minmax(0,1fr);
+  gap:clamp(28px,4vw,64px); padding:40px 0 84px; align-items:start; word-break:keep-all;
+  letter-spacing:-.018em; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+#folio .atlas :is(p,ul,ol,h1,h2,h3,figure,figcaption,dl,dt,dd) { margin:0; padding:0; }
+#folio .atlas :is(a,button,summary) { cursor:pointer; text-decoration:none; }
+#folio .atlas button { border:0; padding:0; background:transparent; font-size:14px; font-weight:600; color:var(--muted); min-height:38px; }
+#folio .atlas :is(a:hover,button:hover,summary:hover) { color:var(--blue); }
+#folio .atlas-index { min-width:0; }
+#folio .atlas-index-title { display:flex; justify-content:space-between; align-items:center; }
+#folio .atlas h1 { font-size:25px; }
+#folio .atlas h1 span { font-size:15px; letter-spacing:0; color:var(--blue); vertical-align:top; margin-left:3px; }
+#folio .atlas-expand { display:none; }
+#folio .study-filters { display:flex; align-items:center; gap:18px; margin:13px 0 4px; border-bottom:1px solid var(--navy); }
+#folio .study-filters button[aria-pressed="true"] { box-shadow:0 2px var(--blue); color:var(--blue); }
+#folio .atlas .lab-card { display:grid; grid-template-columns:26px minmax(0,1fr); align-items:baseline; padding:12px 0 12px 12px; border-bottom:1px solid #e2e9ef; font-size:16px; font-weight:650; line-height:1.4; }
+#folio .atlas .lab-card[hidden] { display:none; }
+#folio .atlas .lab-card span { color:var(--muted); font-size:12px; font-weight:600; }
+#folio .atlas .lab-card small { display:block; font-size:12.5px; letter-spacing:0; font-weight:450; color:var(--muted); margin-top:3px; }
+#folio .atlas .lab-card[aria-current] { color:var(--blue); background:#f2f7ff; }
+#folio .atlas .lab-card[aria-current] span { color:var(--blue); }
+#folio .atlas .lab-card[aria-current]::before { content:""; position:absolute; left:0; top:13px; bottom:13px; width:3px; background:var(--blue); }
+#folio .atlas-home { margin:16px 0; display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--muted); min-height:40px; }
+#folio .atlas-stage { min-width:0; width:100%; }
+#folio .sheet-loading { padding-block:48px; min-height:64vh; color:var(--muted); }
+#folio .sheet-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:7px; border-bottom:1px solid var(--grid); padding:4px 0 11px; font-size:13px; line-height:1.35; }
+#folio .sheet-head div { display:flex; align-items:center; gap:14px; }
+#folio .sheet-head div:first-child { font-weight:800; border-left:4px solid #116bff; padding-left:10px; letter-spacing:.024em; text-transform:uppercase; }
+#folio .sheet-head div:last-child { color:var(--blue); font-weight:650; letter-spacing:0; }
+#folio .sheet-head div span { color:#95a8ba; }
+#folio .sheet-tools { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 12px; padding:18px 0 16px; }
+#folio .atlas h2 { font-size:clamp(24px,2.1vw,34px); line-height:1.23; }
+#folio .sheet-options { display:flex; gap:14px; align-items:stretch; flex-wrap:wrap; }
+#folio .atlas .sheet-options button { min-height:36px; font-size:14px; padding:0 2px; border-bottom:2px solid transparent; }
+#folio .atlas .sheet-options button[aria-pressed="true"] { border-bottom-color:var(--blue); color:var(--blue); }
+#folio .study-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5%; }
+#folio .study-side { min-width:0; border-top:1px solid var(--grid); display:flex; flex-direction:column; }
+#folio .study-side figcaption { display:flex; gap:12px; align-items:baseline; font-size:16px; font-weight:700; padding:11px 0 4px; color:var(--navy); }
+#folio .study-side figcaption span { color:#c95605; font-size:15px; }
+#folio .study-side:nth-child(2) figcaption span, #folio .study-side:nth-child(2) dd { color:var(--blue); }
+#folio .study-image { width:100%; margin:auto 0; padding:7px 0 15px; }
+#folio .study-image svg { display:block; width:100%; height:auto; aspect-ratio:480/210; overflow:visible; }
+#folio .study-side dl { background:#f2f6fa; padding:10px 15px; display:flex; flex-wrap:wrap; gap:6px 14px; justify-content:space-between; align-items:baseline; }
+#folio .study-side dl div { display:flex; gap:9px; align-items:baseline; }
+#folio .study-side dt { color:var(--muted); font-size:14px; font-weight:550; }
+#folio .study-side dd { font-size:17px; font-weight:750; letter-spacing:-.02em; }
+#folio .study-finding { display:flex; align-items:baseline; justify-content:space-between; gap:8px 20px; padding:19px 0; border-bottom:1px solid var(--grid); }
+#folio .study-finding p { max-width:740px; font-size:17px; font-weight:650; line-height:1.55; }
+#folio .study-finding strong { font-size:19px; font-weight:750; color:var(--blue); white-space:nowrap; }
+#folio .threshold { padding:20px 0 6px; }
+#folio .threshold-top { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; }
+#folio .threshold h3 { border-left:4px solid var(--blue); padding-left:10px; font-size:17px; }
+#folio .threshold-top small { font-size:13px; color:var(--muted); font-weight:500; }
+#folio .threshold ol { display:grid; grid-template-columns:repeat(7,1fr); list-style:none; padding:33px 0 0; }
+#folio .threshold li { text-align:center; color:var(--muted); min-width:0; font-size:13px; }
+#folio .threshold li>div { height:58px; display:flex; justify-content:center; align-items:flex-end; border-bottom:1px solid #c6d3df; position:relative; background:linear-gradient(transparent 49%,#ebf1f6 49% 51%,transparent 51%); }
+#folio .threshold li i { width:min(48%,58px); background:#a3c1df; border-top:2px solid #307ce6; }
+#folio .threshold .partial i { background:#f9c99f; border-color:#d57917; }
+#folio .threshold li b { display:block; position:absolute; bottom:calc(100% + 4px); font-size:13px; font-weight:650; color:var(--navy); }
+#folio .threshold li span { display:block; padding:5px 0 0; }
+#folio .threshold .marked i { background:#116bff; border-color:#116bff; }
+#folio .threshold .marked :is(b,span) { color:var(--blue); font-weight:750; }
+#folio .axis-note { color:var(--muted); text-align:right; font-size:12px; padding-top:3px; }
+#folio .study-links { display:flex; align-items:center; gap:6px 24px; flex-wrap:wrap; padding:10px 0; }
+#folio :is(.study-links,.study-notes) a { display:inline-flex; gap:4px; align-items:center; font-size:14px; font-weight:650; color:var(--blue); min-height:36px; }
+#folio :is(.study-links,.study-notes) a svg { width:15px; height:15px; flex:none; }
+#folio :is(.study-links,.study-notes) a:hover { text-decoration:underline; text-underline-offset:4px; }
+#folio .study-links a.direct { color:var(--navy); margin-right:auto; }
+#folio .atlas .study-notes { border-top:1px solid var(--grid); border-bottom:1px solid var(--grid); }
+#folio .study-notes summary { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; font-size:15px; color:var(--navy); list-style:none; }
+#folio .study-notes summary::after { content:'+'; font-size:20px; color:var(--blue); }
+#folio .study-notes[open] summary::after { content:'−'; }
+#folio .study-notes dl { padding:12px 0 24px; }
+#folio .study-notes dl div { display:grid; grid-template-columns:90px 1fr; gap:14px; font-size:15px; line-height:1.65; padding:6px 0; }
+#folio .study-notes dt { font-weight:700; }
+#folio .study-notes dd, #folio .study-notes p { color:var(--muted); font-size:15px; line-height:1.65; }
+#folio .study-notes p span { display:inline-block; margin-left:8px; }
+#folio .study-log { overflow:auto; margin-bottom:24px; }
+#folio .study-log table { border-collapse:collapse; width:100%; font-size:14px; margin:0; font-variant-numeric:tabular-nums; }
+#folio .study-log :is(td,th) { background:transparent; padding:8px 12px; border:0; border-bottom:1px solid #e1e9f1; text-align:right; font-size:14px; line-height:1.4; font-weight:500; white-space:normal; }
+#folio .study-log tr>:first-child { text-align:left; }
+#folio .study-log thead th { color:var(--muted); font-weight:650; background:#f2f6fa; }
+#folio .study-log tbody tr:last-child>* { border-bottom:none; }
+@media(max-width:1120px) {
+  #folio #mast .discipline { display:none; }
+  #folio .atlas { grid-template-columns:170px minmax(0,1fr); gap:26px; }
+  #folio .atlas .lab-card { padding-left:8px; grid-template-columns:23px minmax(0,1fr); }
+  #folio .study-side dl { padding:8px; gap:6px 9px; }
+  #folio .study-side dl div { gap:5px; }
+  #folio .study-side dt { font-size:13px; }
+  #folio .study-side dd { font-size:15px; }
+  #folio .study-finding strong { font-size:17px; }
+}
+@media(max-width:980px) {
+  #folio .atlas { display:block; padding:16px 0 56px; }
+  #folio .atlas .atlas-expand { display:inline-flex; align-items:center; gap:7px; color:var(--blue); }
+  #folio .atlas.expanded .atlas-expand svg { transform:rotate(180deg); }
+  #folio .atlas:not(.expanded) #lab-directory { display:none; }
+  #folio .atlas-index { margin-bottom:16px; }
+  #folio #lab-directory nav { display:grid; grid-template-columns:1fr 1fr; column-gap:12px; }
+  #folio .study-filters { gap:26px; margin-top:4px; }
+  #folio .atlas h1 { font-size:22px; }
+  #folio .sheet-tools { padding-block:12px; }
+  #folio .study-finding { flex-wrap:wrap; }
+}
+@media(max-width:760px) {
+  #folio .study-pair { grid-template-columns:minmax(0,1fr); gap:18px; }
+  #folio .sheet-head div { gap:8px; font-size:12px; }
+  #folio .sheet-head div:first-child { letter-spacing:0; }
+  #folio .atlas h2 { font-size:24px; }
+  #folio .study-image { padding:4px 0 9px; }
+  #folio .study-side figcaption { padding:8px 0 2px; font-size:15px; }
+  #folio .study-side dl { padding:6px 10px; }
+  #folio .study-finding { padding:14px 0; }
+  #folio .study-finding p { font-size:16px; }
+  #folio .atlas .sheet-options button { font-size:13px; min-height:38px; }
+  #folio .sheet-options { gap:0 11px; }
+  #folio .study-log :is(td,th) { padding:8px 5px; font-size:12px; }
+  #folio .study-notes dl div { grid-template-columns:1fr; gap:2px; }
+  #folio .study-notes p span { margin-left:0; }
+  #folio .study-links { gap:8px; }
+  #folio .study-links a { font-size:13px; }
+  #folio .threshold li, #folio .threshold li b { font-size:11px; letter-spacing:-.02em; }
+  #folio .atlas .lab-card { font-size:15px; padding-block:10px; }
+  #folio .atlas .lab-card small { font-size:11px; }
+}

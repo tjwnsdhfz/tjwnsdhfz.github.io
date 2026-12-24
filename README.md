@@ -55,7 +55,7 @@
 
 ## 04 프로젝트
 
-제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 AI를 활용했습니다. 각 프로젝트에서 [기술 시각화 8개](https://tjwnsdhfz.github.io/#labs)를 직접 실행해 조건을 바꿔 볼 수 있습니다.
+제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 AI를 활용했습니다. 각 프로젝트에서 [기술 시각화 8개](https://tjwnsdhfz.github.io/#labs)를 직접 실행해 조건을 바꿔 볼 수 있습니다. [기술별 참고 사례와 검증 결과](docs/technical-studies.md)에서 직접 계산한 수치와 검증 범위를 확인할 수 있습니다.
 
 ### DatumGuard · 공사비를 줄여도 생산이 늦어진다면?
 
@@ -71,7 +71,7 @@
 
 별도의 도면 실험에서는 외벽 틈을 1mm에서 1.0001mm로 바꾸면 예시 도면의 허용오차를 넘어 면적 계산과 DXF 저장이 멈춥니다.
 
-[외벽 틈과 면적 계산 실험](https://tjwnsdhfz.github.io/labs/datumguard/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/datumguard)
+[외벽 틈과 면적 계산 실험](https://tjwnsdhfz.github.io/labs/datumguard/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/datumguard)　·　[GitHub](https://github.com/tjwnsdhfz/datumguard)
 
 ### Context-BIM · 유리에 비친 창도 건물의 창일까?
 
@@ -81,7 +81,7 @@
 
 **11개 중 3개를 채택하고 6개를 보류했으며 2개를 제외했습니다.** 003번은 불투명한 패널까지 포함해 제외했고, 004번은 유리 띠의 위치만 반영했습니다. 실제로 열리는 창인지는 사진만으로 확인할 수 없었습니다. 이 수치는 시연 기록이며 현장 실측과 탐지 정확도는 확인하지 않았습니다. 사진 원본과 팀 영상은 공개 자료에서 제외했습니다.
 
-[창 후보별 판정과 면적 비교](https://tjwnsdhfz.github.io/labs/context-bim/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/context-bim)
+[창 후보별 판정과 면적 비교](https://tjwnsdhfz.github.io/labs/context-bim/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/context-bim)　·　[GitHub](https://github.com/tjwnsdhfz/context-bim)
 
 ### HILLU · 월말 전기요금을 15일에 예측할 수 있을까?
 
@@ -91,37 +91,37 @@
 
 **국내 단지 평균에서만 AI의 오차가 작았습니다.** 국내 한 세대와 프랑스 한 가구에서는 일평균 방식이 앞섰습니다. 후속 모델의 비교값으로 실제 요금 절감액을 알 수는 없습니다.
 
-[가구와 기준일별 오차 비교](https://tjwnsdhfz.github.io/labs/hillu/index.html)　·　[전력 자료와 가공 과정](public/hillu/README.md)　·　[GitHub](https://github.com/tjwnsdhfz/hillu)
+[가구와 기준일별 오차 비교](https://tjwnsdhfz.github.io/labs/hillu/index.html)　·　[전력 자료와 가공 과정](public/hillu/README.md)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/hillu)　·　[GitHub](https://github.com/tjwnsdhfz/hillu)
 
 ### Water Battery · 비가 그친 뒤 100일 동안 쓸 물
 
 영남대학교 천마아트센터 일대에서 집수 지붕과 저장조, 중정을 연결한 배치 세 가지를 비교했습니다. 저장량이 줄어도 여러 활동을 이어갈 수 있도록 세 중정형을 선택했습니다. 첫날 비가 100mm 오고 이후 비가 오지 않는다는 가정에서 2,000명이 사용하면 100일 뒤 542.5㎥가 남습니다.
 
-[강수량과 이용 인원별 저장량 비교](https://tjwnsdhfz.github.io/labs/water-battery/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/water-battery)
+[강수량과 이용 인원별 저장량 비교](https://tjwnsdhfz.github.io/labs/water-battery/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/water-battery)　·　[GitHub](https://github.com/tjwnsdhfz/water-battery)
 
 ### ArchiPanel Studio · 도면 배치와 여백
 
 예시 도판을 1,600칸으로 나누고 그림의 위치를 옮겨 봅니다. 빈칸의 수가 같아도 어느 쪽에 여백이 몰리는지에 따라 도판의 균형이 달라집니다.
 
-[도판 배치 실험](https://tjwnsdhfz.github.io/labs/archipanel-studio/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/archipanel-studio)
+[도판 배치 실험](https://tjwnsdhfz.github.io/labs/archipanel-studio/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/archipanel-studio)　·　[GitHub](https://github.com/tjwnsdhfz/archipanel-studio)
 
 ### Architectural Line Lock · 채색 후 사라진 치수선
 
 합성 도면에서 치수선을 보호 대상에서 빠뜨리면 보호 영역 검사에 통과해도 치수선 189픽셀이 손상됩니다. 원본과 채색본을 대조해 처음부터 보호 목록에서 빠진 선을 찾습니다.
 
-[치수선 손상 비교](https://tjwnsdhfz.github.io/labs/architectural-line-lock/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/architectural-line-lock)
+[치수선 손상 비교](https://tjwnsdhfz.github.io/labs/architectural-line-lock/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/architectural-line-lock)　·　[GitHub](https://github.com/tjwnsdhfz/architectural-line-lock)
 
 ### GreenMiles · 구매 기록과 탄소 추정
 
 생산지와 인증 정보가 빠진 거래를 어떻게 기록할지 정하고, AI를 활용해 모의 영수증으로 시제품을 만들었습니다. 적립 포인트와 탄소 추정치가 서로 다르게 움직이는 이유를 계산식으로 확인합니다. 실제 감축량은 측정하지 않았습니다.
 
-[영수증별 포인트와 탄소 추정치 비교](https://tjwnsdhfz.github.io/labs/greenmiles-mvp/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/greenmiles-mvp)
+[영수증별 포인트와 탄소 추정치 비교](https://tjwnsdhfz.github.io/labs/greenmiles-mvp/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/greenmiles-mvp)　·　[GitHub](https://github.com/tjwnsdhfz/greenmiles-mvp)
 
 ### Modu Brain · 결정의 근거를 원문에서 찾기
 
 팀 프로젝트에서 회의 요약의 각주를 통해 해당 발언으로 돌아가는 방식을 기획했습니다. 합성 회의록에서 발언 한 줄을 빼고 이전 회의와 비교하면 달라진 결정과 근거가 사라진 항목을 확인할 수 있습니다.
 
-[회의 결정과 발언 연결 실험](https://tjwnsdhfz.github.io/labs/modu-brain/index.html)　·　[GitHub](https://github.com/tjwnsdhfz/modu-brain)
+[회의 결정과 발언 연결 실험](https://tjwnsdhfz.github.io/labs/modu-brain/index.html)　·　[조건별 비교](https://tjwnsdhfz.github.io/#labs/modu-brain)　·　[GitHub](https://github.com/tjwnsdhfz/modu-brain)
 
 [학력](https://tjwnsdhfz.github.io/#education)　·　[경력](https://tjwnsdhfz.github.io/#career)　·　[활동 및 수상](https://tjwnsdhfz.github.io/#activities)　·　[프로젝트](https://tjwnsdhfz.github.io/#projects)
 
@@ -141,7 +141,7 @@ npm run dev
 | --- | --- |
 | 첫 화면과 이동 경로 | `app/page.tsx`, `app/portfolio.tsx`, `showcase/portfolio.js` |
 | 작업별 글과 검토 화면 | `showcase/projects.js`, `showcase/experiments.js`, `public/{factory,datum,context,hillu}` |
-| 실험 목록과 독립 실행 파일 | `showcase/labs.js`, `showcase/labs.css`, `public/labs/<저장소 이름>/` |
+| 실험 목록과 독립 실행 파일 | `showcase/study.js`, `showcase/study.css`, `public/labs/<저장소 이름>/` |
 | 소개와 수상 내역 | `showcase/portfolio.js`, `showcase/archive.js` |
 
 아래 명령으로 공개 콘텐츠와 정적 빌드를 검증합니다. `npm test`에 빌드와 렌더링 검사가 포함됩니다. 기본 브랜치에 반영하면 GitHub Actions가 `out/`을 GitHub Pages에 배포합니다.

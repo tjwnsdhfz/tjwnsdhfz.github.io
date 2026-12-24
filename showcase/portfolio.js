@@ -24,10 +24,12 @@ function withIcons(markup) {
 }
 
 const email = "thatsceo@naver.com";
-const pdf = `<a href="Seojun-Kim.pdf" target="_blank" rel="noopener">포트폴리오 PDF ${icon('pdf')}</a>`;
+const pdf = `<a href="Seojun-Kim.pdf" target="_blank" rel="noopener">이전 포트폴리오 PDF ${icon('pdf')}</a>`;
 const contact = `<a href="mailto:${email}">${email} ${icon('up')}</a>`;
-const navigation = `<a href="#labs">기술 실험</a><a href="#works">프로젝트</a><a href="#about">소개와 경력</a><a href="#awards">수상 내역</a>`;
-const buttons = navigation + `<a class="download" href="Seojun-Kim.pdf" target="_blank" rel="noopener">PDF ${icon('pdf')}</a>`;
+const navigation = `<a href="#works">프로젝트</a><a href="#labs">기술 실험</a><a href="#about">소개와 경력</a><a href="#awards">수상 내역</a>`;
+const sheets = `<a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pdf" target="_blank" rel="noopener" aria-label="A3 포트폴리오 PDF 새 창에서 보기">A3 PDF ${icon('up')}</a>
+  <a class="sheet-link" href="/assets/Seojun-Kim-Portfolio-A3.pptx" download aria-label="편집 가능한 A3 포트폴리오 PPTX 내려받기">A3 PPTX ${icon('pdf')}</a>`;
+const buttons = navigation + sheets;
 const mast = `<a href="#stage" class="skip">본문 바로가기</a>
 <header id="mast">
  <a class="name" href="#home" aria-label="김서준 포트폴리오 홈"><svg aria-hidden="true" viewBox="0 0 40 41"><path d="M2 13 20 3l18 10-9 5-9-5-9 5zm0 10 9-5 9 5 9-5 9 5-18 10zm0 0v8l18 10v-8zm18 10v8l18-10v-8z" fill="currentColor"/></svg>Seojun Kim</a>
@@ -55,67 +57,80 @@ function picture(work, first = false) {
 }
 
 function hero() {
-  return `<section class="b2-hero" aria-labelledby="portfolio-title">
-    <div class="wrap b2-copy">
-      <p class="b2-kicker">제조시설 건축 · DatumGuard B2 가상 공장</p>
-      <h1 id="portfolio-title">설계 변경의 영향을 <span>시공 전에 확인합니다</span></h1>
-      <p class="b2-intro">건축·BIM 검토 도구를 기획하고 AI로 구현하는 김서준입니다.</p>
-      <div class="b2-actions">
-        <a class="b2-cta" href="#labs">데모 8개 보기 ${icon('right')}</a>
-        <a href="#datum">B2 공장 사례 ${icon('up')}</a>
-      </div>
+  return `<section class="wrap b2-hero" aria-labelledby="portfolio-title">
+    <div class="b2-copy">
+      <p class="b2-kicker">김서준　 /　 건축 · BIM · AI</p>
+      <h1 id="portfolio-title">장비를 들인 뒤,<span>통로가 남을까?</span></h1>
+      <p class="b2-intro">셀프스토리지에서 통로 폭을 재며 배운 질문을 공장 설계로 옮겼습니다. 장비 반입과 정비에 필요한 공간을 정하고, AI와 함께 설계 변경의 영향을 비교하는 도구를 만들었습니다.</p>
+      <div class="b2-actions">${sheets}</div>
     </div>
-    <div class="b2-scene">
-      <div class="b2-model">
-        ${picture(works[0], true)}
-        <a class="duct-link" href="factory/b2.html#decision" aria-label="급기 덕트 350mm 인상안과 원안 비교">
-          <span>급기 덕트 +350 mm ${icon('up')}</span>
-        </a>
-      </div>
-    </div>
+    <figure class="b2-scene">
+      <a class="b2-model" href="#datum" aria-label="DatumGuard B2 프로젝트 읽기">${picture(works[0], true)}</a>
+      <figcaption>
+        <span>01　/　DatumGuard B2 · 제조시설 건축 · 가상 조립공장 864㎡</span>
+        <a href="factory/b2.html#decision">설계안 비교 ${icon('up')}</a>
+      </figcaption>
+    </figure>
   </section>`;
+}
+
+function b2Details() {
+  const views = [
+    ['door1', '시험안 반입문 폭', '2,600'],
+    ['door2', '조정안 반입문 폭', '2,900'],
+    ['duct1', '시험안 급기 덕트 높이', '4,100'],
+    ['duct2', '조정안 급기 덕트 높이', '4,450'],
+  ];
+  return `<div class="detail-plates">${views.map(([file, item, mm]) => `
+    <div><img src="factory/b2-${file}.png" alt="${item} ${mm}mm" loading="lazy">
+      <span>${item}<b>${mm} mm</b></span></div>`).join('')}
+  </div>`;
 }
 
 const caseNotes = [
   {
-    caption: 'B2  /  가상 조립공장 864㎡ · Revit 시연 화면',
-    ai: 'Codex가 Revit 연동과 검증 구현 · 결정트리가 검토 순서 제안',
+    caption: 'B2 · Revit 반입문과 급기 덕트 변경 전후',
+    slug: 'datumguard', lab: '별도 DXF 오차 실험',
+    ai: 'Codex로 Revit 연동과 검증 구현 · 결정트리로 검토 순서 제안',
     result: '12개 조합 중 6개 통과 · 원안까지 7개 비교 · 관통부 1건 미결',
     action: '생산 중단 조건 바꾸기', href: 'factory/b2.html#decision',
   },
   {
+    slug: 'context-bim', lab: '창 후보 판정 실험',
     caption: '한국과학기술회관 2관 · 외장재 개념 렌더링',
-    ai: '사진에서 창과 문 후보 탐지',
+    ai: 'Grounding DINO로 사진에서 창과 문 후보 탐지',
     result: '시연 기록 11건 중 채택 3건, 제외 2건, 보류 6건',
     action: '11개 후보 검토', href: 'context/index.html',
   },
   {
+    slug: 'hillu', lab: '월별 예측 오차 실험',
     caption: '힐루 · 가상 단지 시연 화면',
-    ai: '남은 기간의 전력 사용량 예측',
-    result: '첫 알림 19건 중 적시 안내 AI 17건 · 일평균 16건',
+    ai: '후속 LightGBM 모델로 남은 기간의 전력 사용량 예측',
+    result: '14개월 실측 비교에서 국내 단지 평균은 AI가, 국내 한 세대와 프랑스 한 가구는 일평균이 더 정확',
     action: '15일 예측 비교', href: '#forecast',
   },
 ];
 
 function caseRow(work, i) {
-  const {caption, ai, result, action, href} = caseNotes[i];
+  const {caption, ai, result, action, href, slug, lab} = caseNotes[i];
   const b2 = work.id === 'datum';
   return `<article class="workrow">
     <figure>
-      <a class="case-cover" href="${b2 ? work.demo : '#' + work.id}" aria-label="${work.title} ${b2 ? 'Revit 시연' : '사례 읽기'}">${picture(work)}</a>
+      <a class="case-cover" href="${b2 ? work.demo : '#' + work.id}" aria-label="${work.title} ${b2 ? 'Revit 시연' : '사례 읽기'}">${b2 ? b2Details() : picture(work)}</a>
       <figcaption>${caption}</figcaption>
     </figure>
     <div>
-      <span class="case-topic">${work.tag}</span>
+      <span class="case-topic"><b>${work.no}</b>　/　${work.tag}</span>
       <h2><a href="#${work.id}">${work.title} ${icon('up')}</a></h2>
       <p>${b2 ? '생산 셀을 3개에서 5개로 늘리는 가상 증설 계획입니다. 기존 생산을 공사 내내 멈추면 원안 유지가, 중단 없이 시공할 수 있으면 문과 덕트를 조정하는 안이 유리합니다.' : work.short}</p>
       <div class="brief">
         <b>내 역할</b><span>${work.role}</span>
         <b>AI 활용</b><span>${ai}</span>
-        <b>결과</b><span>${result}</span>
+        <b>검증</b><span>${result}</span>
       </div>
       <div class="links">
-        <a href="#${work.id}" class="primary">사례 읽기 ${icon('right')}</a>
+        <a href="#${work.id}" class="case-link">사례 읽기 ${icon('right')}</a>
+        <a href="labs/${slug}/index.html" class="line" data-demo="case-${slug}">${lab} ${icon('up')}</a>
         <a href="${href}" class="line">${action}</a>
         ${b2 ? `<a href="factory/b2.html" class="line">Revit 적용·복구 영상 ${icon('up')}</a>
           <a class="line" href="factory/b2-evidence.html">AI 대조 실험 ${icon('up')}</a>` : ''}
@@ -144,10 +159,10 @@ function homeProfile() {
 
 function index(own = false) {
   return `<section id="listing" class="wrap listing ${own ? 'own' : ''}">
-    <div class="spread sectionTitle">${own ? '<h1>프로젝트</h1>' : '<h2>대표 사례</h2>'}</div>
+    <div class="spread sectionTitle">${own ? '<h1>프로젝트</h1>' : '<h2>대표 프로젝트</h2><small lang="en">Selected Works　 /　 01–03</small>'}</div>
     ${works.map(caseRow).join('')}
     <details class="more"><summary><span>DatumGuard 이전 실험</span><small>B2와 다른 모델 · 원자료 보기</small></summary><div class="links"><a class="line" href="factory/">초기 검토 ${icon('up')}</a><a class="line" href="factory/compare.html">R03 공간 비교 ${icon('up')}</a><a class="line" href="factory/cost.html">공개 단가 산출서 ${icon('up')}</a><a class="line" href="factory/operations.html">T25 운영 비교 ${icon('up')}</a>${out('datum/Revit-3D.html#53','신암초 3D','line')}</div></details>
-    ${own ? '' : homeProfile()}
+    ${own ? '' : homeLabs(icon) + homeProfile()}
     <div class="spread sectionTitle archive"><h2>이전 작업</h2></div>
  <a class="more water" href="#water"><span>100 Days Without Rain</span><small>집수 계획과 물 수지 실험</small><b>${icon('up')}</b></a>
  ${studies.map(([title,cat,desc,file,cap,repo],i)=>`<details data-study="${['kreia','greenmiles','modu-brain','baram-2026'][i]}" class="more"><summary><span>${title}</span><small>${cat}</small></summary><div class="duo"><div><p>${desc}</p>${repo?out('https://github.com/tjwnsdhfz/'+repo,'GitHub 저장소','line'):''}</div>${fig('projects/'+file,cap)}</div></details>`).join('')}
@@ -157,7 +172,7 @@ function index(own = false) {
 }
 
 function homePage() {
-  return hero() + homeLabs(icon) + index();
+  return hero() + index();
 }
 
 export function landing() {

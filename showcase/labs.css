@@ -27,7 +27,7 @@
 #folio :is(button,select,input[type="range"],.primary,.line,.links a,.sources a) { min-height: 48px; }
 #folio :is(.primary,.line,.links a,.sources a) { display: inline-flex; align-items: center; gap: 8px; }
 #folio .primary { background: var(--action); color: white; border-radius: 100px; padding: 12px 20px; }
-#folio .primary:hover, #folio .b2-cta:hover { background: var(--ink); color: white; }
+#folio .primary:hover { background: var(--ink); color: white; }
 #folio .ico { width: 1.15em; height: 1.15em; }
 #folio :is(a,button) { transition: color .18s, background-color .18s, border-color .18s; }
 #folio .wrap, #folio #mast { width: min(calc(100% - 2 * var(--pad)), 1480px); margin-inline: auto; }
@@ -38,7 +38,7 @@
   color: var(--ink);
   border-bottom: 1px solid var(--rule);
 }
-#folio.home #mast { border-bottom: 0; }
+#folio.home #mast { border-bottom: 1px solid var(--ink); }
 #mast .name { font-size: 24px; gap: 8px; font-weight: 700; }
 #mast .discipline { color: var(--low); font-weight: 400; }
 #mast .discipline b, #mainlinks { font-weight: 600; }
@@ -47,13 +47,10 @@
   align-items: center;
   min-height: 48px;
 }
-#folio #mainlinks .download { border: 1px solid var(--rule); border-radius: 100px; gap: 8px; font-size: 14px; }
+#folio #mainlinks { gap: clamp(18px, 2vw, 34px); }
+#folio .sheet-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
+#folio #mainlinks .sheet-link, #mobile .sheet-link { color: var(--action); font-size: 15px; }
 #folio.home #mast a:hover, #folio #mainlinks a[aria-current], #mobile a[aria-current] { color: var(--action); }
-#folio #mainlinks .download:hover, #folio.home #mainlinks .download:hover {
-  color: var(--action);
-  border-color: var(--action);
-  background: var(--paper);
-}
 #mainlinks a::after { bottom: 4px; height: 2px; }
 #mobile nav { gap: 8px; margin: 24px 0 8px; font-weight: 600; }
 #mobile nav a, #mobile button, #zoom button { gap: 8px; }
@@ -67,29 +64,25 @@
 #folio #foot :focus-visible { outline-color: var(--on-dark); }
 #folio #foot a[href^="mailto"] { font-size: clamp(26px, 3vw, 48px); font-weight: 600; }
 
-/* The model and its callout share an uncropped coordinate space inside the viewport. */
+/* Opening spread. The whole axonometric view stays inside the figure. */
 .b2-hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 61fr);
   align-items: center;
-  min-height: clamp(496px, calc(100svh - var(--mast-height) - 120px), 960px);
-  background: var(--paper);
-  overflow: hidden;
+  gap: 4%;
+  padding-block: clamp(40px, 4vw, 82px) clamp(62px, 6vw, 116px);
 }
-.b2-copy { padding-block: 64px; pointer-events: none; }
-.b2-copy > * { width: fit-content; pointer-events: auto; }
 .b2-kicker, .case-topic { color: var(--low); font-size: 15px; font-weight: 600; }
 #folio .b2-copy h1 {
-  font-size: min(4.4vw, var(--title-size));
-  letter-spacing: -.055em;
-  line-height: 1.16;
-  margin: 16px 0 24px;
-  text-wrap: initial;
+  font-size: clamp(38px, 4.55vw, 74px);
+  font-weight: 650;
+  letter-spacing: -.063em;
+  line-height: 1.14;
+  margin: 22px 0 26px;
 }
 .b2-copy h1 span { display: block; }
-.b2-intro { max-width: 36vw; color: var(--low); }
-.b2-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 32px; }
+.b2-intro { max-width: 25em; font-size: clamp(16px, 1.27vw, 20px); line-height: 1.72; color: var(--low); }
+.b2-actions { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 28px; }
 .b2-actions a, .lab-heading a, .lab-return, .lab-related, .lab-source {
   display: inline-flex;
   align-items: center;
@@ -98,63 +91,63 @@
   font-size: 16px;
   font-weight: 600;
 }
-.b2-actions .b2-cta {
-  min-height: 56px;
-  padding: 12px 24px;
-  gap: 16px;
-  background: var(--action);
-  color: white;
-  border-radius: 100px;
-}
-.b2-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
-.b2-model {
-  position: absolute;
-  width: 75%;
-  background: var(--paper);
-  left: 42%;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.b2-model picture, .b2-model img { display: block; width: 100%; height: auto; }
-.b2-model picture, .workrow:first-of-type .case-cover img { mix-blend-mode: multiply; }
-
-/* Center of the supply duct at (910, 554) in the 1700 × 1148 Revit view. */
-.duct-link {
-  position: absolute;
-  left: 53.53%;
-  bottom: 51.74%;
-  transform: translateX(-50%);
+.b2-actions a { border-bottom: 1px solid currentColor; }
+.b2-scene { min-width: 0; }
+.b2-model, .b2-model picture, .b2-model img { display: block; width: 100%; height: auto; }
+#folio .b2-scene figcaption {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  height: clamp(120px, 26%, 236px);
-  color: var(--action);
-}
-.duct-link span {
-  display: inline-flex;
+  justify-content: space-between;
   align-items: center;
-  min-height: 48px;
-  padding: 8px 16px;
-  gap: 8px;
-  background: white;
-  font-size: 15px;
-  font-weight: 600;
-  border: 1px solid currentColor;
-  border-radius: 100px;
-  white-space: nowrap;
-  transition: color .18s, background-color .18s;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+  font-size: 14px;
+  color: var(--low);
 }
-.duct-link::before, .duct-link::after {
-  content: "";
-  position: absolute;
-  background: var(--action);
+.b2-scene figcaption a { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; color: var(--action); font-weight: 600; }
+.b2-scene figcaption a:hover, .workrow .case-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+.sectionTitle small { color: var(--low); font-size: 15px; font-variant-numeric: tabular-nums; }
+#folio .workrow .case-link { font-weight: 650; font-size: 16px; color: var(--action); }
+#folio .workrow .links { justify-content: flex-start; }
+.detail-plates { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; background: white; }
+.detail-plates span {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding-top: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
 }
-.duct-link::before { top: 48px; bottom: 0; width: 2px; }
-.duct-link::after { width: 16px; height: 16px; bottom: -8px; border-radius: 50%; border: 3px solid white; }
-.duct-link:is(:hover,:focus-visible) span { background: var(--action); border-color: var(--action); color: white; }
+.detail-plates span b { white-space: nowrap; }
+#folio .detail-plates img { transform: none; }
+.case-cover:hover .detail-plates span { color: var(--action); }
 
-/* The home grid and gallery use the same 16:10 artwork, without cropping. */
-.lab-strip { padding-block: 40px 72px; scroll-margin-top: 8px; }
+/* The compact index leads to the individual demos and to a filterable illustrated gallery. */
+.experiment-index {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 0 5%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.experiment-index li { border-bottom: 1px solid var(--rule); }
+.experiment-index li:nth-child(-n+2) { border-top: 1px solid var(--ink); }
+.experiment-index a {
+  display: grid;
+  grid-template-columns: 2em 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 68px;
+  font-size: clamp(16px,1.25vw,20px);
+}
+#folio .experiment-index b { font-weight: 600; }
+.experiment-index span, .experiment-index small { color: var(--low); font-size: 14px; }
+.experiment-index small { font-variant-numeric: tabular-nums; }
+.experiment-index a:hover :is(span,small) { color: inherit; }
+.lab-strip { border-bottom: 1px solid var(--rule); padding-block: 90px 48px; scroll-margin-top: 8px; }
 #folio .lab-strip:focus { outline: none; }
 .lab-heading, .lab-toolbar, .lab-end {
   display: flex;
@@ -284,7 +277,7 @@
 .case-cover {
   display: block;
   background: var(--paper);
-  border-radius: 20px;
+  border-radius: 0;
   overflow: hidden;
 }
 .case-cover picture, .case-cover img { display: block; width: 100%; height: auto; }
@@ -331,34 +324,35 @@
 #folio :is(.case,.listing) :is(.head,.workrow,.lab,.split,.duo,.description,.profile) > * { min-width: 0; }
 
 @media (max-width: 1180px) {
-  .lab-strip .lab-grid { gap: 32px 16px; }
   #folio .lab-card h3 { font-size: 20px; }
   .lab-name { font-size: 13px; }
   #folio .workrow { gap: 4%; }
   #folio #foot { align-items: flex-start; flex-direction: column; }
 }
 @media (max-width: 1080px) {
-  .lab-strip .lab-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 40px 24px; }
+  #folio #mast .discipline { display: none; }
+  #folio #mainlinks { gap: 16px; }
+  .experiment-index { grid-template-columns: minmax(0,1fr); }
+  .experiment-index li:nth-child(2) { border-top: none; }
+  .b2-hero { grid-template-columns: minmax(0, 40fr) minmax(0, 56fr); }
+  .detail-plates span { font-size: 12px; }
   .lab-name { font-size: 14px; }
-  .b2-actions { gap: 8px 16px; }
-  .b2-actions .b2-cta { padding-inline: 16px; gap: 8px; }
   #folio .workrow h2 { font-size: 34px; }
   #folio .case .head h1 { font-size: 48px; }
 }
 @media (max-width: 900px) {
+  #folio #mainlinks, #folio #mainlinks .sheet-link { font-size: 14px; gap: 12px; }
+  #folio #mainlinks .sheet-link { gap: 3px; }
+  .b2-hero { grid-template-columns: minmax(0,1fr); gap: 16px; padding-block: 40px 52px; }
+  .b2-intro { max-width: 39em; }
+  .b2-actions { margin-top: 12px; }
+  #folio .b2-copy h1 { font-size: 46px; margin: 16px 0; }
+  .detail-plates span { font-size: 14px; }
   :root { --section-size: 34px; --title-size: 48px; }
   #folio #mast { gap: 12px; }
   #mast .discipline { display: none; }
   #mainlinks { gap: 16px; }
   #mast .name { font-size: 22px; }
-  .b2-hero { grid-template-rows: auto 1fr; min-height: 0; }
-  .b2-copy { padding: 40px 0 0; }
-  #folio .b2-copy h1 { font-size: var(--title-size); margin: 12px 0 16px; }
-  .b2-intro { max-width: 100%; }
-  .b2-actions { margin-top: 24px; }
-  .b2-scene { position: relative; width: 100%; height: clamp(360px, 48svh, 64vw); }
-  .b2-model { width: 112%; left: 50%; transform: translate(-50%, -50%); }
-  .duct-link { height: min(30%, 20svh); }
   #folio .workrow, #folio .workrow:nth-of-type(even) {
     grid-template-columns: minmax(0,1fr);
     gap: 24px;
@@ -371,30 +365,31 @@
   #folio .case .summary { gap: 16px; }
 }
 @media (max-width: 760px) {
+  .b2-hero { padding-block: 32px 36px; }
+  #folio .b2-copy h1 { font-size: min(10.5vw,44px); }
+  .b2-kicker, .case-topic { font-size: 14px; }
+  #folio .b2-scene figcaption { font-size: 13px; margin-top: 12px; padding-top: 10px; }
+  .detail-plates { gap: 12px; }
+  .detail-plates span { display: block; font-size: 12px; }
+  .detail-plates span b { display: block; font-size: 15px; }
+  .sectionTitle small { display: none; }
+  .experiment-index a { grid-template-columns: 1.65em 1fr auto; gap: 0 8px; padding-block: 12px; }
+  .experiment-index a small, .experiment-index a svg { grid-row: 1/3; }
+  .experiment-index a svg { grid-column: 3; }
+  .experiment-index a span { grid-column: 2; }
   :root { --pad: 5.5vw; --mast-height: 64px; --title-size: 36px; --section-size: 28px; }
   #folio #mast, #folio.home #mast { gap: 8px; }
   #mast .name { font-size: 21px; }
   #folio #mast #mainlinks { display: flex; font-size: 14px; }
-  #folio #mast #mainlinks a:not([href="#labs"]) { display: none; }
+  #folio #mast #mainlinks a:not([href="#works"]) { display: none; }
   #mast .hamb { width: 48px; margin: 0 -8px 0 0; align-items: center; gap: 6px; }
   #mast .hamb i { width: 24px; }
   #folio #foot { padding-block: 40px; }
   #foot .links { gap: 0 16px; }
-  .b2-copy { padding-top: 32px; }
-  .b2-kicker, .case-topic { font-size: 14px; }
-  #folio .b2-copy h1 { font-size: min(10vw, var(--title-size)); line-height: 1.2; }
-  .b2-intro { max-width: 22em; text-wrap: balance; }
-  .b2-actions { gap: 8px 16px; margin-top: 20px; }
-  .b2-actions a { font-size: 15px; gap: 4px; }
-  .b2-actions .b2-cta { min-height: 48px; }
-  .b2-scene { height: clamp(256px, calc(100svh - 480px), 88vw); margin-top: 16px; }
-  .b2-model { width: max(110%, min(154%, 78svh)); }
-  .duct-link { height: clamp(96px, 25%, 132px); }
-  .duct-link span { font-size: 14px; padding-inline: 12px; }
   .lab-strip { padding: 32px 0 48px; }
   .lab-heading { margin-bottom: 16px; gap: 4px 8px; }
   .lab-heading a { font-size: 14px; gap: 4px; }
-  .lab-strip .lab-grid, .lab-gallery .lab-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
+  .lab-gallery .lab-grid { grid-template-columns: minmax(0,1fr); gap: 32px; }
   #folio .lab-gallery { padding-top: 8px; }
   .lab-gallery h1 { margin-top: 16px; }
   .lab-toolbar { margin: 24px 0 16px; }
@@ -426,10 +421,6 @@
   .lab-filters button:nth-child(2) { border-radius: 0 9px 0 0; }
   .lab-filters button:nth-child(3) { border-radius: 0 0 0 9px; }
   .lab-filters button:last-child { border-radius: 0 0 9px; }
-}
-@media (max-width: 380px) {
-  .b2-actions { column-gap: 12px; }
-  .b2-actions .b2-cta { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #folio *, #folio *::before, #folio *::after { animation: none !important; transition: none !important; }

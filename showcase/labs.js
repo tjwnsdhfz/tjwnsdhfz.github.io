@@ -72,12 +72,15 @@ function cards() {
 }
 
 export function homeLabs(icon) {
-  return `<section class="wrap lab-strip" id="home-labs" aria-labelledby="demo-title" tabindex="-1">
+  return `<section class="lab-strip" id="home-labs" aria-labelledby="demo-title" tabindex="-1">
     <div class="lab-heading">
-      <h2 id="demo-title">직접 써 보는 실험</h2>
-      <a href="#labs">분야별 보기 ${icon('right')}</a>
+      <h2 id="demo-title">기술 실험</h2>
+      <a href="#labs">8개 실험을 그림으로 보기 ${icon('right')}</a>
     </div>
-    ${cards()}
+    <ol class="experiment-index">${demos.map(({slug, name, title}, i) => `
+      <li><a data-demo="${slug}" href="labs/${slug}/index.html">
+        <small>${String(i + 1).padStart(2, '0')}</small><b>${name}</b><span>${title}</span>${icon('up')}
+      </a></li>`).join('')}</ol>
     ${related}
   </section>`;
 }

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구경주역 77세대 주거동 배치 비교 · 건축 기술 연구</title>
+<link rel="stylesheet" href="../research/base.css"><link rel="stylesheet" href="assets/style.css">
+<script defer src="../research/nav.js" data-study="03"></script>
+<script defer src="data.js"></script><script defer src="assets/plate.js"></script><script defer src="assets/app.js"></script>
+</head>
+<body>
+<main id="site-study">
+<div class="intro">
+  <div><h1>구경주역 주거동 배치 비교</h1>
+    <p>GJ2065 <span>6동 77세대</span><span>연면적 7,292.93 m²</span><span>대지 6,445.39 m²</span></p>
+  </div>
+  <div class="downloads"><a href="#conditions">평면과 가중치</a><a href="#method">산출 방법</a><button id="csv" aria-label="순위와 지표 CSV 저장">CSV</button><button id="json" aria-label="검토 데이터 JSON 저장">JSON</button><button id="print">인쇄</button></div>
+</div>
+<section id="plate" aria-label="구경주역 배치 비교 도판">
+  <div class="fighead">
+    <h2><span>그림 3.1</span> 동지 일조 축측도</h2>
+    <div id="figurePlans" class="tabs" role="group" aria-label="도판 배치안"></div>
+    <div class="figinfo"><strong id="planLabel"></strong><button class="save" id="downloadAxon" aria-label="선택안의 축측도 SVG 저장">SVG ↓</button></div>
+  </div>
+  <figure>
+    <div id="axon"></div>
+    <figcaption class="figcaption"><span><a href="#originals">원본 도판 ↓</a> 입면 한 칸은 한 세대의 창, 지붕 숫자는 동 번호, 점선은 통로 경계다.</span><span>동지 태양시 08–16시 · 30분 간격</span></figcaption>
+  </figure>
+  <div class="fighead parallelhead">
+    <h2><span>그림 3.2</span> 배치안별 지표 비교</h2>
+    <div class="figinfo"><span class="linekey" id="curveKey"></span><span class="linekey other">다른 두 안</span><button id="graphZoom" aria-pressed="false" aria-controls="parallel">확대</button><button class="save" id="downloadGraph" aria-label="선택안의 병렬좌표 그래프 SVG 저장">SVG ↓</button></div>
+  </div>
+  <figure>
+    <div id="parallel"></div>
+    <figcaption class="figcaption"><span>축마다 눈금이 다르며 위로 갈수록 수치가 크다.</span><span id="balance"></span></figcaption>
+  </figure>
+  <div class="reading" aria-live="polite"><b id="readingTitle"></b><p id="finding"></p></div>
+  <p class="printscope">구경주역 45안, 4개 획지. 각 입면의 동지 일조는 한 세대당 창 한 지점에서 계산했다. 하지 통로 그늘은 532개 지점의 16회 차폐율이다. 출구와 접근 경로는 가정했으며 기상 자료와 외부 건물은 제외했다. 법정 일조나 실측 성능을 판정하는 자료로 사용할 수 없다.</p>
+</section>
+<section id="conditions">
+<div class="sectiontop"><h2><span>그림 3.3</span> 시간대별 평면과 평가 가중치</h2><a href="#plate">선택안 도판으로 ↑</a></div>
+<div class="layout">
+<section class="drawing" aria-label="시간대별 배치 평면">
+<div class="toolbar"><div id="plans" class="tabs" role="group" aria-label="평면 배치안"></div>
+<label id="overlay"><input type="checkbox" id="ghost">원안 겹치기</label></div>
+<div class="mapTools"><span id="mapMetric"></span><button id="mapZoom" aria-pressed="false" aria-controls="map">평면 확대</button></div>
+<div class="mapbg" id="mapPan" aria-label="배치도"><div id="map"></div></div>
+<div id="mapRead" role="group" aria-label="동별 수치 및 선택"></div>
+<div class="timebar"><div id="timeinfo"></div><input type="range" min="0" max="15" step="1" value="5" id="clock" aria-label="태양시 16개 구간"><output id="instant"></output></div>
+<div class="footerbar"><div id="layers" class="tabs" role="group" aria-label="평면 분석 종류"></div><div id="legend"></div></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<aside>
+<div class="eyebrow"><span>가중 합계 1위</span><span>3개 안 비교</span></div>
+<div class="winner" aria-live="polite"></div>
+<div id="presets" class="tabs" role="group" aria-label="가중치 조합"></div>
+<div id="weights"></div>
+<div class="between"><small id="notice"></small><button class="textbtn" id="reset">초기화</button></div>
+<div id="delta"></div><div id="scores"></div>
+<small>일조·그늘은 클수록, 보행거리는 짧을수록 유리하다. 세 안의 최저와 최고 성능을 0점과 100점으로 환산해 가중 평균했다.</small>
+</aside></div></section>
+<section id="compare">
+<div class="sectiontop"><h2><span>표 3.1</span> 배치안별 측정값</h2><span>세 안의 동일 시각 평면 · 누적값은 대표일별 8시간 기준</span></div>
+<div id="cards"></div>
+<p class="caption">파란 밑줄은 각 지표의 최선값이다. 동지 평균은 세대별 누적 일조의 평균, 하지 그늘은 통로 표본 532곳을 16회 관찰한 차폐율이다. 직선거리와 보행거리는 동별 세대수로 가중 평균했다.</p>
+</section>
+<section class="inspect">
+<div class="sectiontop"><h2><span>표 3.2</span> <b id="inspection"></b></h2><a id="unitlink" download>창별 CSV ↓</a></div>
+<div class="inspectionGrid"><div><div class="scroller"><table><thead><tr><th>동</th><th>세대</th><th>평균 일조</th><th>2 h 미만</th><th>직선</th><th>보행</th></tr></thead><tbody id="body"></tbody></table></div></div>
+<div id="windows"></div></div></section>
+<section id="method">
+<div class="sectiontop"><h2>계산 조건과 검증 범위</h2><a href="result.json" download="GJ2065_results.json">계산 기록 JSON ↓</a></div>
+<div id="facts"></div>
+<details open><summary>공통 설계 조건과 C안의 생성 과정</summary><p>구경주역 45안의 4개 획지, 3개 건축 제외 구역과 2m 배치 격자를 유지했다. 1~6동은 각각 4·5·5·5·3·5층이다. 층고 3.6m, 최소 동간격 8m, 외곽 이격 2m를 공통으로 적용했다. 4동은 두 매스로 구성된다. 경계와 도로선은 기존 설계 모델의 좌표다. 현황 측량 검증은 이 범위에 포함하지 않았다.</p><p>A는 원래 순위 3위인 GJ2065, B는 같은 ID에서 11B로 일조를 조정한 배치다. 두 안의 창별 좌표와 일조 시간을 대조했다. C는 A에서 원래 획지와 유효 슬롯만 사용해 한 번에 한 동을 옮겼다. A보다 평균 일조가 낮거나 2시간 미만 세대가 늘어나는 후보를 제외하고 평균 보행거리가 가장 짧은 위치를 선택했다. 한 동씩 더 옮겨도 개선되지 않아 멈췄다. 전체 가능한 조합의 최적해는 보장하지 않는다.</p><p id="searchStats"></p><p><a href="exports/C_search.csv" download>C안 채택 전 후보표 ↓</a>　·　<a href="exports/C_steps.json">이동 순서 ↗</a></p></details>
+<details><summary>직사 일조 시간과 통로 그늘 비율</summary><p>원본의 북위 35.85°, 진남 +X, 동쪽 +Y를 사용했다. 동지·하지 대표일의 태양 적위는 −23.44°와 +23.44°다. 태양시 08시~16시, 매 30분 구간의 가운데 시각 16개에서 동별 입체를 향해 광선을 쏘았다. 기후 파일은 사용하지 않았다.</p><p>겨울에는 각 세대 +X 입면 중심, 층 바닥 위 1.5m에서 직사광이 도달한 시간을 누적했다. 여름에는 건물로 채울 수 없는 세 통로를 대지로 잘라내고 1m 격자 중심 532곳의 지면에 생긴 그림자를 16회 집계했다. 지도 그림자는 같은 방향으로 투영한 지붕·벽의 영역이며, 점선 통로 내부의 표본만 수치에 포함한다.</p><p>구름·인접 건물·수목·지형과 창 크기를 생략했다. 단순화한 직육면체를 사용한 설계 비교다. 법정 일조·연속 일조·실내 채광·열쾌적성 판단에는 별도 검토가 필요하다.</p></details>
+<details><summary>보행거리와 직선거리</summary><p>동별 첫 매스의 +X 외벽 중앙에서 0.60m 떨어진 지점을 출발점으로, 중앙 통로의 서쪽 끝 (53.096208, 0)m를 목적지로 가정했다. 건물 윤곽을 축별로 0.60m 확장한 뒤 대지 안쪽에서 장애물을 통과하지 않는 꼭짓점 가시성 그래프를 구성해 다익스트라 최단경로를 구했다. 동별 결과는 세대수로 가중 평균했다.</p><p>회색 점선은 두 지점의 직선거리다. 가정한 경로는 건물 이외의 지면을 통행할 수 있다고 보며 실내 이동, 차량, 통행권, 경사와 단차는 포함하지 않는다. 실제 출입문·조경·보도 정보가 확보되면 다시 계산해야 한다.</p></details>
+<details><summary>원본 7개 대지의 재현 결과</summary><p id="reserve"></p>
+<p>별도의 379세대 중정형은 구경주역 C안 탐색에서 제외했다. 외부 차폐가 없는 대지 5곳은 기존 1·5·12·1위 평균 일조와 미달 세대수를 대조했다. 별도 차폐가 있는 두 대지는 공급량·체적 비교까지만 수행했다. 기존 Grasshopper 실행 결과를 독립적으로 다시 계산한 기록이며 원본 정의를 실행하거나 수정하지 않았다.</p>
+<p><a href="result.json">전체 계산 결과</a>　·　<a href="methods.txt">계산 자료 읽는 법</a>　·　<a href="exports/C_layout.csv" download>C안 배치 좌표 ↓</a>　·　<a download href="exports/비교표.csv">기본 수치 CSV ↓</a></p></details>
+</section>
+<section class="archive" id="originals">
+<div class="sectiontop"><h2><span>참고 3.1</span> Site Ranker 원본 출력</h2><a href="../archive/index.html">원본 7유형 열람실 ↗</a></div>
+<div class="compare-source">
+  <figure><a href="assets/Rank_03_GJ2065.svg"><img width="1320" height="780" src="assets/Rank_03_GJ2065.svg" alt="기존 포트폴리오에 사용한 구경주역 3위 GJ2065 배치 원본"></a>
+  <figcaption><b>구경주역 포트폴리오 원본</b>　기존 3위 GJ2065. 붉은 면은 입면 구분이며 그림자는 입체 표현용이다.</figcaption></figure>
+  <figure><div id="originalAxon"></div>
+  <figcaption><b>동일 배치의 일조 표기</b>　A안의 6동과 77개 창을 다시 투영했다. 위의 세 안 비교 순위는 기존 순위와 산정 조건이 다르다.</figcaption></figure>
+</div>
+<details><summary>중정형 5위안 · ID 0120 · 349세대</summary>
+<p>이전 Grasshopper 실험에서 저장한 중정형 원본 두 장이다. 1,024개 중 46개가 통과했고 그중 5위인 배치를 보여준다. 이 그림의 일조 충족률과 순위는 위 구경주역 77세대 세 안의 평가에서 제외했다.</p>
+<figure class="archivePair"><a href="assets/courtyard-5-view.png"><img src="assets/courtyard-5-view.png" width="1080" height="640" alt="중정형 349세대 5위안의 원본 축측도"></a>
+<a href="assets/courtyard-5-chart.png"><img src="assets/courtyard-5-chart.png" width="1080" height="420" alt="중정형 원본 비교도. 통과 46개 중 상위 15개, 선택안은 ID 0120"></a></figure>
+</details>
+</section>
+</main><footer><span>구경주역 · GJ2065 · 설계 비교용</span><a href="#site-study">맨 위로 ↑</a></footer>
+</body></html>

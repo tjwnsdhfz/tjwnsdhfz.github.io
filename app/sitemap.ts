@@ -13,5 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...["", "01_SHIFT04/", "02_DatumGuard/", "03_SiteRanker/", "04_ContextBIM/", "archive/", "experience/"].map((part) => ({
+      url: siteOrigin + basePath + "/research/" + part,
+      changeFrequency: "monthly" as const,
+      priority: part ? 0.7 : 0.9,
+    })),
   ];
 }

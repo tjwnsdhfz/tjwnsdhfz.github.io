@@ -1,0 +1,312 @@
+{
+  "status": "HOLD",
+  "findings": [
+    {
+      "code": "ORIGIN",
+      "note": "벽 범위의 좌하단이 (80000, -50000)입니다.",
+      "handle": "",
+      "action": "착수 기준점과 공유 좌표계를 확인한다. 측량 좌표인 경우에는 납품 기준을 먼저 합의한다."
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          80000.0,
+          -50000.0
+        ],
+        [
+          92000.0,
+          -50000.0
+        ]
+      ],
+      "handle": "33",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          92000.0,
+          -50000.0
+        ],
+        [
+          92000.0,
+          -42000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          80000.0,
+          -42000.0
+        ],
+        [
+          80000.0,
+          -50000.0
+        ]
+      ],
+      "handle": "35",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          84000.0,
+          -50000.0
+        ],
+        [
+          84000.0,
+          -42000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          84000.0,
+          -46000.0
+        ],
+        [
+          92000.0,
+          -46000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          92000.0,
+          -42000.0
+        ],
+        [
+          80000.0,
+          -42000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          83800.0,
+          -46200.0
+        ],
+        [
+          84200.0,
+          -46200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          84200.0,
+          -46200.0
+        ],
+        [
+          84200.0,
+          -45800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          84200.0,
+          -45800.0
+        ],
+        [
+          83800.0,
+          -45800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          83800.0,
+          -45800.0
+        ],
+        [
+          83800.0,
+          -46200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          88200.0,
+          -46200.0
+        ],
+        [
+          88600.0,
+          -46200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          88600.0,
+          -46200.0
+        ],
+        [
+          88600.0,
+          -45800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          88600.0,
+          -45800.0
+        ],
+        [
+          88200.0,
+          -45800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          88200.0,
+          -45800.0
+        ],
+        [
+          88200.0,
+          -46200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    80000.0,
+    -50000.0
+  ],
+  "upper": [
+    92000.0,
+    -42000.0
+  ],
+  "blocks": [
+    {
+      "handle": "40",
+      "xy": [
+        84000.0,
+        -46000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "42",
+      "xy": [
+        88400.0,
+        -46000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  ],
+  "refs": [],
+  "ends": [],
+  "gap": null,
+  "door": false,
+  "rawArea": 96.0,
+  "area": 96.0,
+  "printWalls": true,
+  "file": "03b.dxf",
+  "sha256": "76e72b379dad2d8280f01d5f6a0e9543904d7ee9ff77ce0f6fd1ef5fbce8a27c",
+  "timesMs": [
+    8.43,
+    7.406,
+    8.891,
+    7.847,
+    6.035
+  ],
+  "reopen": {
+    "before": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "ce84881c9839da3618e488a8e5d31d31d9f8b497c10db19bb38694dddd297e09",
+      "objects": "13dba4877a8344759afefb5464e82757079f9c8acd061d2eed282cdfca101b87",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "after": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "ce84881c9839da3618e488a8e5d31d31d9f8b497c10db19bb38694dddd297e09",
+      "objects": "13dba4877a8344759afefb5464e82757079f9c8acd061d2eed282cdfca101b87",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": true,
+    "southLengthMm": 240.0,
+    "verified": true,
+    "sha256": "d2c87ad6b0793de09ea3505a9d3abf22feea4eebda7f0b906a7e0fc06a1bef4c"
+  },
+  "totalMs": 82.087
+}

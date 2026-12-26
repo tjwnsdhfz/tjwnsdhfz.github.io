@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>설계 변경 및 검증 기록 · 건축 기술 연구</title>
+<link rel="stylesheet" href="../research/base.css"><link rel="stylesheet" href="records.css">
+<script defer src="../research/nav.js" data-study="05"></script>
+<script defer src="../research/series.js"></script><script defer src="../research/plots.js"></script>
+<script defer src="records.js"></script>
+<link rel="icon" href="../../favicon.ico"></head><body>
+<main>
+<header class="heading"><div><h1>설계 변경 및 검증 기록</h1><p>영암 내업1공장, 가상 공장 B2, CAD 도면의 판단 근거</p></div><a href="경험카드.pdf" target="_blank">경험 기록 3장 PDF ↗</a></header>
+<div class="tabs" role="group" aria-label="경험 선택"><button>01　영암 조립</button><button>02　B2 변경 복구</button><button>03　DatumGuard</button></div>
+<div id="cards">
+<article class="record show">
+<div class="ref"><b>건축 기술 연구　 /　 경험 기록</b><span>01　 /　 SHIFT 04</span></div>
+<h2>작업대 받이의 형상과 인계 순서</h2>
+<p class="lead">지름 118 mm인 부싱을 폭 117 mm인 받이 중앙에 놓으면 양쪽이 각각 0.5 mm씩 겹친다.</p>
+<figure class="film"><div class="pair"><img src="../01_SHIFT04/media/Film20/0196.jpg" alt="원본 F196 발판 전개"><img src="../01_SHIFT04/media/Film20/0279.jpg" alt="원본 F279 핀 잠금 자세"></div>
+<figcaption>그림 1　영암 내업1공장 C1. 발판 전개(F196)와 핀 회전 완료(F279) 시점의 Film20 원본.</figcaption></figure>
+<div class="plot" id="depth"></div>
+<div class="facts"><b>받이 폭 117 → 128 mm</b><span>기준 초과 123 → 0 / 162</span><span>인계 시 동시 닫힘 0 → 3프레임</span></div>
+<dl>
+<div><dt>관찰</dt><dd>축 중심이 맞아도 부싱이 받이에 겹쳤다. 잠금핀의 각도만으로는 이 간섭을 판별할 수 없다.</dd><dd><a href="../01_SHIFT04/영암_작업대_조립검토.pdf">단면도 ↗</a></dd></div>
+<div><dt>설계 변경</dt><dd>팔과 발판의 움직임은 유지했다. 받이 폭을 11 mm 넓혀 한쪽에 5 mm씩 여유를 두고, 캠의 걸림턱을 분리했다.</dd><dd><a href="../01_SHIFT04/qa/refit_changes.json">변경 치수 ↗</a></dd></div>
+<div><dt>검증</dt><dd>F127–288에서 발판·캠과 고정 지그의 겹침 깊이가 0.01 mm를 초과한 프레임을 집계했다. 기준 초과 표본은 123개에서 0개로 줄었다.</dd><dd><a href="../01_SHIFT04/qa/refit_162.csv">프레임 표 ↗</a></dd></div>
+<div><dt>확인 범위</dt><dd>포크와 레일의 동시 닫힘을 왕로와 복귀에서 각각 3프레임 확인했다. 실제 파지력과 구조 안전은 검증하지 않았다.</dd><dd><a href="../01_SHIFT04/result.json">인계 기록 ↗</a></dd></div>
+</dl>
+<p class="role"><b>기여 구분</b>　본인이 선택한 영암 설계의 개선 목표를 바탕으로 AI가 Blender 형상과 동작을 수정하고 좌표를 검사했다. 실물 제작·시험은 포함하지 않았다.</p>
+<div class="prevnext"><a href="../01_SHIFT04/index.html">조립 동작 검토 ↗</a><button data-go="1">B2 변경 복구 →</button></div>
+</article>
+<article class="record">
+<div class="ref"><b>건축 기술 연구　 /　 경험 기록</b><span>02　 /　 INDUSTRIAL B2</span></div>
+<h2>설비 변경과 복구에 따른 간섭 쌍의 변화</h2>
+<p class="lead">가상 공장 B2에서 변경 전·적용 후·복구 후에 같은 부재가 연결되고 같은 간섭 쌍이 돌아오는지 대조했다.</p>
+<div class="b2-pair"><figure><img src="B2_Revit.png" alt="DatumGuard B2 가상 공장의 보관 Revit 모델 이미지"><figcaption>그림 2a　가상 공장 B2 · 기존 Revit 검토 화면.</figcaption></figure><figure><div id="b2"></div><figcaption>그림 2b　단일 변경과 복합 변경의 간섭 쌍 수.</figcaption></figure></div>
+<div class="facts"><b>단일 변경 2 → 0 → 2</b><span>복합 변경 4 → 0 → 4</span><span>연결 끝점 14개 유지</span></div>
+<dl>
+<div><dt>검토 대상</dt><dd>가상 공장 설비의 간섭 4쌍을 함께 해소하면서 연결된 끝점 14개를 유지하는 복합 변경안을 검토했다.</dd><dd><a href="B2_evidence.json">변경 전 ↗</a></dd></div>
+<div><dt>대조 방법</dt><dd>단일 변경과 복합 변경을 나눴다. 단계별 간섭 개수와 부재 ID를 비교하고, 변경을 되돌린 뒤에도 같은 ID가 검출되는지 확인했다.</dd><dd><a href="B2_evidence.json">단계별 기록 ↗</a></dd></div>
+<div><dt>검증</dt><dd>복합 변경 후 간섭 4쌍이 모두 해소됐다. 복구하면 D-01·Z-IN, H-01·M-03, P-01·W-01, R-01·Z-TR의 네 쌍이 다시 검출됐다.</dd><dd><a href="B2_evidence.json">복구 대조 ↗</a></dd></div>
+<div><dt>확인 범위</dt><dd>P-02 벽체 관통은 수동 검토 대상으로 남았다. 당시 사용한 생산량과 비용은 예시 가정이다.</dd><dd><a href="B2_evidence.json">검토 한계 ↗</a></dd></div>
+</dl>
+<p class="role"><b>기여 구분</b>　AI가 기존 Revit 실험의 보관 기록을 다시 집계했다. 이번 작업에서는 Revit 모델을 변경하지 않았다. 원 프로젝트의 개인·팀 기여는 별도 확인이 필요하다.</p>
+<div class="prevnext"><a href="B2_evidence.json">기존 검증 기록 ↗</a><button data-go="2">CAD 도면 검증 →</button></div>
+</article>
+<article class="record">
+<div class="ref"><b>건축 기술 연구　 /　 경험 기록</b><span>03　 /　 DATUMGUARD</span></div>
+<h2>출입문과 누락선의 구분</h2>
+<p class="lead">폭이 같은 900 mm 개구부에 문짝과 회전호가 있는 경우와 없는 경우를 비교했다.</p>
+<figure class="cad"><img src="../02_DatumGuard/assets/door-pair.svg" alt="정상과 결함 출입구 비교 도면" class="full"><div class="narrow"><img src="../02_DatumGuard/assets/door-normal.svg" alt="정상 01a"><img src="../02_DatumGuard/assets/door-hold.svg" alt="결함 01b"></div>
+<figcaption>그림 3a　합성 도면 01a와 01b의 북측 개구부를 동일한 축척으로 대조했다.</figcaption></figure>
+<figure class="times"><div><picture><source media="screen and (max-width:720px)" srcset="../02_DatumGuard/assets/time-mobile.svg"><img src="../02_DatumGuard/assets/time-plot.svg" alt="12개 도면의 검사 시간 분포와 중앙값"></picture></div><figcaption>그림 3b　도면당 5회, 총 60회의 읽기·판정 시간. 전체 중앙값은 8.191 ms다.</figcaption></figure>
+<div class="facts"><b>정상·결함 6쌍</b><span>결함 검출 6 / 6</span><span>재개방 일치 12 / 12</span></div>
+<dl>
+<div><dt>관찰</dt><dd>선이 끊긴 곳을 모두 닫으면 정상 출입구도 막힌다. 간격이 같은 두 도면에서 문짝과 회전호의 위치를 함께 확인했다.</dd><dd><a href="../02_DatumGuard/report/01a/proof.pdf">출력 도면 ↗</a></dd></div>
+<div><dt>시험 설계</dt><dd>개구부·단위·좌표·블록·외부 참조·출력의 정상 조건과 결함 조건을 미리 정하고 각 조건에 합성 DXF 한 쌍을 배정했다.</dd><dd><a href="../02_DatumGuard/answers.csv">정답표 ↗</a></dd></div>
+<div><dt>검증</dt><dd>오탐과 미탐은 각 0건이었다. 다시 연 파일의 좌표와 단위를 대조하고 PDF에서 벽 표시 여부를 검사했다.</dd><dd><a href="../02_DatumGuard/report/summary.csv">결과표 ↗</a></dd></div>
+<div><dt>확인 범위</dt><dd>지정 형식의 시험용 도면 12개로 검증했다. 다른 설계사의 도면과 실제 플로터 출력은 시험 범위에 포함하지 않았다.</dd><dd><a href="../02_DatumGuard/result.json">시험 조건 ↗</a></dd></div>
+</dl>
+<p class="role"><b>기여 구분</b>　기존 DatumGuard를 개선 대상으로 정한 뒤 AI가 별도의 합성 표본과 검증 코드를 작성하고 실행했다. 운영 서버 성능과 개인의 단독 구현 실적을 추론할 수 없다.</p>
+<div class="prevnext"><a href="../02_DatumGuard/index.html">도면 검증 열기 ↗</a><button data-go="0">영암 조립 →</button></div>
+</article>
+</div>
+</main></body></html>

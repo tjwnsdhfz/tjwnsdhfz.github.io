@@ -1,0 +1,336 @@
+{
+  "status": "HOLD",
+  "findings": [
+    {
+      "code": "GAP",
+      "note": "열린 끝점 2개에 대응하는 출입문 근거가 없습니다.",
+      "handle": "",
+      "action": "끝점 사이의 설계 의도를 확인한다. 개구부라면 문짝과 회전호를 함께 표시하고 누락선이면 원본 사본에서만 보완한다."
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ]
+      ],
+      "handle": "33",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          8000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          8000.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "handle": "35",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          8000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          4000.0
+        ],
+        [
+          12000.0,
+          4000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          8000.0
+        ],
+        [
+          2400.0,
+          8000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          1500.0,
+          8000.0
+        ],
+        [
+          0.0,
+          8000.0
+        ]
+      ],
+      "handle": "39",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          3800.0
+        ]
+      ],
+      "handle": "41",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          4200.0
+        ]
+      ],
+      "handle": "41",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          4200.0
+        ]
+      ],
+      "handle": "41",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          3800.0
+        ]
+      ],
+      "handle": "41",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          3800.0
+        ]
+      ],
+      "handle": "43",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          4200.0
+        ]
+      ],
+      "handle": "43",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          4200.0
+        ]
+      ],
+      "handle": "43",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          3800.0
+        ]
+      ],
+      "handle": "43",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "upper": [
+    12000.0,
+    8000.0
+  ],
+  "blocks": [
+    {
+      "handle": "41",
+      "xy": [
+        4000.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "43",
+      "xy": [
+        8400.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  ],
+  "refs": [],
+  "ends": [
+    [
+      1500.0,
+      8000.0
+    ],
+    [
+      2400.0,
+      8000.0
+    ]
+  ],
+  "gap": 900.0,
+  "door": false,
+  "rawArea": 64.0,
+  "area": 64.0,
+  "printWalls": true,
+  "file": "01b.dxf",
+  "sha256": "2df4af12b6f1ca8a294e31d2901624e0c90a6bff0f0216c947d8d3b3318a5f93",
+  "timesMs": [
+    7.987,
+    8.698,
+    9.181,
+    8.421,
+    9.541
+  ],
+  "reopen": {
+    "before": {
+      "count": 9,
+      "allCount": 13,
+      "units": 4,
+      "coordinates": "0b032395c8df536decd69469c63d97216e6bd32ac02a25fa4958c7fe10ff1e82",
+      "objects": "d5d2ebebc2133d9a6c52b3a57597ad88161f3b54928ebc9ccba91e931188d84d",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "after": {
+      "count": 9,
+      "allCount": 13,
+      "units": 4,
+      "coordinates": "0b032395c8df536decd69469c63d97216e6bd32ac02a25fa4958c7fe10ff1e82",
+      "objects": "d5d2ebebc2133d9a6c52b3a57597ad88161f3b54928ebc9ccba91e931188d84d",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": true,
+    "southLengthMm": 240.0,
+    "verified": true,
+    "sha256": "995e9859c15dee551e3350036b165fd8097f6c54fc48b8a9c60dfc6829977c44"
+  },
+  "totalMs": 92.521
+}

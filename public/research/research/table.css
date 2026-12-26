@@ -1,0 +1,9 @@
+h3{font-size:10.7pt;color:#0556c7;letter-spacing:-.016em;line-height:1.4;font-weight:670}
+.review-sheet .lead{font-size:9.7pt;margin-bottom:0}
+.review-sheet section>h2{margin:3.5mm 0 1.3mm;padding:2.5mm 0 1.3mm}
+.table-main{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:center;gap:5mm}
+.table-main img,#gj svg{display:block;width:100%;height:auto!important}
+.table-main p{font-size:9.35pt;line-height:1.52;margin-top:1.25mm}
+.tab th,.tab td{white-space:nowrap;padding:1.7mm .9mm}
+.review-sheet .small-note{margin-top:2mm;font-size:8.7pt}
+@media screen and (max-width:620px){.table-main{display:block}.table-main img,#gj svg{max-height:53vw;object-fit:contain;margin-bottom:12px}.table-main p,.review-sheet .small-note{font-size:13px}.tablewrap{overflow-x:auto}.tablewrap .tab{min-width:300px}.review-sheet small{display:block;float:none;margin-top:5px}.review-sheet h2{margin-top:24px}.bottom{gap:22px}}

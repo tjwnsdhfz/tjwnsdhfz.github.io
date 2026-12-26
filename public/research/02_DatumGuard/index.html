@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>DXF 도면의 납품 조건 검토 · DatumGuard</title>
+<link rel="stylesheet" href="../research/base.css">
+<script defer src="../research/nav.js" data-study="02"></script>
+<link rel="stylesheet" href="assets/study.css">
+</head>
+<body id="top">
+<main id="dg">
+  <header class="intro">
+    <div>
+      <h1>DXF 도면의 납품 조건 검토</h1>
+      <p>같은 평면에서 한 조건씩 바꾼 합성 도면 6쌍을 비교했다. 기준 평면은 12,000 × 8,000 mm, 파일 형식은 DXF R2013이다.</p>
+    </div>
+    <div class="links screen"><a href="#records">검사 기록</a><a href="#local-test">내 도면 검사</a><a href="cases.zip" download>도면 12개 · 참조 1개 ZIP</a><button id="paper">인쇄</button></div>
+  </header>
+  <nav id="topics" aria-label="비교 조건"></nav>
+  <section class="lab" id="lab">
+    <div class="section-head">
+      <h2><span class="fig-no">그림 2.1</span><span id="prompt" aria-live="polite"></span></h2>
+      <div class="toolbar screen">
+        <div class="group" id="modes" role="group" aria-label="표시할 도면"><button>나란히</button><button>정상만</button><button>결함만</button></div>
+        <div class="group" id="layers" role="group" aria-label="도면 레이어"><button>모델 선</button><button>출력 레이어</button></div>
+        <label><input id="guide" type="checkbox" checked>검토 표시</label>
+      </div>
+    </div>
+    <figure>
+      <div id="cards" class="compare"></div>
+      <figcaption class="notation"><span id="geometry-note"></span><button class="text-link screen" id="save-plan">도면 SVG 저장</button></figcaption>
+    </figure>
+  </section>
+  <section id="measurements">
+    <div class="section-head">
+      <h2><span class="fig-no">그림 2.2</span>파일별 읽기 및 판정 시간</h2>
+      <div class="links screen"><button class="text-link" id="save-times">측정값 CSV</button><button class="text-link" id="save-plot">그래프 SVG 저장</button></div>
+    </div>
+    <figure>
+      <div id="chart"></div>
+      <figcaption><span id="speed"></span> <span id="selected" aria-live="polite"></span></figcaption>
+    </figure>
+  </section>
+  <section class="interpretation" id="method">
+    <div class="section-head"><h2><span class="fig-no" id="code"></span>판정 근거와 수정 기준</h2><div class="measurement" id="metrics"></div></div>
+    <div class="rule" id="rule"></div>
+    <div class="section-head"><h2><span class="fig-no">표 2.1</span>판정 방식별 분류 결과</h2><span class="units">정상 6건 · 결함 6건</span></div>
+    <div class="table-scroll" role="region" aria-label="두 판정 방식의 결과 대조" tabindex="0">
+      <table class="counts">
+        <thead><tr><th>판정 방식</th><th>정상 통과</th><th>오탐</th><th>결함 검출</th><th>미탐</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+    </div>
+    <div class="method-grid">
+      <div>
+        <h3>벽의 폐합 여부만 검사한 경우</h3>
+        <p id="control"></p>
+      </div>
+      <div>
+        <h3>기존 엔진과의 비교</h3>
+        <p id="old"></p>
+      </div>
+    </div>
+  </section>
+  <section id="records">
+    <div class="section-head">
+      <h2><span class="fig-no">표 2.2</span>도면별 검사 기록</h2>
+      <div class="links screen"><a href="answers.csv" download>독립 정답표</a><a href="report/summary.csv" download>집계표 CSV</a><a href="result.json">전체 기록 JSON</a></div>
+    </div>
+    <p class="scroll-hint screen">표를 좌우로 밀면 출력 길이와 원자료가 보인다.</p>
+    <div class="table-scroll" role="region" aria-label="DXF 파일 12개의 결과표"  tabindex="0">
+      <table>
+        <thead><tr><th>도면</th><th>정답</th><th>판정 코드</th><th>객체 수 전후</th><th>좌표·단위</th><th>남측 벽 출력</th><th>중앙값</th><th class="screen">원자료</th></tr></thead>
+        <tbody id="listing"></tbody>
+      </table>
+    </div>
+    <p class="note">결함 6건은 모두 보류되었다. 06b는 출력에서 남측 벽이 사라져 길이가 0 mm로 측정됐다. 나머지 11개는 A3 출력의 기준 길이 240 mm와 일치했다.</p>
+  </section>
+  <section class="boundary">
+    <div class="section-head">
+      <h2><span class="fig-no">그림 2.3</span>북서 모서리 틈과 산정 면적</h2>
+      <div class="links screen"><a target="_blank" rel="noopener" href="assets/original-study.svg">원본 도판</a><a href="src/lab-original.js" download>기존 계산 코드</a></div>
+    </div>
+    <div class="example">
+      <figure>
+        <a target="_blank" rel="noopener" href="assets/original-study.svg"><img src="assets/original-study.svg" alt="DatumGuard 포트폴리오 원본 도판. 북서 모서리에 300 mm 틈이 있는 도면과 0 mm 기준안." width="880" height="678"></a>
+        <figcaption>DatumGuard 포트폴리오 원본 도판. 300 mm 틈이 남으면 열려 있는 방을 포함한 총면적은 확정할 수 없다.</figcaption>
+      </figure>
+      <div class="gap-study">
+        <h3>허용 간격 1 mm의 전후 비교</h3>
+        <p>기존 R12 실험에서 북서 모서리의 틈을 바꿔 닫힌 방의 면적만 다시 집계한다. 그림 2.1의 첫 번째 조건인 북벽 900 mm 출입구와는 위치와 조건이 다르다.</p>
+        <div class="gaplist screen" id="gaps" role="group" aria-label="북서 모서리 틈 크기"></div>
+        <div class="observation" aria-live="polite"><span id="gap-size"></span><strong id="area"></strong></div>
+        <p id="reason"></p>
+        <p class="threshold-note">1.0000 mm에서는 세 방 96 m²를 집계하고, 1.0001 mm에서는 두 방 64 m²를 집계한다. 1 mm는 이 실험에 입력한 허용값이다.</p>
+      </div>
+    </div>
+  </section>
+  <section id="local-test" class="screen">
+    <div class="section-head"><h2>내 도면 검사</h2><a href="guide.txt">지원 범위와 실행 방법</a></div>
+    <div class="method-grid">
+      <div>
+        <h3>간이 검사</h3>
+        <p>기준 평면의 ASCII DXF를 이 브라우저에서만 읽는다. 선택한 파일은 서버로 전송하지 않는다. 여러 파일을 고르면 첫 도면에 연결된 외부 참조 이름을 나머지 파일명과 비교한다. <code>check.json</code>은 저장된 검사 기록을 표시한다.</p>
+        <label class="drop"><span>DXF 또는 검사 기록 선택</span><input id="file" type="file" accept=".dxf,.json" multiple></label>
+        <div id="local" aria-live="polite"></div>
+      </div>
+      <div>
+        <h3>저장 전후 도면과 A3 출력 비교</h3>
+        <p>그림 2.1에서 도면별 재저장본과 A3 출력을 비교할 수 있다. 05a는 <code>grid.dxf</code>를 함께 선택한다. 05b는 참조 파일을 일부러 뺀 사례다.</p>
+        <div class="links"><a href="cases/05a.dxf" download>05a DXF</a><a href="cases/refs/grid.dxf" download>정상 참조 도면</a><a href="report/05a/check.json" download="05a-check.json">05a 검사 기록</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="scope">
+    <h3>검증 범위</h3><p id="limits"></p>
+  </section>
+  <footer><span>DatumGuard　/　합성 DXF 비교 실험</span><div class="links screen"><a href="#records">검사 기록</a><a href="../index.html">전체 연구</a><a href="#top">맨 위로</a></div></footer>
+</main>
+<script src="data.js"></script>
+<script src="src/lab-original.js"></script>
+<script src="assets/plates.js"></script>
+<script src="assets/view.js"></script>
+<script src="assets/local.js"></script>
+</body>
+</html>

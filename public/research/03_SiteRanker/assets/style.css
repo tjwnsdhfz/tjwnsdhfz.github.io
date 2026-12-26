@@ -1,0 +1,361 @@
+/* Typography and image-first page alignment follow the shared research index. */
+main,footer{width:var(--paper);margin:0 auto}
+main{--hot:#a5401d;--pale:#eff5ff;--quiet:#e6edf4;--mid:#617486}
+main *{min-width:0}
+main h1,main h2,main h3,main p,main figure{margin:0}
+main button,main a,footer a,main summary,main input{cursor:pointer}
+main button,main a,footer a{font:inherit;color:inherit;text-decoration:none}
+main button{padding:5px 10px;background:white;border:1px solid var(--rule);border-radius:0;font-size:13.5px;font-weight:550;line-height:1.5;white-space:nowrap}
+main button:hover,main a:hover,footer a:hover{color:var(--blue)}
+main button:hover{border-color:#84aee6;background:#f5f9ff}
+main button[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:650}
+main a,footer a{color:var(--blue);font-weight:550}
+main a:hover,footer a:hover{text-decoration:underline;text-underline-offset:.22em}
+main svg{display:block;width:100%;height:auto}
+main h1{font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.32}
+main h2{font-size:18px;font-weight:700;line-height:1.4;letter-spacing:-.025em;display:flex;gap:14px;align-items:center}
+main h2>span:first-child:not(.letter){font-size:14px;letter-spacing:-.015em;color:var(--blue);font-weight:650;white-space:nowrap}
+main h2>b{font-weight:700}
+main small{font-size:13px;color:var(--muted)}
+main .intro,main .fighead,main .figinfo,main .figcaption,main .sectiontop,main .between,main .toolbar,main .footerbar,main .timebar,main .eyebrow,main .metric,main .card-head,main .winbig,footer{display:flex;justify-content:space-between;align-items:center;gap:14px}
+main .intro{padding:26px 0 20px;align-items:flex-end}
+.intro p{margin-top:5px;color:var(--muted);font-size:14px;line-height:1.45}
+.intro p span{display:inline-block;margin-left:12px}
+.intro p span:before{content:"";display:inline-block;border-left:1px solid var(--rule);height:.85em;margin-right:12px;vertical-align:-.05em}
+.downloads,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:3px}
+.downloads{gap:7px;flex-shrink:0}
+.downloads a{font-size:13.5px;color:var(--muted);margin-right:14px}
+.tabs button{padding:5px 12px;border-color:transparent}
+.tabs button[aria-pressed=true]{border-color:transparent;background:var(--pale);color:#004ec5}
+main .fighead{border-top:1px solid var(--rule);border-bottom:1px solid var(--quiet);padding:9px 0}
+main #plate .fighead:first-child{border-top-color:#698195}
+main .fighead h2{border-left:4px solid var(--blue);padding-left:12px;line-height:1.14}
+main .figinfo{font-size:14px;gap:22px}
+.figinfo strong{font-weight:650;color:var(--blue)}
+#figurePlans{margin-left:18px;margin-right:auto;gap:4px}
+#figurePlans button{font-size:14px;padding:4px 13px}
+main .save,main .textbtn{border:0;background:transparent;color:var(--blue);padding:4px 0;font-size:13px;line-height:1.68}
+main .save:hover,main .textbtn:hover{text-decoration:underline;text-underline-offset:.25em}
+main .save{color:var(--muted)}
+main .linekey{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--blue);font-weight:550}
+.linekey:before{content:"";display:inline-block;background:var(--blue);width:25px;height:2px}
+main .linekey.other{color:var(--muted)}
+.linekey.other:before{background:#a2b5c7;height:1px}
+#axon,#parallel{margin:0 auto}
+#axon{max-width:1000px;padding:8px 0 3px}
+#parallel{max-width:1080px;padding:15px 0 4px}
+#axon svg,#parallel svg{margin:0 auto}
+#axon [data-building],#parallel [data-plan]{cursor:pointer}
+#axon [data-building]:hover [data-unit]{stroke:var(--blue);stroke-width:1.9}
+#parallel [data-plan]:not(:last-child):hover polyline{stroke:#345f91;stroke-width:2.3}
+#parallel [data-plan]:not(:last-child):hover circle{stroke:#345f91}
+main .figcaption{font-size:13px;color:var(--muted);line-height:1.55;padding:3px 0 11px;flex-wrap:wrap;gap:2px 12px}
+main .figcaption span:last-child{text-align:right}
+.reading{display:flex;align-items:baseline;gap:24px;padding:13px 17px;background:var(--sheet);border-top:1px solid var(--quiet);font-size:14px;line-height:1.6}
+.reading b{color:var(--blue);white-space:nowrap;font-weight:650}
+main .printscope{display:none}
+main .sectiontop{padding:40px 0 13px;border-bottom:1px solid #728699;font-size:13.5px}
+.sectiontop>span,.caption,.metric,details p{color:var(--muted)}
+section,aside,footer{scroll-margin-top:16px}
+main .layout{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(368px,1fr);border-bottom:1px solid var(--rule)}
+.drawing{display:flex;flex-direction:column;border-right:1px solid var(--rule);min-width:0}
+.toolbar,.footerbar,.timebar,#detail{padding:10px 17px 10px 0}
+.toolbar,.timebar,.footerbar{border-bottom:1px solid var(--rule)}
+main .footerbar{flex-wrap:wrap;gap:8px}
+.mapbg{display:grid;align-items:center;flex:1;min-height:220px;overflow:hidden}
+.mapbg svg{max-height:475px}
+#map g[role=button]{cursor:pointer}
+#map g[role=button]:hover rect,#map g[role=button]:focus rect{stroke:var(--blue);stroke-width:.48}
+#overlay{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+.timebar{border-top:1px solid var(--rule);font-size:13px;font-weight:550}
+.timebar input{min-width:68px;flex:1}
+.timebar[hidden]{display:none}
+#instant{text-align:right}
+#detail{font-size:14px;line-height:1.65}
+#detail b{color:var(--blue)}
+#legend{font-size:12px;color:var(--muted)}
+.key{display:inline-block;width:10px;height:10px;margin:0 4px 0 10px;vertical-align:0}
+.key:first-child{margin-left:0}
+main aside{padding:17px 0 17px 24px;display:flex;flex-direction:column;gap:12px}
+main .eyebrow{font-size:13px;font-weight:600;color:var(--muted)}
+.winner h2{font-size:23px;line-height:1.3;gap:9px}
+main .winner p{margin-top:6px;font-size:14px;line-height:1.6;color:var(--muted)}
+.letter{color:var(--blue)}
+#presets{gap:1px}
+#presets button{font-size:13px;padding:6px;flex-grow:1}
+#weights{display:grid;gap:10px;padding-top:4px}
+.weight-row{display:grid;grid-template-columns:66px 1fr 50px;align-items:center;gap:7px;font-size:14px}
+.weight-row input{width:100%;margin:0}
+.weight-row output{text-align:right;font-weight:600}
+#delta{border-top:1px solid var(--rule);padding:10px 0 3px}
+.deltaBody{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.deltaBody b{display:block;font-size:16px;font-weight:650;color:var(--blue);white-space:nowrap}
+.deltaBody div+div{border-left:1px solid var(--rule);padding-left:10px}
+#scores{margin-top:auto}
+main .score{display:grid;grid-template-columns:22px auto 54px;gap:7px;align-items:center;text-align:left;border:0;border-top:1px solid var(--rule);width:100%;padding:10px 0;font-size:14px}
+.score .rank{color:var(--muted)}
+.score:first-child .rank,.score:first-child .sum{color:var(--blue)}
+.score .sum{font-size:17px;font-weight:600;text-align:right}
+.score .rail{background:#e4ebf2;height:3px;margin-top:4px}
+.score .rail i{display:block;height:100%;background:#8ea6bb}
+.score:first-child .rail i{background:var(--blue)}
+#cards{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--rule)}
+.card{padding:14px 5% 16px;min-width:0}
+.card+.card{border-left:1px solid var(--rule)}
+.card.active .card-head button{color:var(--blue)}
+.card .card-head button{background:transparent;border:0;font-size:16px;font-weight:650;letter-spacing:-.02em;padding:3px 0}
+.card-head span{font-weight:600;color:var(--blue);font-size:14px}
+.card svg{max-height:172px;cursor:pointer;margin:12px auto}
+.metric{font-size:14px;line-height:1.9;border-top:1px solid var(--quiet);padding:3px 0}
+.metric b{font-size:15px;font-weight:550;color:var(--ink)}
+.metric b.best{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.card>a{display:inline-block;font-size:13px;margin-top:11px}
+main .caption{margin:10px 0;font-size:13px;line-height:1.65}
+.inspectionGrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:12px 0}
+.scroller{overflow-x:auto}
+main table{width:100%;border-collapse:collapse;text-align:right}
+main th,main td{border-bottom:1px solid var(--rule);font-size:14px;padding:8px 6px;white-space:nowrap}
+main th{color:var(--muted);font-weight:500}
+main td button{padding:2px 8px;border-color:transparent}
+main tr.focus{background:var(--sheet)}
+.windowgrid{display:grid;gap:3px;margin:18px 0}
+.windowgrid span{display:grid;min-height:32px;align-items:center;justify-content:center;font-size:13px}
+.hot{color:var(--hot)}
+#windows{padding-top:8px}
+#windows h3{font-size:16px;line-height:1.35}
+.winbig span{font-size:14px;text-align:right}
+main details{padding:15px 0;border-bottom:1px solid var(--rule)}
+main summary{font-size:16px;font-weight:650}
+main details p{font-size:14px;max-width:98ch;line-height:1.84;margin:12px 0}
+#facts{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0;border-bottom:1px solid var(--rule)}
+#facts b{display:block;font-size:19px;font-weight:600;margin-top:3px}
+.archivePair img{display:block;width:100%;max-width:1080px;margin:0 auto;height:auto}
+.archivePair a{display:block}
+.archivePair a+a{border-top:1px solid var(--rule)}
+footer{font-size:13px;color:var(--muted);padding:24px 0 42px}
+@media(max-width:1100px){
+  main .layout{grid-template-columns:minmax(0,1.85fr) minmax(322px,1fr)}
+  main aside{padding-left:16px;gap:10px}
+  main .inspectionGrid{gap:18px}
+  main .sectiontop{padding-top:32px}
+  .tabs button{padding:6px 9px}
+  main .toolbar{flex-wrap:wrap;gap:6px}
+  .deltaBody b{font-size:14px}
+  .deltaBody div+div{padding-left:6px}
+  .intro p span{margin-left:7px}
+  .intro p span:before{margin-right:7px}
+  #figurePlans{margin-left:4px}
+  main .figinfo{gap:16px}
+  .downloads a{margin-right:6px}
+}
+@media(max-width:925px){
+  main .layout,main .inspectionGrid{grid-template-columns:100%}
+  main .intro{display:block}
+  main .downloads{margin-top:12px}
+  main .drawing{border-right:0;border-bottom:1px solid var(--rule)}
+  main aside{padding-left:0}
+  main .toolbar,main .footerbar,main .timebar,#detail{padding-right:0}
+  .card{padding:12px 5%}
+  .card .card-head button{font-size:14px}
+  main .inspectionGrid{gap:22px}
+  #facts{grid-template-columns:1fr 1fr;gap:14px}
+  main .sectiontop{flex-wrap:wrap;gap:4px 12px}
+  main .fighead{flex-wrap:wrap;gap:6px 10px}
+  #figurePlans{gap:1px;margin-left:0}
+  #figurePlans button{font-size:13px;padding:5px 9px}
+  main .fighead h2{font-size:16px;gap:10px;padding-left:9px}
+  main .figinfo{gap:11px}
+  #planLabel{font-size:13px}
+  .reading{gap:16px}
+}
+@media(max-width:760px){
+  #figurePlans{order:3;width:100%;margin-top:2px;gap:6px}
+  #figurePlans button{flex-grow:1;font-size:13.5px}
+}
+@media(max-width:680px){
+  main .intro{padding:21px 0 14px}
+  main h1{font-size:23px}
+  main .intro p{font-size:12.5px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 0}
+  .intro p span:last-child{display:none}
+  .downloads{gap:6px}
+  .downloads a{font-size:13px;margin-right:5px}
+  .downloads button{padding:4px 8px;font-size:12.5px}
+  main .fighead{padding:9px 0;gap:5px 7px}
+  main .fighead h2{font-size:15.5px;border-width:3px;gap:6px;padding-left:7px}
+  main h2>span:first-child:not(.letter){font-size:12.5px}
+  #axon{padding:8px 0 0}
+  #parallel{padding:10px 0 0}
+  main .figcaption{font-size:12px;gap:3px;padding:4px 0 10px;line-height:1.55}
+  main .figcaption span:last-child{text-align:left}
+  .parallelhead .figinfo{gap:12px}
+  .parallelhead .linekey{font-size:12px}
+  .parallelhead .linekey.other,.parallelhead+.figcaption span:last-child{display:none}
+  .linekey:before{width:14px}
+  .reading{display:block;padding:11px 13px;font-size:13px}
+  .reading p{margin-top:4px}
+  main h2{font-size:17px;gap:8px}
+  main .sectiontop{padding:28px 0 10px;font-size:12.5px}
+  .tabs{gap:3px}
+  .tabs button,#presets button{font-size:12.5px;padding:6px 7px}
+  #overlay{font-size:12px;gap:3px}
+  main .timebar{gap:6px;flex-wrap:wrap;font-size:12.5px}
+  main .timebar input{order:3;flex-basis:100%}
+  main .mapbg{min-height:0}
+  main .footerbar,#detail{font-size:13px}
+  #cards{grid-template-columns:100%}
+  .card{padding:12px 0;display:grid;grid-template-columns:44% minmax(0,1fr);gap:0 9px}
+  .card+.card{border-left:0;border-top:1px solid var(--rule)}
+  .card .card-head{grid-column:1/-1;margin-bottom:8px}
+  .card .card-head button{font-size:15px}
+  .card svg{grid-column:1;grid-row:2/7;align-self:center}
+  .card a{margin-top:7px}
+  .card .metric{gap:3px;font-size:12px;line-height:1.7;white-space:nowrap}
+  .card .metric b{font-size:12.5px}
+  main th,main td{padding:8px 3px;font-size:12px}
+  main td button{font-size:12px;padding:4px}
+  #legend{font-size:11.5px}
+  .windowgrid span{font-size:12px}
+  main details p{font-size:13px}
+  main summary{font-size:15px}
+  .winbig span{font-size:13px}
+  #facts b{font-size:16px}
+  .intro p span{margin-left:6px}
+  .intro p span:before{margin-right:6px}
+  main small{font-size:12px}
+}
+@media(max-width:375px){
+  main h1{font-size:22px}
+  main .intro p,.downloads a{font-size:12px}
+  main .downloads{gap:4px}
+  .downloads button{padding:5px 6px}
+  main .fighead h2{font-size:14px}
+  #planLabel,main .save,.parallelhead .linekey{font-size:11.5px}
+  main .figinfo{gap:6px}
+  #figurePlans{gap:1px}
+  #figurePlans button{font-size:13px}
+  main .card{grid-template-columns:41% minmax(0,1fr)}
+}
+@media print{
+  @page{size:A4 portrait;margin:14mm 15mm}
+  main{width:100%;font-size:12px;line-height:1.42}
+  main .intro{display:block;padding:0 0 18px}
+  main .intro p span:last-child{display:inline}
+  main .intro p{font-size:12px}
+  main h1{font-size:23px}
+  main .downloads,main .tabs,.sectiontop>a,main .save,main .archive,footer,main .textbtn,main #overlay,main .card>a,main .timebar input,main .card-head span{display:none}
+  main .fighead{padding:12px 0}
+  main .fighead h2,main .sectiontop h2{font-size:16px}
+  #axon{max-width:none;padding:15px 0}
+  #parallel{max-width:none;padding:20px 0 13px}
+  main .figcaption{font-size:11.5px;padding:3px 0 10px}
+  main .reading{display:block;font-size:13.5px;line-height:1.5;padding:13px}
+  main .reading p{margin-top:5px}
+  main .printscope{display:block;font-size:11px;color:var(--muted);margin-top:17px}
+  #conditions,.inspect{break-before:page}
+  main .sectiontop{padding:0 0 9px;font-size:11px}
+  main #compare .sectiontop,main #method .sectiontop{padding-top:21px}
+  main .layout{grid-template-columns:minmax(0,1.7fr) minmax(248px,1fr)}
+  main .drawing{border-right:1px solid var(--rule);border-bottom:0}
+  main aside{padding:10px 0 10px 12px;gap:7px}
+  main .toolbar{display:none}
+  main .footerbar,main .timebar,#detail{padding:7px 9px 7px 0;font-size:11px}
+  #legend{font-size:10.5px}
+  .mapbg svg{max-height:337px}
+  .winner h2,#windows h3{font-size:15px}
+  main .winner p,main .eyebrow,main small,.weight-row,.score,main .caption{font-size:11px}
+  #weights{gap:3px}
+  .weight-row{grid-template-columns:1fr auto}
+  .weight-row input{display:none}
+  #delta{padding-top:5px}
+  .deltaBody b{font-size:12px}
+  main .score{padding:4px 0;font-size:11px}
+  .score .sum{font-size:13px}
+  #cards{grid-template-columns:repeat(3,1fr)}
+  main .card{display:block;padding:8px 4%}
+  .card+.card{border-top:0;border-left:1px solid var(--rule)}
+  .card .card-head button{font-size:13px}
+  .card svg{width:100%;max-height:119px;margin:6px auto}
+  .metric,.metric b{font-size:11px;line-height:1.6;padding:2px 0}
+  main .inspectionGrid{grid-template-columns:1.15fr 1fr;gap:20px;padding-top:9px}
+  main th,main td{font-size:11px;padding:6px 3px}
+  main td button{font-size:11px}
+  .windowgrid{margin:12px 0}
+  .windowgrid span{min-height:26px;font-size:11px}
+  .winbig span{font-size:12px}
+  #facts{grid-template-columns:repeat(4,1fr);gap:9px;padding:10px 0}
+  #facts b{font-size:14px}
+  main details{padding:9px 0;break-inside:avoid}
+  main summary{font-size:13px;list-style:none}
+  main details p{font-size:11px;line-height:1.5;max-width:none;margin:6px 0}
+  main details p:has(a){display:none}
+}
+
+.reading b{flex:none}
+main .figcaption a{margin-right:10px}
+#axon [data-building]:focus-visible,#parallel [data-plan]:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#originals .compare-source{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end;padding:13px 0}
+#originals .compare-source>figure{min-width:0}
+#originals .compare-source img{display:block;max-width:100%;width:100%;height:auto}
+#originals .compare-source figcaption{font-size:13.5px;color:var(--muted);padding-top:9px;border-top:1px solid var(--rule)}
+#originals .compare-source figcaption b{color:var(--ink);font-weight:600}
+#originals #originalAxon{width:100%}
+#originals #originalAxon svg{width:100%;height:auto}
+#originals details p{max-width:none}
+@media(max-width:760px){#originals .compare-source{grid-template-columns:1fr;gap:20px}
+main .figcaption a{display:inline-block;margin-left:0;margin-right:9px}
+}
+@media print{
+  @page{
+    @bottom-left{content:"GJ2065   /   구경주역 주거동 배치 비교";font:500 9px Pretendard,Arial,sans-serif;color:#526578}
+    @bottom-right{content:counter(page) "   /   " counter(pages);font:500 9px Pretendard,Arial,sans-serif;color:#526578}
+  }
+  main .figcaption a{display:none}
+  main .figcaption{font-size:11px}
+  main #plate .figcaption{font-size:11.5px}
+  main .intro{padding-top:4px}
+  main .fighead{padding:13px 0}
+  main .reading{padding:14px 17px}
+  main .reading p{margin-top:4px}
+  main .printscope{font-size:11.5px;line-height:1.65}
+}
+
+main #mapRead,main .mapTools,main #graphZoom{display:none}
+@media screen and (max-width:720px){
+  .mapbg{display:block;flex:none;width:100%;overflow:auto}
+  #mapPan.magnified #map{width:742px}
+  #mapPan.magnified{overscroll-behavior-x:contain}
+  main .mapTools{display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:6px;font-size:13px;font-weight:650}
+  main .mapTools button,main #graphZoom{border:0;padding:5px 7px;color:var(--blue);font-size:13px;background:#fff}
+  main .mapTools button[aria-pressed=true],main #graphZoom[aria-pressed=true]{background:#eff5ff}
+  main #mapRead{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px;padding:8px 0;border-top:1px solid var(--rule)}
+  main #mapRead button{display:flex;align-items:center;justify-content:space-between;padding:7px 6px;gap:1px;color:var(--ink);font-size:13px;letter-spacing:-.015em;border:0;min-height:38px}
+  main #mapRead button span{color:var(--muted)}
+  main #mapRead button b{font-weight:600}
+  main #mapRead button[aria-pressed=true]{background:#eff5ff;color:var(--blue)}
+  main #mapRead button[aria-pressed=true] span{color:var(--blue)}
+  main #legend{font-size:12px}
+}
+@media screen and (max-width:680px){
+  main #graphZoom{display:inline-block}
+  #parallel.magnified{overflow-x:auto;overscroll-behavior-x:contain}
+  #parallel.magnified svg{width:940px;max-width:none!important}
+  .card svg{max-width:165px}
+}
+@media screen and (max-width:480px){
+  main .card{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+  .card svg{width:100%;max-width:none;grid-column:1/-1;grid-row:2;max-height:178px;margin:4px auto 12px}
+  .card .metric,.card .metric b{font-size:13px}
+  .card a{text-align:right}
+}
+@media screen and (max-width:375px){
+  main #mapRead{gap:0}
+  main #mapRead button{font-size:12.5px;padding:7px 4px}
+  .parallelhead .linekey{display:none}
+}
+
+@media screen and (min-width:721px){
+  main .read-numbers #mapRead{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 0;border-top:1px solid var(--quiet)}
+  main .read-numbers #mapRead button{display:flex;justify-content:center;gap:6px;padding:7px 2px;color:var(--ink);font-size:13px;border:0}
+  main .read-numbers #mapRead button[aria-pressed=true]{color:var(--blue);background:var(--pale)}
+  main .read-numbers #mapRead b{font-weight:600}
+}

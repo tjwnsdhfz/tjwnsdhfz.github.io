@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: blob: data:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>Context-BIM · 입면 치수 검토</title>
+<link rel="stylesheet" href="../research/base.css">
+<script defer src="../research/nav.js" data-study="04"></script>
+<link rel="stylesheet" href="src/style.css">
+<script defer src="src/figures.js"></script>
+<script defer src="data.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h1>입면 치수 추정과 실측 대조</h1>
+    <p class="lead"><span id="caption">한국과학기술회관 2관 · 도로측 유리 구간</span> <span id="site">Context-BIM</span></p>
+  </div>
+  <div class="actions">
+    <button type="button" id="sample">도해 예시</button>
+    <label class="button" for="upload">사진 불러오기</label>
+    <input class="off" aria-label="기기에서 사진 불러오기" id="upload" type="file" accept="image/jpeg,image/png,image/webp">
+    <button id="history" type="button">변경 이력 <span id="histNum">0</span></button>
+    <button type="button" id="export">내보내기</button>
+    <button type="button" id="print">인쇄</button>
+  </div>
+</section>
+<div class="desk">
+<div class="left">
+<figure class="board" aria-labelledby="imageTitle">
+  <div class="bordertop bar">
+    <h2 id="imageTitle"><span class="fig">그림 4.1</span><span id="imageLabel">입면과 측정 구간</span></h2>
+    <div class="tabs" id="views" role="group" aria-label="입면 표시 방식">
+      <button data-v="source" aria-pressed="true">투시 도해</button>
+      <button data-v="rect">입면 도해</button>
+      <button data-v="model">모델 대조</button>
+    </div>
+    <div class="zoom"><button id="out" aria-label="축소">−</button><button id="fit" title="화면 맞춤">100%</button><button id="in" aria-label="확대">＋</button></div>
+  </div>
+  <div id="stage"><svg id="graph" role="img" aria-label="입면과 기준선·측정선. 측정 모드를 선택하고 두 점을 지정하세요." preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg><span id="hint" hidden></span></div>
+  <div class="tools">
+    <button id="refPick" class="pick"><i></i>기준선 A–B</button>
+    <button id="measurePick" class="pick"><i></i>측정선 C–D</button>
+    <span id="toolsHelp">선을 고른 뒤 두 점을 찍으세요.</span>
+    <button id="cancel" hidden>취소</button>
+    <button id="undo" aria-label="실행 취소" title="실행 취소">↶</button>
+    <button id="redo" aria-label="다시 실행" title="다시 실행">↷</button>
+  </div>
+  <figcaption class="photoInfo"><span id="attribution"></span><button class="plain" id="sourceButton">좌표와 계산 근거</button></figcaption>
+</figure>
+<div class="mobileRead"><span>추정 길이 <b id="compact">–</b> mm</span><a href="#inspector">실측과 승인 ↓</a></div>
+<section id="archive">
+  <figure class="scores" aria-labelledby="scoreTitle">
+    <div class="linehead">
+      <h2 id="scoreTitle"><span class="fig">그림 4.2</span>후보별 탐지 점수</h2>
+      <label class="check"><input type="checkbox" id="showAll">전체 후보 표시</label>
+    </div>
+    <div class="plotMeta">
+      <span>Grounding DINO Tiny · 후보 11개</span>
+      <span id="score"></span>
+    </div>
+    <div class="chart">
+      <div id="scorePlot"></div>
+      <div id="choices" role="group" aria-label="그래프에서 화면에 표시할 후보 선택"></div>
+    </div>
+    <figcaption>
+      <div class="facts" aria-live="polite"><strong id="candTitle"></strong><span id="candTag"></span><span id="candSpan"></span></div>
+      <p class="sub" id="reason"></p>
+      <div class="metadata">
+        <p><span class="tip">번호를 누르면 해당 구간이 도해에 표시됩니다. </span>채택 여부는 2026년 11월 13일 시연 기록입니다. 탐지 점수로 치수 정확도를 판단할 수 없습니다.</p>
+        <div class="links"><button class="plain" id="plotSvg" title="후보별 탐지 점수 도판 저장">SVG</button><button class="plain" id="plotCsv" title="후보별 탐지 점수와 정면화 좌표 저장">CSV</button></div>
+      </div>
+    </figcaption>
+  </figure>
+  <figure class="overlap" aria-labelledby="overlapTitle">
+    <div class="linehead"><h2 id="overlapTitle"><span class="fig">그림 4.3</span>후보와 불투명 패널의 중첩률</h2></div>
+    <div class="overlayGrid">
+      <div class="overlayImages">
+        <div><div id="allImage"></div><span>전체 11건</span></div>
+        <div><div id="selImage"></div><span>채택 3건</span></div>
+      </div>
+      <div>
+        <div id="overlapPlot"></div>
+        <figcaption class="small">파란 부분은 후보와 불투명 패널이 겹친 영역입니다. 두 집단 모두 겹친 면적을 중복 없이 합산한 뒤 정면 도해 전체 면적으로 나눴습니다.</figcaption>
+      </div>
+    </div>
+  </figure>
+</section>
+<section class="archive" id="customPanel" hidden>
+  <div class="linehead"><h2>사용자 사진의 측정 조건</h2></div>
+  <p class="sub">한 평면을 정면에서 촬영한 사진에서 두 길이를 비교하세요. 기준선 A–B와 측정선 C–D를 직접 지정하고 대상 이름을 입력합니다.</p>
+  <p class="sub">두 점으로는 원근과 렌즈 왜곡, 깊이 차이를 보정할 수 없습니다. 사용자 사진에서 자동 탐지를 실행하지 않습니다.</p>
+</section>
+</div>
+<aside class="inspector" id="inspector">
+<div class="linehead"><h2 id="reviewTitle">유리 구간 004</h2><strong class="flag" id="flag">검토 대기</strong></div>
+<div class="stat"><div><small>추정 길이</small><div class="big"><b id="estimate">–</b> <em>mm</em></div></div><div><small>실측 대비 차이</small><div class="delta" id="delta">실측 미입력</div></div></div>
+<div id="basis"></div><p class="small" id="derivation"></p><div class="viewNote" id="viewNote" hidden>현재 두 선의 화면 투영입니다. 승인이나 모델 변경은 없습니다.</div>
+<section class="step">
+<h3>기준과 대상</h3>
+<div class="pair"><label>기준 길이 <small>mm</small><input type="number" id="reference" min="0.01" step="any" max="10000000" inputmode="decimal"></label><label>기준 출처<select id="refSource"><option value="">선택 필요</option><option value="model">보정 모델 추정</option><option value="drawing">도면 기입 치수</option><option value="site">현장 기준 실측</option><option value="assume">임시 가정</option></select></label></div>
+<div id="targetLabel"><label>측정 대상 이름<input id="target" type="text" maxlength="80" placeholder="예) 1층 출입구 유효 폭"></label></div>
+<details class="coord"><summary>두 점 좌표 <span id="px"></span></summary><div class="small" id="coordsHelp"></div><div id="points"></div><button id="updatePoints">좌표로 선 수정</button></details>
+</section>
+<section class="step">
+<h3>현장 기록</h3>
+<div class="pair"><label>대상 실측값 <small>mm</small><input type="number" placeholder="직접 입력" id="measured" inputmode="decimal" min="0.01" max="10000000" step="any"></label><label>실측일<input type="date" id="date"></label></div>
+<label>실측 근거<input id="evidence" maxlength="140" placeholder="측정 방법과 도면·현장 기록 번호"></label>
+</section>
+<section class="step review">
+<h3>검토와 승인</h3>
+<label>검토자<input id="reviewer" maxlength="60" placeholder="성명 또는 이니셜"></label>
+<label>판단 메모 <small id="memoHint">선택</small><input id="memo" maxlength="180" placeholder="예) 차이가 난 이유와 검토 범위"></label>
+<label class="check"><input id="confirm" type="checkbox"> 두 선과 실측 근거를 검토했습니다.</label>
+<button id="approve" class="primary" disabled>실측값 승인</button>
+<p class="small" id="gate" aria-live="polite"></p>
+</section>
+<section class="method step">
+  <h3>계산 조건</h3>
+  <p id="assumption"></p>
+  <p>추정 길이는 기준 길이에 측정선과 기준선의 길이 비(C–D / A–B)를 곱한 값입니다. 실측 대비 차이는 (추정 − 실측) / 실측 × 100으로 계산합니다.</p>
+  <p>차이가 ±5% 범위를 벗어나면 검토 메모를 요청합니다. 이 값은 화면의 검토 기준입니다.</p>
+  <div class="links" id="files"><a href="result.json" download>검토 자료 JSON</a><a href="../../context/SOURCE.md" download>도해 출처</a></div>
+</section>
+</aside>
+</div>
+<div id="printSummary"></div>
+<footer><span id="persistence">이 기기에서만 기록</span><span>검토 예시 · 승인한 실측값만 연계용 JSON으로 저장합니다. BIM 파일은 변경하지 않습니다.</span></footer>
+</main>
+<dialog id="dlg"><div class="modalTop"><h2 id="dialogTitle"></h2><button id="close" aria-label="창 닫기">×</button></div><div id="bodyBox"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

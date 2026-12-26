@@ -1,0 +1,75 @@
+{
+  "title": "DatumGuard Industrial B2",
+  "origin": "qa/writeback/independent.json",
+  "sha256": "6b0d309ac97a3f36940775c2409c7ad47653f6290fba448ebc17ce7696534ff1",
+  "when": "2026-12-19T11:41:44.951041+00:00",
+  "stages": {
+    "before": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": [
+        "D-01|Z-IN",
+        "H-01|M-03"
+      ]
+    },
+    "applied": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": []
+    },
+    "undone": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": [
+        "D-01|Z-IN",
+        "H-01|M-03"
+      ]
+    },
+    "multi_before": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": [
+        "D-01|Z-IN",
+        "H-01|M-03",
+        "P-01|W-01",
+        "R-01|Z-TR"
+      ]
+    },
+    "multi_applied": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": []
+    },
+    "multi_undone": {
+      "status": "PASS",
+      "checks": 1960,
+      "connectedEnds": 14,
+      "clashes": [
+        "D-01|Z-IN",
+        "H-01|M-03",
+        "P-01|W-01",
+        "R-01|Z-TR"
+      ]
+    }
+  },
+  "checks": {
+    "apply": "PASS",
+    "undo": "PASS",
+    "multi": "PASS",
+    "multi-undo": "PASS",
+    "multi_undoneVsBefore": "PASS",
+    "editedGuard": "PASS"
+  },
+  "limits": [
+    "Independent offline verification of preserved responses and measured states, not a separate command issued by this verifier.",
+    "Second proposal undo and the extra guard-test application use receipts and screen history, not standalone after-geometry captures.",
+    "Geometry checks focus on the changed assemblies, network endpoints, reclassification and pricing. Not all 1960 checks are reimplemented.",
+    "Production rates and cash-flow assumptions are illustrative. The P-02 wall penetration still requires human review."
+  ],
+  "note": "기존 가상 공장 실험의 검증 기록을 다시 집계했다. 이번에는 Revit을 직접 실행하지 않았다."
+}

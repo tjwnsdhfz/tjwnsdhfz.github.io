@@ -1,0 +1,62 @@
+h1,h2,figure,p,dl,dt,dd{margin:0}
+main{width:var(--paper);margin:26px auto 48px}
+a{font-size:14px;letter-spacing:-.01em;color:var(--blue);text-decoration:none;font-weight:550}
+a:hover,button:hover{text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;cursor:pointer;background:none;color:var(--blue);border:0;padding:0}
+h1{font-size:26px;font-weight:700;letter-spacing:-.035em;line-height:1.28}
+.heading,.tabs,.ref,.facts,.prevnext{display:flex;align-items:center;gap:12px 24px;justify-content:space-between;flex-wrap:wrap}
+.heading{margin-bottom:18px}
+.heading p{margin-top:4px;font-size:14px;color:var(--muted)}
+.tabs{justify-content:flex-start;border-bottom:1px solid var(--rule);gap:28px}
+.tabs button{padding:8px 0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--muted);font-weight:550}
+.tabs button.active{color:var(--blue);border-color:var(--blue);font-weight:670}
+article{display:none;max-width:1020px;margin:22px auto 0}
+article.show{display:block}.ref{display:none}
+h2{font-size:22px;font-weight:690;letter-spacing:-.03em;margin:0 0 6px;line-height:1.32}
+.lead{color:#36506a;margin:0 0 18px}
+figure img,.plot svg,#b2 svg{display:block;width:100%;height:auto}
+.pair,.b2-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+figcaption{color:var(--muted);font-size:13px;line-height:1.5;margin-top:8px}
+.b2-pair{gap:26px;align-items:end}
+.b2-pair figure img{max-height:320px;object-fit:contain}
+.b2-pair figure:nth-child(2){display:grid;align-self:stretch;grid-template-rows:1fr auto;align-items:center}
+.plot,.times{padding-top:16px;margin-top:13px;border-top:1px solid var(--rule)}
+.narrow{display:none}
+.facts{justify-content:start;font-size:14px;color:#2c455c;font-weight:520;background:#f2f6fc;padding:11px 15px;margin:18px 0 8px}
+.facts b{color:#0755cc;font-weight:680}
+dl>div{display:grid;gap:24px;grid-template-columns:98px 1fr 105px;padding:14px 2px;border-bottom:1px solid var(--rule)}
+dt{font-size:14.5px;font-weight:670}dd:last-child{text-align:right}
+.role{font-size:14px;color:var(--muted);margin:16px 0 21px;line-height:1.6}
+.role b{font-weight:630;color:#263d52}
+.prevnext{border-top:1px solid var(--rule);padding-top:14px}
+.prevnext button{font-size:14px;font-weight:550}
+@media screen and (max-width:720px){
+h1{font-size:22px}.heading{margin-bottom:10px}.tabs{gap:6px;justify-content:space-between}.tabs button{font-size:13px}
+h2{font-size:19px}.lead{font-size:14px}.b2-pair{grid-template-columns:1fr;gap:20px}
+.full{display:none}.narrow{display:grid;gap:12px}.facts{font-size:13px;gap:5px 16px;padding:10px 12px}
+.times>div{overflow-x:auto}.times img{width:100%}
+dl>div{grid-template-columns:1fr auto;gap:4px 13px;font-size:14px}
+dt,dd:last-child{grid-row:1}dd:last-child{grid-column:2}dd:first-of-type{grid-row:2;grid-column:1/-1}
+.pair{gap:5px}.role{font-size:13px}
+}
+@media screen and (max-width:380px){.tabs button{font-size:12px}}
+@page{size:A4 portrait;margin:14mm 15mm}
+@media print{
+body{font-size:10pt;line-height:1.52}main{width:auto;margin:0}
+.heading,.tabs,.prevnext{display:none}
+article.record,article.record.show{display:block;break-after:page;margin:0;max-width:none;height:267mm;position:relative}
+article:last-child{break-after:auto}
+.ref{display:flex;font-size:9pt;border-bottom:1px solid #a6b8c9;padding-bottom:2.7mm;margin-bottom:4.5mm}
+.ref span{color:var(--blue);font-weight:620}
+h2{font-size:16pt;margin-bottom:1.7mm}
+.lead{font-size:10.1pt;margin-bottom:4mm}
+figcaption{font-size:8.6pt;margin-top:1.6mm}
+.b2-pair{grid-template-columns:1fr;gap:3mm}.b2-pair figure{width:100%;align-items:center}
+#b2 svg{height:46mm}.b2-pair figure img{height:68mm}
+.plot,.times{padding-top:2.5mm;margin-top:2.5mm}
+.pair{gap:2mm}.pair img{height:49mm;object-fit:contain}
+.facts{padding:2.3mm 3.3mm;margin:3mm 0 1mm;font-size:9.5pt;gap:6mm}
+dl>div{grid-template-columns:21mm 1fr 23mm;gap:3mm;padding:2.8mm 0;break-inside:avoid}
+dt,dd{font-size:9.6pt}dd a{font-size:9pt}.role{font-size:9pt;margin:4mm 0 0}
+.record:after{content:"건축 기술 연구　 /　 자료의 출처는 각 항목의 링크에서 확인할 수 있다.";position:absolute;bottom:0;left:0;right:0;border-top:1px solid #bbcbd8;padding-top:2.5mm;font-size:8.3pt;color:#465f74}
+}

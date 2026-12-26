@@ -1,0 +1,42 @@
+[
+  {
+    "step": 1,
+    "options": 77,
+    "eligible": 50,
+    "building": 2,
+    "mean": 41.46102,
+    "applied": true
+  },
+  {
+    "step": 2,
+    "options": 77,
+    "eligible": 59,
+    "building": 5,
+    "mean": 41.18046,
+    "applied": true
+  },
+  {
+    "step": 3,
+    "options": 75,
+    "eligible": 52,
+    "building": 1,
+    "mean": 41.03447,
+    "applied": true
+  },
+  {
+    "step": 4,
+    "options": 85,
+    "eligible": 50,
+    "building": 4,
+    "mean": 40.79347,
+    "applied": true
+  },
+  {
+    "step": 5,
+    "options": 83,
+    "eligible": 47,
+    "building": 1,
+    "mean": 40.83212,
+    "applied": false
+  }
+]

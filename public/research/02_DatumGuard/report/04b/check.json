@@ -1,0 +1,312 @@
+{
+  "status": "HOLD",
+  "findings": [
+    {
+      "code": "BLOCK",
+      "note": "C400 삽입 결과 600 × 400 mm",
+      "handle": "42",
+      "action": "기둥 정의와 개별 삽입 배율을 구분한다. C400을 가로·세로 400 mm로 내보낼지 확인한다."
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ]
+      ],
+      "handle": "33",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          8000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          8000.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "handle": "35",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          8000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          4000.0
+        ],
+        [
+          12000.0,
+          4000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          8000.0
+        ],
+        [
+          0.0,
+          8000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8100.0,
+          3800.0
+        ],
+        [
+          8700.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8700.0,
+          3800.0
+        ],
+        [
+          8700.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8700.0,
+          4200.0
+        ],
+        [
+          8100.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8100.0,
+          4200.0
+        ],
+        [
+          8100.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "upper": [
+    12000.0,
+    8000.0
+  ],
+  "blocks": [
+    {
+      "handle": "40",
+      "xy": [
+        4000.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "42",
+      "xy": [
+        8400.0,
+        4000.0
+      ],
+      "size": [
+        600.0,
+        400.0
+      ],
+      "scale": [
+        1.5,
+        1
+      ]
+    }
+  ],
+  "refs": [],
+  "ends": [],
+  "gap": null,
+  "door": false,
+  "rawArea": 96.0,
+  "area": 96.0,
+  "printWalls": true,
+  "file": "04b.dxf",
+  "sha256": "771acc24f1e898d3eaf1ac4ba2e2a4afb32e2e7eabbf9f5836bd1f8f35f51fa4",
+  "timesMs": [
+    8.599,
+    8.396,
+    6.513,
+    9.413,
+    10.408
+  ],
+  "reopen": {
+    "before": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "000f901c94bed80fdd664bf97759d2fff5bae78556243bc2d7836b4bb2aa3fc7",
+      "objects": "9f22bd929fbf484a8bf86199c2401069d562ac9843a1a2c30e86b4aa76769eb5",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "after": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "000f901c94bed80fdd664bf97759d2fff5bae78556243bc2d7836b4bb2aa3fc7",
+      "objects": "9f22bd929fbf484a8bf86199c2401069d562ac9843a1a2c30e86b4aa76769eb5",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": true,
+    "southLengthMm": 240.0,
+    "verified": true,
+    "sha256": "0b92bd8041dda7cb334912652148225424f9448c1a0cc4e0058e0e7bb524c8b1"
+  },
+  "totalMs": 88.282
+}

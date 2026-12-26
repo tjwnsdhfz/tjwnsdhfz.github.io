@@ -1,0 +1,171 @@
+/* DatumGuard study. All rules below apply to the paper, not the shared navigation. */
+#dg{width:var(--paper);margin:0 auto;padding-bottom:32px}
+#dg :is(h1,h2,h3,p,figure){margin:0}
+#dg :is(h1,h2,h3){letter-spacing:-.026em;text-wrap:balance}
+#dg h1{font-size:26px;line-height:1.35;font-weight:700}
+#dg h2{display:flex;gap:12px;align-items:baseline;font-size:18px;line-height:1.4;font-weight:690}
+#dg h3{font-size:15.5px;line-height:1.5;font-weight:680}
+#dg h3+p{margin-top:5px}
+#dg p{font-size:14px;line-height:1.72;color:#364c5e}
+#dg :is(p,figcaption){text-wrap:pretty}
+#dg a{font-size:13px;font-weight:560;color:var(--blue);text-underline-offset:3px;text-decoration:none}
+#dg button{appearance:none;border:0;background:transparent;font:inherit;letter-spacing:inherit;line-height:1.35;color:inherit;cursor:pointer;padding:0}
+#dg :is(a,button):hover{color:#004bc4;text-decoration:underline;text-underline-offset:4px}
+#dg :is(a,button):active{color:#053983}
+#dg :is(.intro,.section-head,footer,.notation,.observation){display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#dg .intro{padding:26px 0 18px;align-items:flex-end}
+#dg .intro p{margin-top:6px;color:var(--muted)}
+#dg .intro .links{padding-bottom:1px}
+#dg .links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#dg .links :is(button,a),#dg .text-link{font-size:13px;font-weight:570;color:var(--blue)}
+#topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--rule);scroll-margin-block-start:12px}
+#dg .topic{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;padding:11px 0;color:#40566b;font-size:14.5px;font-weight:570}
+#dg .topic span{color:#6b8094;font-size:12px;font-weight:550}
+#dg .topic[aria-pressed=true],#dg .topic[aria-pressed=true] span{color:var(--blue);font-weight:700}
+#dg .topic[aria-pressed=true]::after{position:absolute;bottom:-1px;left:0;right:0;content:"";height:2px;background:var(--blue)}
+#dg .topic:hover{background:#f4f7fb;text-decoration:none}
+#dg .section-head{margin:22px 0 10px}
+#dg section:not(.lab){margin-top:24px;border-top:1px solid var(--rule);scroll-margin-top:10px}
+#dg .fig-no{display:inline-flex;min-width:max-content;align-items:center;gap:8px;font-size:13px;font-weight:660;letter-spacing:.005em;color:var(--blue)}
+#dg .fig-no::before{content:"";background:currentColor;display:block;width:3px;height:13px}
+#dg :is(.toolbar,.group,.toolbar label){display:flex;align-items:center;font-size:13px;line-height:1.4}
+#dg .toolbar{gap:12px 16px;color:var(--muted);flex-wrap:wrap}
+#dg .toolbar label{cursor:pointer;gap:6px}
+#dg .toolbar input{width:15px;height:15px;margin:0}
+#dg .group button{padding:3px 0}
+#dg .group button+button{margin-left:12px}
+#dg .group{gap:0;padding-right:16px;position:relative}
+#dg .group::after{content:"";position:absolute;width:1px;height:13px;background:var(--rule);right:0}
+#dg .group button[aria-pressed=true]{color:var(--blue);font-weight:680}
+#dg .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#dg .compare.one{grid-template-columns:minmax(0,770px);justify-content:center}
+#dg .case{position:relative;min-width:0}
+#dg .case+.case::before{content:"";position:absolute;left:-10px;top:5px;bottom:0;background:#dbe4ec;width:1px}
+#dg :is(.draw,#chart) svg{display:block;width:100%;height:auto;letter-spacing:normal}
+#dg .case-title{padding:0 10px;display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:560;letter-spacing:-.012em}
+#dg .status{font-weight:710;white-space:nowrap;color:#183248}
+#dg .case-links{padding:5px 10px 0;display:flex;align-items:center;gap:4px 15px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+#dg .case-links a{font-size:12.5px}
+#dg .case-links span{margin-right:auto}
+#dg .notation{margin-top:13px;gap:4px 12px;border-top:1px solid #e6edf4;padding-top:10px}
+#dg figcaption,#dg p.note{font-size:13px;line-height:1.58;color:var(--muted)}
+#dg #measurements{margin-top:18px}
+#dg #measurements .section-head{margin-top:17px}
+#dg #measurements figcaption{margin-top:6px}
+#dg .measurement{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#dg .measurement b{font-weight:640;color:var(--ink);margin-left:4px}
+#dg :is(.rule,.method-grid,.example){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 42px;padding:10px 0}
+#dg table.counts :is(th,td):nth-child(3){text-align:right}
+#dg .units{font-size:13px;color:var(--muted)}
+#dg .scroll-hint{display:none}
+#dg table.counts tr:last-child td{font-weight:630}
+#dg .interpretation .method-grid{padding-top:16px}
+#dg .gap-study .threshold-note{font-size:13px;margin-top:16px;color:var(--muted)}
+@media screen and (max-width:790px){
+  #dg .scroll-hint{display:block;font-size:12px;color:var(--muted);padding-bottom:8px}
+  #dg table.counts :is(th,td){font-size:12px;padding:7px 4px}
+}
+#dg .table-scroll{overflow:auto}
+#dg table{border-spacing:0;border-collapse:separate;width:100%;text-align:right;white-space:nowrap;font-size:13.5px}
+#dg :is(th,td){padding:8px 13px;border-bottom:1px solid #e5edf5}
+#dg th{background:#f4f7fb;color:#38516b;font-size:13px;font-weight:620;border-top:1px solid var(--rule);border-bottom-color:var(--rule)}
+#dg tr :is(th,td):first-child{position:sticky;left:0;text-align:left;background-color:white}
+#dg tr th:first-child{background-color:#f4f7fb}
+#dg tr :is(th,td):nth-child(3){text-align:left}
+#dg td button{color:var(--blue);font-weight:560}
+#dg tr.selected td{background:#f1f6ff}
+#dg tr:hover td{background-color:#f4f7fb}
+#dg p.note{margin-top:10px}
+#dg .example{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+#dg .example img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+#dg .example figcaption{margin-top:8px}
+#dg .gap-study{max-width:500px}
+#dg .gaplist{display:flex;flex-wrap:wrap;gap:7px;margin:17px 0}
+#dg .gaplist button{border:1px solid var(--rule);padding:7px 12px;font-size:13px;color:#40566b}
+#dg .gaplist button[aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:650;background:#f3f7ff}
+#dg .observation{border-block:1px solid var(--rule);padding:12px 0;margin-bottom:9px}
+#dg #area{color:var(--blue);font-size:24px;line-height:1.4;letter-spacing:-.025em;font-weight:680}
+#dg #local-test .links{margin-top:15px}
+#dg .drop{display:block;margin-top:15px;color:var(--muted);font-size:13px;font-weight:600}
+#dg .drop input{display:block;font-size:13px;margin-top:7px;width:100%;max-width:100%;color:var(--ink)}
+#dg .drop input::file-selector-button{font:inherit;color:var(--blue);background:white;cursor:pointer;padding:7px 14px;margin-right:12px;border:1px solid #98abc0}
+#dg .sub{border-left:2px solid var(--blue);padding:4px 12px;font-size:14px;margin-top:18px}
+#dg code{font-size:13.5px}
+#dg .scope{padding:17px 0}
+#dg .scope p{color:var(--muted);font-size:13px}
+#dg footer{margin-top:8px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);padding:19px 0 7px}
+@media(max-width:1080px){
+  #dg .intro{gap:8px}
+  #dg .intro p{font-size:13.5px}
+  #dg .topic{gap:6px;font-size:13px}
+  #dg .case-links{gap:6px 10px}
+  #dg .section-head{gap:7px 12px}
+}
+@media screen and (max-width:860px){
+  #dg :is(.compare,.compare.one){grid-template-columns:minmax(0,590px);justify-content:center}
+  #dg .case+.case::before{width:100%;left:0;top:-9px;bottom:auto;height:1px}
+  #dg :is(.example,.method-grid,.rule){grid-template-columns:1fr;gap:14px}
+  #dg .gap-study{max-width:none}
+  #dg h1{font-size:24px}
+  #dg #topics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #dg .topic:nth-child(n+4){border-top:1px solid #e5edf5}
+  #dg .topic[aria-pressed=true]::after{bottom:0}
+}
+@media screen and (max-width:650px){
+  #dg .intro{padding:19px 0 13px}
+  #dg h2{font-size:16.5px;gap:8px}
+  #dg .fig-no{font-size:12px;gap:5px}
+  #dg .links{gap:8px 14px}
+  #dg .toolbar{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:4px;width:100%;margin:2px 0 3px}
+  #dg .toolbar label{justify-self:start;grid-area:2/1}
+  #dg .toolbar .group{padding-right:0}
+  #dg .group button{padding:7px 0}
+  #dg .group::after{display:none}
+  #dg .toolbar .group button+button{margin-left:10px}
+  #dg :is(.case-title,.case-links){padding-inline:6px}
+  #dg .case-title{font-size:13.5px;gap:8px}
+  #dg .case-links{gap:4px 9px}
+  #dg .case-links a{font-size:12.5px}
+  #dg .notation{padding-top:9px}
+  #dg .notation .text-link{margin:7px 0 3px}
+  #dg .measurement{gap:4px 12px}
+  #dg .measurement b{margin-left:1px}
+  #dg :is(th,td){padding:8px 9px}
+  #dg .section-head{margin-top:18px}
+}
+@media screen and (max-width:385px){
+  #dg .topic{font-size:12px;gap:4px}
+  #dg .topic span{font-size:11px}
+  #dg :is(.group,.toolbar label){font-size:12px}
+  #dg .toolbar .group button+button{margin-left:6px}
+  #dg .case-links span{display:none}
+}
+@page{size:A4 portrait;margin:13mm 14mm}
+@media print{
+  #dg{width:100%;padding:0;line-height:1.4}
+  #dg .screen,#dg #topics{display:none!important}
+  #dg .intro{padding:0 0 9px;border-bottom:1px solid var(--rule)}
+  #dg h1{font-size:19px}
+  #dg h2{font-size:14.5px;gap:10px}
+  #dg h3{font-size:12px}
+  #dg p,#dg .intro p{font-size:11px;line-height:1.45}
+  #dg .fig-no{font-size:11px}
+  #dg :is(figcaption,.case-title,.measurement,p.note,.scope p){font-size:10.3px}
+  #dg .section-head,#dg #measurements .section-head{margin-top:11px;margin-bottom:6px}
+  #dg .notation{margin-top:8px;padding-top:7px}
+  #dg section:not(.lab),#dg #measurements{margin-top:14px}
+  #dg .compare.one{grid-template-columns:minmax(0,420px)}
+  #dg .rule,#dg .method-grid,#dg .example{column-gap:20px;row-gap:10px;padding-top:4px;padding-bottom:4px}
+  #dg .interpretation .method-grid{padding-top:10px}
+  #dg .units,#dg .gap-study .threshold-note{font-size:10.3px}
+  #dg #method{break-inside:avoid}
+  #dg .intro p{font-size:11.5px}
+  #dg #records{break-before:page;border-top:0}
+  #dg :is(figure,section,.section-head,.comparison){break-inside:avoid}
+  #dg .table-scroll{overflow:visible}
+  #dg :is(th,td){font-size:10.6px;padding:4px 8px}
+  #dg .observation{margin:10px 0;padding:7px 0;font-size:11px}
+  #dg #area{font-size:15px}
+  #dg .scope{padding:8px 0}
+  #dg footer{padding-top:9px;font-size:11px}
+}

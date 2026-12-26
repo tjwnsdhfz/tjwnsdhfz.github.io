@@ -1,0 +1,34 @@
+@font-face{font-family:Pretendard;src:url("../04_ContextBIM/assets/pretendard.woff2") format("woff2");font-weight:100 950;font-display:swap}
+:root{--paper:min(1240px,calc(100% - 72px));--face:Pretendard,Arial,"Malgun Gothic",sans-serif;--blue:#055ce6;--ink:#172938;--rule:#cfdbe5;--muted:#526578;--sheet:#f4f7fb;--serif:"Iowan Old Style","Noto Serif KR","Batang",serif}
+@media(max-width:720px){:root{--paper:calc(100% - 32px)}}
+*{box-sizing:border-box}
+body{color:#172938;background:white;font:400 15px/1.56 var(--face);margin:0;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.012em;font-variant-numeric:tabular-nums}
+button,select,input,textarea{font-family:inherit;accent-color:#055ce6}
+:focus-visible{outline:2px solid #055ce6;outline-offset:3px}
+::selection{background:#d9e8ff;color:#0e2d54}
+body>.folio-nav{position:relative;width:100%;background:#fff;color:#172938;font:500 14px/1.3 var(--face);letter-spacing:-.014em;border-bottom:1px solid #cfdbe5}
+.folio-nav *{box-sizing:border-box}
+.folio-nav .folio-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:var(--paper);min-height:59px;margin:0 auto}
+.folio-nav .folio-inner a{text-decoration:none;display:inline-flex;align-items:center;gap:6px;color:#344959;min-height:59px;white-space:nowrap;background:transparent;font-weight:550;line-height:1.3;letter-spacing:-.012em;padding:0;border:0;border-radius:0;font-family:var(--face)}
+.folio-nav .folio-inner a.folio-logo{font-size:18px;color:#132637;letter-spacing:-.037em;font-weight:750;gap:12px}
+.folio-nav .folio-logo i{font:500 12px/1.1 var(--face);color:#526578;letter-spacing:.036em;border-left:1px solid #cfdbe5;padding-left:12px}
+.folio-nav .folio-index{display:flex;align-items:center;gap:clamp(16px,2.7vw,38px)}
+.folio-nav .folio-index a{font-size:14px;position:relative}
+.folio-nav .folio-index a span{font-size:11.5px;font-weight:500;color:#728698;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.folio-nav .folio-inner a[aria-current="page"]:not(.folio-logo),.folio-nav .folio-inner a:not(.folio-logo):hover,.folio-nav a[aria-current="page"] span,.folio-nav a:hover span{color:#055ce6}
+.folio-nav .folio-index a[aria-current="page"]{font-weight:700}
+.folio-nav .folio-index a[aria-current="page"]::after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#055ce6}
+.folio-nav .folio-inner .folio-print{font-size:13px;gap:7px;line-height:1.3;font-weight:600}
+.folio-nav .folio-print svg{width:14px;height:14px;color:inherit;display:block;flex-shrink:0}
+.folio-nav .skip-article{position:absolute;left:8px;top:-120px;background:#fff;color:#055ce6;padding:8px;z-index:9}
+.folio-nav .skip-article:focus{top:6px}
+@media(max-width:1030px){.folio-nav .folio-logo i{display:none}.folio-nav .folio-inner{gap:18px}.folio-nav .folio-index{gap:18px}}
+@media(max-width:895px){.folio-nav .folio-inner{display:grid;grid-template-columns:1fr auto;gap:0}.folio-nav .folio-inner a.folio-logo{font-size:17px;min-height:44px;justify-self:start}.folio-nav .folio-inner a.folio-print{min-height:44px}.folio-nav .folio-logo i{display:inline}.folio-nav .folio-index{grid-area:2/1/3/3;justify-content:space-between;gap:8px;border-top:1px solid #e6ecf2}.folio-nav .folio-index a{min-height:38px;font-size:13px}}
+@media(max-width:542px){.folio-nav .folio-index a span{display:none}.folio-nav .folio-index{gap:4px}.folio-nav .folio-index a{font-size:13px;letter-spacing:-.025em}.folio-nav .folio-inner a.folio-logo{gap:9px}.folio-nav .folio-logo i{font-size:11px;padding-left:9px}}
+@media(max-width:374px){.folio-nav .folio-index a{font-size:12px}.folio-nav .folio-index{gap:2px}}
+@media print{body>.folio-nav{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.folio-nav .rs-home{display:flex;align-items:center;gap:14px}
+.folio-nav .folio-inner .rs-back{font-size:13px;color:#415b73;display:inline-flex;padding-right:14px;position:relative}
+.folio-nav .rs-back:after{content:"";position:absolute;top:calc(50% - 7px);height:14px;border-right:1px solid var(--rule);right:0}
+@media(max-width:895px){.folio-nav .folio-inner .rs-back{min-height:44px}}
+@media(max-width:420px){.folio-nav .rs-home{gap:8px}.folio-nav .folio-inner .rs-back{font-size:12px;padding-right:8px}.folio-nav .folio-inner a.folio-logo{font-size:15px}}

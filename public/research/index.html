@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건축 기술 연구 · 도면과 모델의 비교</title>
+<meta name="description" content="영암 내업1공장, CAD 검증, 구경주역 주거 배치, 한국과학기술회관 입면의 연구 도판과 원자료">
+<link rel="stylesheet" href="research/base.css"><link rel="stylesheet" href="research/index.css">
+<script defer src="research/nav.js" data-study="00"></script>
+<script defer src="research/series.js"></script><script defer src="research/plots.js"></script>
+<script defer src="03_SiteRanker/data.js"></script><script defer src="03_SiteRanker/assets/plate.js"></script>
+<script defer src="04_ContextBIM/data.js"></script><script defer src="04_ContextBIM/src/figures.js"></script>
+<script defer src="research/index.js"></script><link rel="icon" href="../favicon.ico"></head>
+<body>
+<main id="folio">
+  <aside>
+    <div class="indexhead"><h2>연구 도판</h2><span>그림 선택</span></div>
+    <div id="index" role="group" aria-label="연구 도판 선택">
+      <button data-sheet="01"><img src="01_SHIFT04/media/Film20/0196.jpg" alt=""><span><em>01</em>영암 내업1공장<small>작업대 조립 동작</small></span></button>
+      <button data-sheet="02"><img src="02_DatumGuard/assets/door-normal.svg" alt=""><span><em>02</em>DatumGuard<small>도면 검증 실험</small></span></button>
+      <button data-sheet="03" aria-pressed="true"><span class="mini" id="gjSmall"></span><span><em>03</em>구경주역<small>공동주택 배치 비교</small></span></button>
+      <button data-sheet="04"><img src="../context/perspective.svg" alt=""><span><em>04</em>과학기술회관<small>입면 치수 검토</small></span></button>
+    </div>
+    <section class="archive">
+      <h2>원도판 열람</h2>
+      <a href="archive/index.html" class="courtyard"><img src="03_SiteRanker/assets/courtyard-5-view.png" alt="중정형 5위 Rhino 원본 도판"><b>주거 배치 연구 원도판 ↗</b><small>대지 7유형 · 순위별 21안</small></a>
+    </section>
+    <section class="links">
+      <h2>자료</h2>
+      <a href="검토표.pdf" target="_blank">한 장 검토표 <span>PDF</span></a>
+      <a href="experience/경험카드.pdf" target="_blank">경험 기록 3건 <span>PDF</span></a>
+      <a href="research/개별그림.pdf" target="_blank" rel="noopener">개별 그림 24장 <span>PDF</span></a>
+      <a href="research/도판_편집자료.zip" download>편집용 SVG · 수치표 <span>ZIP</span></a>
+      <a href="research/출처.csv" download>그림과 원자료 목록 <span>CSV</span></a>
+    </section>
+  </aside>
+  <article id="sheet" aria-labelledby="plateTitle">
+    <header class="plate-head"><h1 id="plateTitle"></h1><div class="pickers" id="choices"></div></header>
+    <div id="upper"></div>
+    <div class="subtitle"><h2 id="cap"></h2><span id="subnote"></span></div>
+    <div id="lower"></div>
+    <div id="outcome"></div>
+    <div class="caption"><p id="explain"></p><div class="sources" id="sources"></div></div>
+  </article>
+  <noscript><a href="연구도판.pdf">건축 기술 연구 도판 PDF</a></noscript>
+</main>
+<footer><span>건축 기술 연구　/　설계 모형과 기록 자료</span><a href="연구도판.pdf" target="_blank">연구 도판 PDF</a><a href="검토표.html">검토표</a><a href="archive/index.html">주거 배치 원도판</a><a href="experience/index.html">경험 기록</a></footer>
+</body></html>

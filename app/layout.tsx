@@ -8,7 +8,7 @@ const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/$/, "");
 const canonicalPath = `${basePath}/` || "/";
 
 const title = `${published.identity.name} | 건축 · BIM · AI 포트폴리오 | Seojun Kim`;
-const description = "김서준의 학력, 경력, 활동 및 수상과 건축·AI 프로젝트 8개를 소개합니다. 제조시설 건축부터 건물 에너지까지, 설계와 운영의 판단 기준을 직접 바꿔 보세요.";
+const description = "김서준의 학력, 경력, 활동 및 수상과 건축 기술 연구 4건과 기술 실험 8건을 소개합니다. 영암 작업대, CAD 도면 검증, 구경주역 공동주택과 입면을 도판으로 비교합니다.";
 
 export const metadata: Metadata = {
     metadataBase: new URL(siteUrl),

@@ -1,0 +1,363 @@
+{
+  "name": "영암 내업1공장 C1",
+  "metrics": {
+    "20": {
+      "geometryFrames": 123,
+      "all": 1371,
+      "samples": 1389,
+      "subhits": 1185,
+      "fineSamples": 578,
+      "fineBoth": [],
+      "fineNeither": [
+        [
+          864.75,
+          866.375
+        ],
+        [
+          1076.4375,
+          1076.75
+        ]
+      ],
+      "both": [],
+      "sha256": "dacb5fe62264dabb44ff418db85d0293ce973460e4ede034d12bc24af1c7b2af"
+    },
+    "21": {
+      "geometryFrames": 0,
+      "all": 0,
+      "samples": 1389,
+      "subhits": 0,
+      "fineSamples": 578,
+      "fineBoth": [
+        [
+          864.0,
+          866.0625
+        ],
+        [
+          1074.9375,
+          1077.0625
+        ]
+      ],
+      "fineNeither": [],
+      "both": [
+        [
+          864,
+          866
+        ],
+        [
+          1075,
+          1077
+        ]
+      ],
+      "sha256": "674df0ec8fd607dc4b4d2c44f9f5c83f099293c4509abee5c1a23f07b30546d2"
+    }
+  },
+  "units": {
+    "distance": "mm",
+    "angle": "deg",
+    "frames": "1-based",
+    "fps": 24
+  },
+  "condition": "F127~288 / SAT > 0.01 mm, Blender 5.2.2, 접점 0.2 mm 및 명목 폭 0.1 mm 이내",
+  "events": {
+    "seated": [
+      [
+        173,
+        1330
+      ]
+    ],
+    "flat": [
+      [
+        228,
+        1282
+      ]
+    ],
+    "turned": [
+      [
+        279,
+        1246
+      ]
+    ],
+    "engaged": [
+      [
+        252,
+        282
+      ],
+      [
+        1244,
+        1271
+      ]
+    ],
+    "closed": [
+      [
+        121,
+        291
+      ],
+      [
+        1242,
+        1369
+      ]
+    ],
+    "held": [
+      [
+        121,
+        291
+      ],
+      [
+        1242,
+        1369
+      ]
+    ],
+    "dual": [
+      [
+        583,
+        596
+      ],
+      [
+        861,
+        870
+      ],
+      [
+        1071,
+        1082
+      ]
+    ],
+    "rotating": [
+      [
+        254,
+        278
+      ],
+      [
+        1247,
+        1268
+      ]
+    ],
+    "gripCentreOffset": [
+      [
+        1,
+        107
+      ],
+      [
+        295,
+        1233
+      ],
+      [
+        1375,
+        1440
+      ]
+    ],
+    "forkRail": [
+      [
+        861,
+        870
+      ],
+      [
+        1071,
+        1082
+      ]
+    ],
+    "railDatum": [
+      [
+        861,
+        1082
+      ]
+    ],
+    "railClampNominal": [
+      [
+        864,
+        1077
+      ]
+    ],
+    "bothClampNominal": [
+      [
+        864,
+        866
+      ],
+      [
+        1075,
+        1077
+      ]
+    ],
+    "noReference": [],
+    "turnWithoutTool": [],
+    "turnWithoutGrip": [],
+    "toolPhaseMismatch": [],
+    "releaseBeforeIndex": []
+  },
+  "range": {
+    "first": 127,
+    "last": 288,
+    "frames": 162,
+    "held": 162,
+    "seated": 116,
+    "maxGrip": 0.0013,
+    "maxErrorSeated": 0.0003
+  },
+  "sourceHash": "dacb5fe62264dabb44ff418db85d0293ce973460e4ede034d12bc24af1c7b2af",
+  "revisionHash": "674df0ec8fd607dc4b4d2c44f9f5c83f099293c4509abee5c1a23f07b30546d2",
+  "videos": {
+    "revised": [
+      [
+        73,
+        324
+      ],
+      [
+        858,
+        873
+      ],
+      [
+        1069,
+        1085
+      ],
+      [
+        1213,
+        1392
+      ]
+    ],
+    "rerenderCount": 465,
+    "sourceContext": 975,
+    "version": "무음 웹 영상 · 조립 모형·분류 시험 수치는 원본 데이터 기준",
+    "full": {
+      "file": "media/Review21.mp4",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "60.000000",
+          "nb_frames": "1440"
+        }
+      ],
+      "sha256": "83041a7b9ce5bd7971531b0857c88b96a67b1e3249b10f01f72504bcc637c695"
+    },
+    "original": {
+      "file": "media/Film20.mp4",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "60.000000",
+          "nb_frames": "1440"
+        }
+      ],
+      "sha256": "c075eb56cfe7e7603ca4959cad71079c4bc8919e7bcd6acda1be572694787d17"
+    },
+    "excerpt": {
+      "file": "media/Assembly21_18s.mp4",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "avg_frame_rate": "24/1",
+          "start_time": "0.000000",
+          "duration": "18.000000",
+          "nb_frames": "432"
+        }
+      ],
+      "sha256": "61ce58aab609e92af1ebdb5d5125ae7a9f1756b2bfe60d0bec01ffe2121f3d5f"
+    }
+  },
+  "ai": {
+    "source": "e94d1aa00e831f94f75ad4475c5a5aa687a3cf44d2b600511adf5fec62537187",
+    "kind": "MLP 8-16-4 tanh sigmoid, Adam",
+    "classes": [
+      "축 정렬",
+      "공구 이격",
+      "이른 집게 해제",
+      "핀 회전 부족"
+    ],
+    "scale": [
+      0.22,
+      0.22,
+      0.25,
+      0.25,
+      0.55,
+      0.28,
+      0.7,
+      0.7
+    ],
+    "training": 4096,
+    "holdout": 1024,
+    "match": 1024,
+    "labels": [
+      {
+        "truePositive": 248,
+        "missed": 0,
+        "falsePositive": 0
+      },
+      {
+        "truePositive": 267,
+        "missed": 0,
+        "falsePositive": 0
+      },
+      {
+        "truePositive": 239,
+        "missed": 0,
+        "falsePositive": 0
+      },
+      {
+        "truePositive": 243,
+        "missed": 0,
+        "falsePositive": 0
+      }
+    ],
+    "stress": {
+      "cases": 768,
+      "neural": {
+        "match": 334,
+        "fp": 0,
+        "misses": 526
+      },
+      "rule": {
+        "match": 754,
+        "fp": 0,
+        "misses": 14
+      }
+    },
+    "final": {
+      "cases": 1536,
+      "neural": {
+        "match": 1518,
+        "fp": 1,
+        "misses": 17
+      },
+      "rule": {
+        "match": 1269,
+        "fp": 255,
+        "misses": 15
+      },
+      "both": {
+        "match": 1272,
+        "fp": 256,
+        "misses": 10
+      }
+    },
+    "training_v2": 8192,
+    "v2same": 974
+  },
+  "stress": {
+    "cases": 768,
+    "neural": {
+      "match": 334,
+      "fp": 0,
+      "misses": 526
+    },
+    "rule": {
+      "match": 754,
+      "fp": 0,
+      "misses": 14
+    }
+  },
+  "limits": "지정된 고정 지그 대 발판·캠의 표본 검사. 실제 강도·하중·실물 안전 미검증. AI는 합성 실험에만 적용."
+}

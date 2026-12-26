@@ -1,0 +1,305 @@
+{
+  "status": "PASS",
+  "findings": [],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ]
+      ],
+      "handle": "33",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          8000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          8000.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "handle": "35",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          8000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          4000.0
+        ],
+        [
+          12000.0,
+          4000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          8000.0
+        ],
+        [
+          0.0,
+          8000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "upper": [
+    12000.0,
+    8000.0
+  ],
+  "blocks": [
+    {
+      "handle": "40",
+      "xy": [
+        4000.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "42",
+      "xy": [
+        8400.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  ],
+  "refs": [],
+  "ends": [],
+  "gap": null,
+  "door": false,
+  "rawArea": 96.0,
+  "area": 96.0,
+  "printWalls": true,
+  "file": "02a.dxf",
+  "sha256": "6683596471771452a450609eb59d53a31defb00be635d7d387c60ee2cb8e9060",
+  "timesMs": [
+    9.216,
+    7.223,
+    7.022,
+    7.025,
+    6.886
+  ],
+  "reopen": {
+    "before": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "e49b9d3a9442f07f0972a6842ddcae51179445c239b822f93e99dc754590be56",
+      "objects": "d341b31629df2c238891163ef8459d5e200b3c7c3e4c2cd813146c26edf56e88",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "after": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "e49b9d3a9442f07f0972a6842ddcae51179445c239b822f93e99dc754590be56",
+      "objects": "d341b31629df2c238891163ef8459d5e200b3c7c3e4c2cd813146c26edf56e88",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": true,
+    "southLengthMm": 240.0,
+    "verified": true,
+    "sha256": "dcaaaea6a04fbaf03efade09c87d3aac1e292ffbdecde8caa9edb312230ea5de"
+  },
+  "totalMs": 80.663
+}

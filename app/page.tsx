@@ -9,6 +9,7 @@ import "../showcase/b2-cover.css";
 import "../showcase/labs.css";
 import "../showcase/cv.css";
 import "../showcase/study.css";
+import "../showcase/research.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;

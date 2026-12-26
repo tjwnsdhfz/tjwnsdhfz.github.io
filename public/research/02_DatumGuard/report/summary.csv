@@ -1,0 +1,13 @@
+﻿도면,정답,판정,판정 이유,개체 수,단위,재개방 일치,남측 벽 인쇄길이 mm,PDF 재검,중앙값 ms,sha256
+01a.dxf,PASS,PASS,북측 900 mm 빈 구간에 출입문 선과 회전호 일치,11,4,True,240.0,True,8.935,de939e4c661a3fddf3ab3e0885c7f6aaf80d853c8b3a1e9f7ecd0560688ae492
+01b.dxf,HOLD,HOLD,같은 900 mm 구간에 출입문 근거 누락,9,4,True,240.0,True,8.698,2df4af12b6f1ca8a294e31d2901624e0c90a6bff0f0216c947d8d3b3318a5f93
+02a.dxf,PASS,PASS,도면 단위 mm,8,4,True,240.0,True,7.025,6683596471771452a450609eb59d53a31defb00be635d7d387c60ee2cb8e9060
+02b.dxf,HOLD,HOLD,같은 좌표에 미터 단위 선언,8,6,True,240.0,True,8.053,99e91b65e6fb730b10859bf9230a73305619d55571ece362c753eb214bf6a95b
+03a.dxf,PASS,PASS,기준 원점 0 0,8,4,True,240.0,True,7.532,d60ec87a47881a34855b70584766e3da628c61f10844d03913ac4ed6b145db45
+03b.dxf,HOLD,HOLD,기준 원점에서 X 80000 Y -50000 mm 이동,8,4,True,240.0,True,7.847,76e72b379dad2d8280f01d5f6a0e9543904d7ee9ff77ce0f6fd1ef5fbce8a27c
+04a.dxf,PASS,PASS,두 C400 기둥 400×400 mm,8,4,True,240.0,True,7.116,82d409671b4efaa9e5591050b21c93c17c68c261ea252dd761ca871bbda7eba7
+04b.dxf,HOLD,HOLD,두 번째 기둥 X축 1.5배,8,4,True,240.0,True,8.599,771acc24f1e898d3eaf1ac4ba2e2a4afb32e2e7eabbf9f5836bd1f8f35f51fa4
+05a.dxf,PASS,PASS,연결된 참조 GRID의 DXF 존재,9,4,True,240.0,True,13.631,10ea4ce97d8d33a76a4ee0728499fe5e2ca1c2a9e15ede790592b30dd631da60
+05b.dxf,HOLD,HOLD,상대 경로의 외부참조 누락,9,4,True,240.0,True,7.322,d2eb347a8eb07c38443ac1677a9e6a7e355fe4caa44a5e3c56f1306906320a4a
+06a.dxf,PASS,PASS,A-WALL 출력 가능,8,4,True,240.0,True,7.258,336299b05ab9001b40ef697ddecbe150114099b14bb77da7e2ceaa66b8becfc7
+06b.dxf,HOLD,HOLD,벽 레이어가 플롯에서 제외됨,8,4,True,0,True,9.715,d58ecf8f2678c4977272063538fb8e9435c2c8e9e51c5af6e928c7f98fd1ecb7

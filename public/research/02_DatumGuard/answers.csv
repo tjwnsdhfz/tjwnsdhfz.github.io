@@ -1,0 +1,13 @@
+file,expected,code,reason
+01a.dxf,PASS,-,북측 900 mm 빈 구간에 출입문 선과 회전호 일치
+01b.dxf,HOLD,GAP,같은 900 mm 구간에 출입문 근거 누락
+02a.dxf,PASS,-,도면 단위 mm
+02b.dxf,HOLD,UNITS,같은 좌표에 미터 단위 선언
+03a.dxf,PASS,-,기준 원점 0 0
+03b.dxf,HOLD,ORIGIN,기준 원점에서 X 80000 Y -50000 mm 이동
+04a.dxf,PASS,-,두 C400 기둥 400×400 mm
+04b.dxf,HOLD,BLOCK,두 번째 기둥 X축 1.5배
+05a.dxf,PASS,-,연결된 참조 GRID의 DXF 존재
+05b.dxf,HOLD,XREF,상대 경로의 외부참조 누락
+06a.dxf,PASS,-,A-WALL 출력 가능
+06b.dxf,HOLD,PRINT,벽 레이어가 플롯에서 제외됨

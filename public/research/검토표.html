@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>건축 기술 연구 · 한 장 검토표</title>
+<link rel="stylesheet" href="research/base.css"><link rel="stylesheet" href="research/paper.css"><link rel="stylesheet" href="research/table.css">
+<script defer src="03_SiteRanker/data.js"></script><script defer src="03_SiteRanker/assets/plate.js"></script>
+<script defer src="research/table.js"></script>
+<link rel="icon" href="../favicon.ico"></head>
+<body>
+<nav><a href="index.html">건축 기술 연구</a><a href="연구도판.pdf">도판 6장</a><a href="검토표.pdf">검토표 PDF</a><button onclick="window.print()">인쇄</button></nav>
+<main class="review-sheet">
+<div class="running"><b>건축 기술 연구　/　분석 요약</b><span>2026. 12. 26.　　01–04</span></div>
+<h1>설계 변경과 검증 결과</h1>
+<p class="lead">모델에서 계산한 결과와 시험 자료를 구분해 네 연구의 비교 조건과 확인 범위를 정리했다.</p>
+<section><h2><b>01</b>영암 내업1공장 · 작업대 조립<small>SHIFT 04　 /　 C1</small></h2>
+<div class="table-main"><img src="01_SHIFT04/media/Film20/0196.jpg" alt="Film20 원본 F196 발판 전개"><div>
+<h3>기준 초과 표본　123 → 0 / 162</h3>
+<p>부싱 지름은 118 mm로 유지하고 받이를 117 mm에서 128 mm로 넓혔다. 발판·캠과 고정 지그의 겹침 깊이를 0.01 mm 기준으로 집계했다.</p>
+<p>핀 잠금 F279, 집게 열림 F292. 포크와 레일의 동시 닫힘은 왕로·복귀 각 0개에서 3개 정수 프레임으로 늘었다.</p></div></div>
+<p class="small-note">왼쪽은 Film20 원본 F196이다. 1,536건의 합성 분류 시험에서 신경망은 1,518건이 일치했다. 실제 체결력과 현장 성능은 확인하지 않았다.</p></section>
+<section><h2><b>02</b>합성 도면 6쌍 · 출입구와 누락선<small>DATUMGUARD　 /　 DXF</small></h2>
+<div class="table-main"><img src="02_DatumGuard/assets/door-normal.svg" alt="출입문 표기가 있는 도면 01a"><div>
+<h3>결함 검출 6 / 6　·　정상 오탐 0 / 6</h3>
+<p>같은 폭 900 mm의 틈에서 문짝과 회전호를 대조했다. 단위·좌표·블록·외부 참조·출력 조건을 추가해 개별 합성 도면 12개를 검사했다.</p>
+<p>재개방 12건과 PDF 72개 지점을 대조했다. 읽기·판정 시간은 60회 중앙값 8.191 ms로, 운영 서버는 시험에서 제외했다.</p></div></div></section>
+<section><h2><b>03</b>구경주역 공동주택 · 6동 77세대<small>SITE RANKER　 /　 GJ2065</small></h2>
+<div class="table-main"><div id="gj"></div><div class="tablewrap"><table class="tab"><thead><tr><th>배치안</th><th>일조 (h)</th><th>그늘 (%)</th><th>보행 (m)</th></tr></thead>
+<tbody id="results"></tbody></table></div></div>
+<p class="small-note">연면적 7,292.93 m²를 고정했다. 왼쪽은 B안이다. 동지 일조와 하지 통로 그늘은 기후 파일 없이 계산했다. 출입 위치는 가정했으며 법정 일조를 판정하지 않는다.</p>
+</section>
+<section><h2><b>04</b>한국과학기술회관 2관 · 유리 구간 추정<small>CONTEXT-BIM　 /　 004</small></h2>
+<div class="table-main"><img src="../context/perspective.svg" alt="한국과학기술회관 2관 도로측 입면"><div>
+<h3>기존 후보 11개　·　시연 채택 3개</h3>
+<p>공개용 도해에 기존 시연의 후보 위치를 표시했다. 폭 9,890 mm를 가정해 계산한 후보 004의 추정 폭은 779.71 mm다.</p>
+<p>실측 0건, 승인 0건이다. 측정 근거 확인 및 이력 복구를 시험했으며 Revit 문서는 변경하지 않았다.</p></div></div></section>
+<footer class="bottom"><span>자료　연구도판 1–6쪽 및 각 실험의 원본 모델·도면·시연 기록</span><b>한 장 검토표　 /　 01</b></footer>
+</main></body></html>

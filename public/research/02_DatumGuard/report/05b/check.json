@@ -1,0 +1,318 @@
+{
+  "status": "HOLD",
+  "findings": [
+    {
+      "code": "XREF",
+      "note": "허용된 상대 경로에서 참조 DXF를 열 수 없습니다.",
+      "handle": "47",
+      "action": "누락된 파일을 합의한 상대 경로로 모아 다시 연다. 손상 여부와 실제 내용도 별도로 확인한다."
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ]
+      ],
+      "handle": "33",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          8000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          8000.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "handle": "35",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          8000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          4000.0
+        ],
+        [
+          12000.0,
+          4000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": true
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          8000.0
+        ],
+        [
+          0.0,
+          8000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "upper": [
+    12000.0,
+    8000.0
+  ],
+  "blocks": [
+    {
+      "handle": "40",
+      "xy": [
+        4000.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "42",
+      "xy": [
+        8400.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "path": "refs/grid-rev.dxf",
+      "ok": false,
+      "sha256": null
+    }
+  ],
+  "ends": [],
+  "gap": null,
+  "door": false,
+  "rawArea": 96.0,
+  "area": 96.0,
+  "printWalls": true,
+  "file": "05b.dxf",
+  "sha256": "d2eb347a8eb07c38443ac1677a9e6a7e355fe4caa44a5e3c56f1306906320a4a",
+  "timesMs": [
+    6.523,
+    7.536,
+    7.322,
+    9.361,
+    6.714
+  ],
+  "reopen": {
+    "before": {
+      "count": 9,
+      "allCount": 13,
+      "units": 4,
+      "coordinates": "6ba745f026103f5af85b2fe114d5ff39b5cf9e72a55f24649314bdcced019c0f",
+      "objects": "b74a3ecc63eae8e67bbbbddb978e4544c2f15b87e299e508957a49102047417b",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "after": {
+      "count": 9,
+      "allCount": 13,
+      "units": 4,
+      "coordinates": "6ba745f026103f5af85b2fe114d5ff39b5cf9e72a55f24649314bdcced019c0f",
+      "objects": "b74a3ecc63eae8e67bbbbddb978e4544c2f15b87e299e508957a49102047417b",
+      "layers": "c82527a992e9980661e6ac9a81fb4b426b6a2977d5c42c9a8ef6d31161fa004a"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": true,
+    "southLengthMm": 240.0,
+    "verified": true,
+    "sha256": "dc1a7c87db362b6eb5a1eba6029c8381f49e494efb4bbfab6b82bef98ab793e9"
+  },
+  "totalMs": 83.685
+}

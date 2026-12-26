@@ -286,7 +286,7 @@ const actions={
   'modu-brain':'원본 회의록 실험',
 };
 
-function board(item,spec,k) {
+function board(item,spec,k,researchLink=() => "") {
   const result=spec.run(k);
   const {left,right,finding,delta,trace}=result;
   const {slug,name,number,tag}=item;
@@ -312,7 +312,7 @@ function board(item,spec,k) {
     <div class="study-pair">${comparison(left,1)}${comparison(right,2)}</div>
     <div class="study-finding"><p>${esc(finding)}</p><strong>${esc(delta)}</strong></div>
     ${primary?threshold(k):''}
-    <div class="study-links"><a class="direct" href="labs/${slug}/index.html?study=${k+1}" data-demo="run-${slug}">${actions[slug]} ${ext}</a>
+    <div class="study-links">${researchLink(slug)}<a class="direct" href="labs/${slug}/index.html?study=${k+1}" data-demo="run-${slug}">${actions[slug]} ${ext}</a>
       ${link('https://github.com/tjwnsdhfz/tjwnsdhfz.github.io/blob/main/public/labs/'+slug+'/study.js','비교 코드')}
       ${link('https://github.com/tjwnsdhfz/'+slug,'GitHub')}</div>
     ${primary?'':traceTable(trace)}
@@ -323,7 +323,7 @@ function board(item,spec,k) {
     </details>`;
 }
 
-export function bindGallery(root) {
+export function bindGallery(root,researchLink) {
   const atlas=root.querySelector('.atlas');
   const stage=atlas.querySelector('.atlas-stage');
   const filters=[...atlas.querySelectorAll('[data-filter]')];
@@ -364,7 +364,7 @@ export function bindGallery(root) {
         if (seq!==revision || !atlas.isConnected) return;
       }
       const wasOpen=stage.querySelector('.study-notes')?.open && stage.dataset.slug===item.slug;
-      const markup=board(item,globalThis.LabStudies[item.slug],n);
+      const markup=board(item,globalThis.LabStudies[item.slug],n,researchLink);
       // The headline enters once per study. A new condition only replays the changed form.
       stage.dataset.enter=stage.dataset.slug===item.slug?'choice':'study';
       stage.innerHTML=markup;

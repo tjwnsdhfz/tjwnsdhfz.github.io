@@ -1,0 +1,312 @@
+{
+  "status": "HOLD",
+  "findings": [
+    {
+      "code": "PRINT",
+      "note": "A-WALL 레이어가 출력되지 않습니다.",
+      "handle": "33",
+      "action": "의도적으로 숨긴 레이어인지 확인하고 벽을 포함해 다시 출력한다. PDF 벽 위치를 재검사한다."
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          12000.0,
+          0.0
+        ]
+      ],
+      "handle": "33",
+      "plot": false
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          0.0
+        ],
+        [
+          12000.0,
+          8000.0
+        ]
+      ],
+      "handle": "34",
+      "plot": false
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          0.0,
+          8000.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "handle": "35",
+      "plot": false
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          0.0
+        ],
+        [
+          4000.0,
+          8000.0
+        ]
+      ],
+      "handle": "36",
+      "plot": false
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          4000.0,
+          4000.0
+        ],
+        [
+          12000.0,
+          4000.0
+        ]
+      ],
+      "handle": "37",
+      "plot": false
+    },
+    {
+      "kind": "wall",
+      "points": [
+        [
+          12000.0,
+          8000.0
+        ],
+        [
+          0.0,
+          8000.0
+        ]
+      ],
+      "handle": "38",
+      "plot": false
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          3800.0
+        ],
+        [
+          4200.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          4200.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          4200.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          3800.0,
+          4200.0
+        ],
+        [
+          3800.0,
+          3800.0
+        ]
+      ],
+      "handle": "40",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          3800.0
+        ],
+        [
+          8600.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8600.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          4200.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    },
+    {
+      "kind": "column",
+      "points": [
+        [
+          8200.0,
+          4200.0
+        ],
+        [
+          8200.0,
+          3800.0
+        ]
+      ],
+      "handle": "42",
+      "plot": true
+    }
+  ],
+  "units": 4,
+  "origin": [
+    0.0,
+    0.0
+  ],
+  "upper": [
+    12000.0,
+    8000.0
+  ],
+  "blocks": [
+    {
+      "handle": "40",
+      "xy": [
+        4000.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    },
+    {
+      "handle": "42",
+      "xy": [
+        8400.0,
+        4000.0
+      ],
+      "size": [
+        400.0,
+        400.0
+      ],
+      "scale": [
+        1,
+        1
+      ]
+    }
+  ],
+  "refs": [],
+  "ends": [],
+  "gap": null,
+  "door": false,
+  "rawArea": 96.0,
+  "area": 96.0,
+  "printWalls": false,
+  "file": "06b.dxf",
+  "sha256": "d58ecf8f2678c4977272063538fb8e9435c2c8e9e51c5af6e928c7f98fd1ecb7",
+  "timesMs": [
+    9.715,
+    11.087,
+    9.096,
+    10.728,
+    8.269
+  ],
+  "reopen": {
+    "before": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "e49b9d3a9442f07f0972a6842ddcae51179445c239b822f93e99dc754590be56",
+      "objects": "d341b31629df2c238891163ef8459d5e200b3c7c3e4c2cd813146c26edf56e88",
+      "layers": "93de81dd4c5bd6592e77c886a717723e704a63d1aa1570ba0b8760d4f4b2eee4"
+    },
+    "after": {
+      "count": 8,
+      "allCount": 12,
+      "units": 4,
+      "coordinates": "e49b9d3a9442f07f0972a6842ddcae51179445c239b822f93e99dc754590be56",
+      "objects": "d341b31629df2c238891163ef8459d5e200b3c7c3e4c2cd813146c26edf56e88",
+      "layers": "93de81dd4c5bd6592e77c886a717723e704a63d1aa1570ba0b8760d4f4b2eee4"
+    },
+    "equal": true,
+    "reviewEqual": true
+  },
+  "pdf": {
+    "pages": 1,
+    "sheetMm": [
+      420.0,
+      297.0
+    ],
+    "wallStroke": false,
+    "southLengthMm": 0,
+    "verified": true,
+    "sha256": "04516a5e168f95c75b39adc3f378787b10bba36722ee119c1603e8054d0047a6"
+  },
+  "totalMs": 88.25
+}

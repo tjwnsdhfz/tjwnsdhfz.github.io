@@ -10,6 +10,7 @@ import "../showcase/labs.css";
 import "../showcase/cv.css";
 import "../showcase/study.css";
 import "../showcase/research.css";
+import "../showcase/plates.css";
 
 export default function Home() {
   const content = PUBLISHED_PORTFOLIO_CONTENT;

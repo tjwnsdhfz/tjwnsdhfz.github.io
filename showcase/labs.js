@@ -28,7 +28,7 @@ export function homeLabs(icon) {
         <div class="cv-work-links">
          ${water?`<a href="#water">사례 읽기 ${icon('right')}</a>`:''}
          ${['greenmiles-mvp','modu-brain'].includes(slug)?`<a href="#${slug.replace('-mvp','')}">기획 자료 ${icon('right')}</a>`:''}
-         <a href="#labs/${slug}">비교 실험 ${icon('right')}</a>
+         <a href="#labs/${slug}">비교 도판 ${icon('right')}</a>
          <a href="labs/${slug}/index.html" data-demo="case-${slug}">${water?'100일 물 수지 실험':'직접 조작'} ${icon('up')}</a>
          <a href="https://github.com/tjwnsdhfz/${slug}" target="_blank" rel="noopener">GitHub ${icon('up')}</a>
         </div>

@@ -177,7 +177,7 @@ function caseRow(work, i) {
       </div>
       <div class="links">
         <a href="#${work.id}" class="case-link">사례 읽기 ${icon('right')}</a>
-        <a href="#labs/${slug}" class="line">비교 실험 ${icon('right')}</a>
+        <a href="#labs/${slug}" class="line">비교 도판 ${icon('right')}</a>
         <a href="labs/${slug}/index.html" class="line" data-demo="case-${slug}">${lab} ${icon('up')}</a>
         ${researchLink(slug)}
         ${out('https://github.com/tjwnsdhfz/'+slug, 'GitHub','line')}
@@ -195,8 +195,8 @@ function caseRow(work, i) {
 
 function index(own = false) {
   return `<section id="projects" class="wrap listing ${own ? 'own' : ''}">
-    ${own?`<div class="cv-title"><h1>프로젝트</h1><a href="#labs">시각화 모아보기 ${icon('right')}</a></div>`:cvTitle('projects',`<a href="#labs">기술 실험 8개 비교하기 ${icon('right')}</a>`)}
-    <p class="cv-projtext">제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 Codex를 활용했습니다. 프로젝트별 실험에서 조건을 직접 바꿔 볼 수 있습니다.</p>
+    ${own?`<div class="cv-title"><h1>프로젝트</h1><a href="#labs">기술 실험 도판 8개 ${icon('right')}</a></div>`:cvTitle('projects',`<a href="#labs">기술 실험 8개 비교하기 ${icon('right')}</a>`)}
+    <p class="cv-projtext">제가 검토할 문제와 비교 조건을 정하고, 코드 작성과 테스트에 Codex를 활용했습니다. Claude와 함께 실험 화면을 구성했습니다. 각 도판에서 세 가지 조건을 비교할 수 있습니다.</p>
     ${researchShelf()}
     ${works.map(caseRow).join('')}
     ${homeLabs(icon)}

@@ -1,0 +1,287 @@
+/* 연구 도판. study.css, research.css 다음에 불러온다. */
+#folio .atlas {
+  --navy:#172938; --muted:#526578; --grid:#cfdbe5; --blue:#055ce6;
+  color:var(--navy);
+  font-family:var(--rs-face,Pretendard,Arial,"Malgun Gothic",sans-serif);
+  font-variant-numeric:tabular-nums;
+}
+#folio .atlas button { font-family:inherit; border-radius:0; }
+#folio .atlas :focus-visible { outline:2px solid #055ce6; outline-offset:3px; }
+
+/* 색인 */
+#folio .atlas .study-filters button { min-height:44px; box-shadow:none; border-bottom:2px solid transparent; }
+#folio .atlas .study-filters button[aria-pressed="true"] { box-shadow:none; border-bottom-color:var(--blue); color:var(--blue); }
+#folio .atlas .atlas-home { min-height:44px; }
+#folio .atlas .lab-card[aria-current] div { font-weight:700; }
+#folio .atlas .lab-card:focus-visible { outline-offset:-2px; }
+
+/* 도판 머리 */
+#folio .atlas .pl-sheet { display:flex; flex-direction:column; min-width:0; reading-flow:flex-visual; }
+#folio .atlas .pl-sheet > * { min-width:0; }
+#folio .atlas .pl-head { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:8px 32px; padding:26px 0 20px; }
+#folio .atlas .pl-id { position:relative; padding-left:18px; min-width:0; }
+#folio .atlas .pl-id::before { content:""; position:absolute; left:0; top:3px; width:3px; height:42px; background:var(--blue); }
+#folio .atlas .pl-no { font-size:14px; line-height:1.5; font-weight:500; color:var(--muted); }
+#folio .atlas .pl-no b { margin-right:8px; font-weight:700; color:var(--navy); }
+#folio .atlas .pl-no span { margin-left:8px; }
+#folio .atlas .pl-id h2 { margin:2px 0 0; max-width:34em; font-size:26px; line-height:1.36; font-weight:700; letter-spacing:-.03em; color:var(--navy); text-wrap:pretty; }
+#folio .atlas .pl-scope { margin-top:4px; font-size:14px; line-height:1.55; color:var(--muted); }
+#folio .atlas .pl-now { display:flex; align-items:baseline; gap:5px; font-size:14px; line-height:1.3; color:var(--muted); white-space:nowrap; }
+#folio .atlas .pl-now b { margin-left:5px; font-size:26px; line-height:1.1; font-weight:700; color:var(--blue); }
+
+/* 조건 선택 */
+#folio .atlas .sheet-options.pl-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid var(--navy); border-bottom:1px solid var(--grid); }
+#folio .atlas .sheet-options.pl-options button {
+  position:relative; display:flex; align-items:baseline; gap:10px; min-width:0; min-height:48px; padding:13px 14px;
+  border:0; border-left:1px solid var(--grid); background:transparent; box-shadow:none;
+  font-size:15px; line-height:1.45; font-weight:550; text-align:left; color:var(--navy);
+}
+#folio .atlas .sheet-options.pl-options button:first-child { border-left:0; }
+#folio .atlas .sheet-options.pl-options button span { flex:none; font-size:13px; font-weight:600; color:var(--muted); }
+#folio .atlas .sheet-options.pl-options button:hover { color:var(--blue); }
+#folio .atlas .sheet-options.pl-options button[aria-pressed="true"] { background:transparent; color:var(--blue); font-weight:700; }
+#folio .atlas .sheet-options.pl-options button[aria-pressed="true"] span { color:var(--blue); }
+#folio .atlas .sheet-options.pl-options button[aria-pressed="true"]::before { content:""; position:absolute; inset:-1px 0 auto; height:3px; background:var(--blue); }
+
+/* 그림 1: A·B 도해 */
+#folio .atlas .pl-plate { padding-top:22px; }
+#folio .atlas .study-pair { gap:0; padding:0; }
+#folio .atlas .study-side { border-top:0; padding-right:20px; }
+#folio .atlas .study-side:nth-child(2) { padding:0 0 0 20px; border-left:1px solid var(--grid); }
+#folio .atlas .study-side figcaption { gap:9px; padding:0; font-size:15px; line-height:1.5; font-weight:650; color:var(--navy); }
+#folio .atlas .study-side figcaption span { font-size:15px; font-weight:750; color:var(--navy); }
+#folio .atlas .study-side:nth-child(2) figcaption span { color:var(--blue); }
+#folio .atlas .study-image { padding:12px 0 14px; }
+#folio .atlas .study-side dl { display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:flex-start; gap:10px 24px; padding:10px 0 0; background:transparent; border-top:1px solid var(--grid); }
+#folio .atlas .study-side dl div { flex:1 1 104px; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:1px; }
+#folio .atlas .study-side dt { font-size:13px; line-height:1.5; font-weight:500; color:var(--muted); }
+#folio .atlas .study-side dd { font-size:20px; line-height:1.35; font-weight:700; letter-spacing:-.025em; color:var(--navy); }
+#folio .atlas .study-side:nth-child(2) dd { color:var(--blue); }
+
+/* 그림과 표 캡션 */
+#folio .atlas .pl-cap { display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 24px; margin:0; padding:14px 0 0; font-size:13.5px; line-height:1.6; font-weight:450; color:var(--muted); }
+#folio .atlas .pl-cap > span:first-child { flex:0 1 auto; min-width:0; max-width:68ch; }
+#folio .atlas .pl-cap b { margin-right:6px; font-weight:700; color:var(--navy); }
+#folio .atlas .pl-unit { color:var(--muted); }
+
+/* 결과와 표 1 */
+#folio .atlas .pl-result { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:24px 40px; margin-top:28px; padding-top:20px; border-top:1px solid var(--navy); }
+#folio .atlas .study-finding { display:block; padding:0; border-bottom:0; }
+#folio .atlas .study-finding p { max-width:32em; font-size:18px; line-height:1.62; font-weight:600; letter-spacing:-.025em; }
+#folio .atlas .study-finding strong { display:block; margin-top:12px; font-size:22px; line-height:1.35; font-weight:700; letter-spacing:-.03em; white-space:normal; color:var(--blue); }
+#folio .atlas .pl-table { min-width:0; }
+#folio .atlas .pl-table .pl-cap { padding:0 0 6px; }
+#folio .atlas .study-log { margin-bottom:0; }
+#folio .atlas .study-log :is(td,th) { font-size:14px; line-height:1.45; border-bottom-color:var(--grid); }
+#folio .atlas .study-log thead th { font-size:13px; color:var(--muted); border-bottom-color:var(--navy); }
+
+/* 그림 2 자리. 그래프 내부 스타일은 comparisonPlot이 가진다. */
+#folio .atlas .pl-slot { margin-top:28px; padding-top:20px; border-top:1px solid var(--grid); }
+
+/* 그림 3: 틈 크기별 면적 */
+#folio .atlas .pl-steps { margin-top:28px; padding-top:20px; border-top:1px solid var(--grid); }
+#folio .atlas .threshold { padding:0; }
+#folio .atlas .threshold h3 { font-size:16px; line-height:1.5; font-weight:700; }
+#folio .atlas .threshold-top small { font-size:13.5px; }
+#folio .atlas .threshold li > div { height:132px; border-bottom:1px solid var(--navy); }
+#folio .atlas .threshold li i { box-sizing:border-box; width:calc(100% - 16px); background:var(--grid); border:0; }
+#folio .atlas .threshold li b { font-weight:600; }
+#folio .atlas .threshold .partial i { background:#fff; border:1px solid var(--muted); border-bottom:0; }
+#folio .atlas .threshold .marked i { background:var(--blue); }
+#folio .atlas .threshold .partial.marked i { background:#fff; border:3px solid var(--blue); border-bottom:0; }
+#folio .atlas .threshold .marked :is(b,span),
+#folio .atlas .threshold .partial.marked :is(b,span) { color:var(--blue); font-weight:700; }
+
+/* 검증 방법과 유의점 */
+#folio .atlas .pl-basis { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 40px; margin-top:28px; padding:18px 0 24px; border-top:1px solid var(--navy); }
+#folio .atlas .pl-basis dt { font-size:14px; line-height:1.5; font-weight:700; color:var(--navy); }
+#folio .atlas .pl-basis dd { margin-top:4px; max-width:62ch; font-size:15px; line-height:1.7; color:var(--navy); }
+
+/* 실험 실행, 원자료, 내려받기 */
+#folio .atlas .study-links { gap:4px 24px; padding:12px 0; border-top:1px solid var(--grid); }
+#folio .atlas .study-links a { font-size:14px; }
+#folio .atlas .study-links a.direct { margin-right:0; min-height:46px; padding:0 18px; border-radius:0; font-size:15px; }
+#folio .atlas .pl-files { display:flex; flex-wrap:wrap; gap:0 24px; margin-left:auto; }
+
+/* 접는 항목 */
+#folio .atlas .study-notes summary,
+#folio .atlas .pl-graphic summary { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:48px; padding:10px 0; list-style:none; font-size:15px; line-height:1.5; font-weight:600; color:var(--navy); }
+#folio .atlas .pl-graphic summary::-webkit-details-marker { display:none; }
+#folio .atlas .pl-graphic summary::after { content:'+'; font-size:20px; color:var(--blue); }
+#folio .atlas .pl-graphic[open] summary::after { content:'−'; }
+#folio .atlas :is(.study-notes,.pl-graphic) summary:hover { color:var(--blue); }
+#folio .atlas .pl-graphic { order:9; border-bottom:1px solid var(--grid); }
+
+/* 기존 표제 그래픽. 구성은 그대로 두고 글자 크기만 새 폭에 맞춘다. */
+#folio .atlas .pl-graphic-body { --navy:#172f44; --blue:#085ee4; container-type:inline-size; overflow:clip; margin-bottom:20px; padding:0 24px; }
+#folio .atlas .pl-graphic .kv { --k:min(calc(var(--cap)*var(--shrink)),calc(min(100cqi,944px)/var(--em))); padding-top:24px; }
+#folio .atlas .pl-graphic .kv[data-lay="under"] { --k:min(calc(var(--cap)*var(--shrink)),calc(100cqi/var(--em))); }
+#folio .atlas .pl-graphic .kv:not([data-lay="under"]) .kv-board { max-width:944px; }
+
+/* 넓은 화면: 옆 색인 */
+@media(min-width:1200px) {
+  #folio .atlas { display:grid; grid-template-columns:196px minmax(0,1fr); column-gap:44px; align-items:start; }
+  #folio .atlas .atlas-index { position:sticky; top:12px; display:block; padding-top:22px; }
+  #folio .atlas #lab-directory { display:block; }
+  #folio .atlas .study-filters { gap:16px; margin-top:6px; }
+  #folio .atlas .atlas-index nav { display:block; border-top:1px solid var(--navy); border-bottom:0; }
+  #folio .atlas .atlas-index .lab-card { max-width:none; grid-template-columns:27px minmax(0,1fr); padding:8px 0 8px 12px; border-bottom:1px solid var(--grid); font-size:14.5px; font-weight:600; }
+  #folio .atlas .atlas-index .lab-card[aria-current]::before { inset:10px auto 10px 0; width:3px; height:auto; }
+  #folio .atlas .atlas-home { margin-top:4px; }
+}
+@media(min-width:1200px) and (max-height:660px) {
+  #folio .atlas .atlas-index { position:static; }
+}
+
+@media(max-width:980px) {
+  #folio .atlas .pl-graphic .kv,
+  #folio .atlas .pl-graphic .kv[data-lay="under"] { --k:min(var(--cap),calc(100cqi/var(--m))); }
+  #folio .atlas .atlas-index { border-bottom:1px solid var(--grid); }
+  #folio .atlas .pl-head { padding-top:20px; }
+  #folio .atlas .pl-result { grid-template-columns:minmax(0,1fr); }
+  #folio .atlas .pl-files { margin-left:0; }
+}
+
+/* 도해 안 글자를 읽을 수 있도록 태블릿 세로부터 위아래로 놓는다. */
+@media(max-width:860px) {
+  #folio .atlas .study-pair { grid-template-columns:minmax(0,1fr); }
+  #folio .atlas .study-side { padding-right:0; }
+  #folio .atlas .study-side:nth-child(2) { margin-top:22px; padding:18px 0 0; border-left:0; border-top:1px solid var(--grid); }
+}
+
+@media(max-width:760px) {
+  #folio .atlas .pl-head { gap:6px 16px; padding:16px 0; }
+  #folio .atlas .pl-id { padding-left:14px; }
+  #folio .atlas .pl-id h2 { font-size:22px; }
+  #folio .atlas .pl-now b { font-size:22px; }
+  #folio .atlas .pl-plate { padding-top:18px; }
+  #folio .atlas .study-finding p { font-size:17px; }
+  #folio .atlas .study-finding strong { font-size:20px; }
+  #folio .atlas .study-log :is(td,th) { font-size:13px; }
+  #folio .atlas .threshold li > div { height:112px; }
+  #folio .atlas .threshold li i { width:calc(100% - 6px); }
+  #folio .atlas .pl-basis { grid-template-columns:minmax(0,1fr); }
+  #folio .atlas .study-links { gap:4px 20px; }
+  #folio .atlas .study-links a.direct { flex:1 0 100%; justify-content:center; }
+  #folio .atlas .pl-files { flex:1 0 100%; gap:0 20px; }
+  #folio .atlas .pl-graphic-body { padding:0 16px; }
+}
+
+@media(max-width:560px) {
+  #folio .atlas .pl-head { grid-template-columns:minmax(0,1fr); }
+  #folio .atlas .pl-now { padding-left:14px; }
+  #folio .atlas .sheet-options.pl-options { grid-template-columns:minmax(0,1fr); }
+  #folio .atlas .sheet-options.pl-options button { min-height:46px; padding:11px 14px; border-left:0; border-top:1px solid var(--grid); }
+  #folio .atlas .sheet-options.pl-options button:first-child { border-top:0; }
+  #folio .atlas .sheet-options.pl-options button[aria-pressed="true"]::before { inset:0 auto 0 0; width:3px; height:auto; }
+}
+#folio .atlas .cp-figure{display:block;width:100%;min-width:0;max-width:none;margin:32px 0 0;padding:0;border:0;border-radius:0;background:#fff;box-shadow:none;color:#172938;font:400 14px/1.5 Pretendard,Arial,"Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-align:left;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact;container:cp / inline-size}
+#folio .atlas .cp-figure *{box-sizing:border-box}
+
+#folio .atlas .cp-cap{display:flex;align-items:baseline;justify-content:space-between;gap:16px;width:auto;margin:0;padding:0 0 12px;border:0;border-bottom:1px solid #172938;background:none;color:#172938;font-size:15px;line-height:1.4;text-align:left}
+#folio .atlas .cp-title{position:relative;min-width:0;padding-left:12px;font-weight:700;text-wrap:pretty}
+#folio .atlas .cp-title::before{content:"";position:absolute;left:0;top:.2em;height:1em;border-left:2px solid #055ce6}
+#folio .atlas .cp-now{flex:none;color:#055ce6;font-size:13px;font-weight:650;white-space:nowrap}
+
+#folio .atlas .cp-table{display:block;width:100%;margin:0;padding:0}
+#folio .atlas .cp-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"name name" "a b" "plot plot";column-gap:16px;margin:0;padding:12px 0 0;border:0;border-bottom:1px solid #cfdbe5;background:none}
+#folio .atlas .cp-head{grid-template-areas:"a b";align-items:end;padding:10px 0 8px}
+#folio .atlas .cp-name{grid-area:name;position:relative;min-width:0;padding:0 0 4px 12px;color:#172938;font-size:14px;line-height:1.45}
+#folio .atlas .cp-head .cp-name{grid-area:auto;position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#folio .atlas .cp-choice{display:block;font-weight:600}
+#folio .atlas .cp-no{display:inline-block;min-width:1.25em;color:#526578;font-weight:500}
+#folio .atlas .cp-val{min-width:0;padding:0 0 6px}
+#folio .atlas .cp-a{grid-area:a;padding-left:12px}
+#folio .atlas .cp-b{grid-area:b}
+#folio .atlas .cp-head .cp-val{padding-bottom:0}
+#folio .atlas .cp-series{display:flex;align-items:baseline;gap:7px;color:#172938;font-size:13px;font-weight:600;line-height:1.4}
+#folio .atlas .cp-num{display:flex;align-items:baseline;gap:7px;color:#172938;font-size:16px;font-weight:650;line-height:1.4;white-space:nowrap}
+#folio .atlas .cp-sub{display:block;color:#526578;font-size:12px;font-weight:400;line-height:1.45}
+
+#folio .atlas .cp-plot{grid-area:plot;position:relative;min-width:0;min-height:38px;color:#526578}
+#folio .atlas .cp-track{position:absolute;inset:0 20px}
+#folio .atlas .cp-tick{position:absolute;top:0;bottom:0;width:0;margin-left:-.5px;border-left:1px solid #cfdbe5}
+#folio .atlas .cp-tick.cp-zero{border-left-color:#526578}
+#folio .atlas .cp-link{position:absolute;top:50%;height:0;margin-top:-.75px;border-top:1.5px solid currentColor}
+
+#folio .atlas .cp-key{display:inline-block;flex:none;color:#526578}
+#folio .atlas .cp-head .cp-key{color:#172938}
+#folio .atlas .cp-sq,#folio .atlas .cp-void{width:10px;height:10px;border:1.5px solid currentColor;border-radius:0;background:#fff}
+#folio .atlas .cp-full{width:10px;height:10px;border:1.5px solid currentColor;border-radius:0;background:currentColor}
+#folio .atlas .cp-dot{width:8px;height:8px;border:4px solid currentColor;border-radius:50%}
+#folio .atlas .cp-mark{position:absolute;top:50%;transform:translate(-50%,-50%)}
+#folio .atlas .cp-sq.cp-tie{width:14px;height:14px}
+#folio .atlas .cp-dot.cp-tie{width:6px;height:6px;border-width:3px}
+#folio .atlas .cp-seg{position:absolute;top:50%;height:16px;margin-top:-8px}
+
+#folio .atlas .cp-on .cp-name::before{content:"";position:absolute;left:0;top:.2em;height:1.05em;border-left:2px solid #055ce6}
+#folio .atlas .cp-on .cp-choice{color:#055ce6;font-weight:700}
+#folio .atlas .cp-on .cp-no,#folio .atlas .cp-on .cp-num,#folio .atlas .cp-on .cp-key,#folio .atlas .cp-on .cp-plot{color:#055ce6}
+#folio .atlas .cp-on .cp-num{font-weight:700}
+
+#folio .atlas .cp-axis{margin-top:-1px;padding:0;border-bottom:0}
+#folio .atlas .cp-axis .cp-plot{min-height:0;padding-top:27px}
+#folio .atlas .cp-axis .cp-track{border-top:1px solid #526578}
+#folio .atlas .cp-axis .cp-tick{bottom:auto;height:5px;border-left-color:#526578}
+#folio .atlas .cp-label{position:absolute;top:7px;transform:translateX(-50%);color:#526578;font-size:12px;line-height:1.4;white-space:nowrap}
+#folio .atlas .cp-label.cp-zero{color:#172938;font-weight:650}
+#folio .atlas .cp-unit{color:#526578;font-size:12px;line-height:1.5;text-align:center}
+#folio .atlas .cp-note{max-width:none;margin:10px 0 0;padding:0;color:#526578;font-size:12.5px;line-height:1.55}
+#folio .atlas .cp-note+.cp-note{margin-top:2px}
+
+@container cp (min-width:760px){
+  #folio .atlas .cp-row{grid-template-columns:168px 124px minmax(0,1fr) 148px;grid-template-areas:"name a plot b";align-items:center;padding:0}
+  #folio .atlas .cp-head{align-items:end;padding:10px 0}
+  #folio .atlas .cp-name{padding:10px 0 10px 12px}
+  #folio .atlas .cp-head .cp-name{grid-area:name;position:static;width:auto;height:auto;padding:0 0 0 12px;overflow:visible;clip-path:none;font-size:13px;font-weight:600;line-height:1.4}
+  #folio .atlas .cp-val{padding:10px 0}
+  #folio .atlas .cp-head .cp-val{padding:0}
+  #folio .atlas .cp-a{text-align:right}
+  #folio .atlas .cp-a .cp-series,#folio .atlas .cp-a .cp-num{justify-content:flex-end}
+  #folio .atlas .cp-num .cp-key{display:none}
+  #folio .atlas .cp-plot{align-self:stretch;min-height:58px}
+  #folio .atlas .cp-on .cp-name::before{top:calc(10px + .2em)}
+}
+
+@media print{
+  #folio .atlas .cp-figure{break-inside:avoid;page-break-inside:avoid}
+  #folio .atlas .cp-cap{break-after:avoid}
+}
+
+#folio .atlas .pl-tools{display:grid;justify-items:end;gap:6px}
+#folio .atlas .pl-tools a,#folio .atlas .pl-directory-links a,#folio .atlas .pl-turn a{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-size:14px;font-weight:620;color:var(--blue)}
+#folio .atlas .pl-tools a:hover,#folio .atlas .pl-directory-links a:hover,#folio .atlas .pl-turn a:hover{text-decoration:underline;text-underline-offset:4px}
+#folio .atlas .pl-directory-links{display:flex;align-items:center;gap:14px;justify-content:space-between}
+#folio .atlas .pl-directory-links .atlas-home{color:var(--muted);margin:0}
+#folio .atlas .pl-slot{margin-top:18px;padding-top:18px}
+#folio .atlas .pl-slot .cp-figure{margin-top:0}
+#folio .atlas .cp-row button.cp-choice{padding:0;color:inherit;font:inherit;font-weight:620;text-align:left;min-height:42px;text-decoration:underline;text-decoration-color:#b6c6d6;text-underline-offset:4px}
+#folio .atlas .cp-row button.cp-choice:is(:hover,:focus-visible,[aria-pressed="true"]){color:var(--blue);text-decoration-color:currentColor}
+#folio .atlas .cp-row.cp-on .cp-name:before{top:calc(50% - 7px)}
+#folio .atlas .pl-turn{display:flex;justify-content:space-between;gap:12px;padding-block:15px;order:10;border-top:1px solid var(--grid)}
+#folio .atlas .pl-turn a[rel="next"]{margin-left:auto;text-align:right}
+#folio .atlas .pl-graphic{border-bottom:0}
+@media(max-width:560px){
+  #folio .atlas .pl-tools{display:flex;justify-content:space-between;align-items:center}
+  #folio .atlas .pl-turn a{font-size:13px;letter-spacing:-.02em}
+  #folio .atlas .pl-head{padding-bottom:6px}
+  #folio .atlas .cp-cap{gap:8px}
+  #folio .atlas .cp-now{font-size:12px}
+}
+
+
+#folio .atlas :is(.pl-directory-links,.pl-tools) a {white-space:nowrap;flex:0 0 auto}
+#folio .atlas :is(.pl-directory-links,.pl-tools) a svg {width:15px;height:15px;flex:0 0 15px}
+#folio .atlas .pl-directory-links {grid-column:3;grid-row:1}
+#folio .atlas .pl-directory-links a {font-size:13.5px}
+#folio .atlas .pl-tools {gap:0}
+#folio .atlas .pl-tools a {min-width:88px;justify-content:flex-end}
+#folio .atlas .pl-tools a:is(:hover,:focus-visible) {text-underline-offset:4px}
+#folio .atlas .cp-row:not(.cp-head) .cp-name {padding-block:5px}
+#folio .atlas .cp-row .cp-no {min-width:1.6em}
+#folio .atlas .pl-options button span {padding-right:7px;border-right:1px solid var(--grid)}
+#folio .atlas .pl-slot .cp-cap {flex-wrap:wrap;row-gap:4px}
+@media (max-width:560px){
+ #folio .atlas-stage[data-slug="modu-brain"] .study-log tr > :is(:first-child,:nth-child(3)) {white-space:nowrap}
+ #folio .atlas .pl-turn {gap:20px}
+}

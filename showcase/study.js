@@ -47,7 +47,7 @@ export function gallery(icon) {
           ${studies.map(item=>`<a class="lab-card" href="#labs/${item.slug}" data-slug="${item.slug}">
             <span>${item.number}</span><div>${item.label}<small>${item.name}</small></div></a>`).join('')}
         </nav>
-        <a class="atlas-home" href="#projects">${icon('left')} 프로젝트</a>
+        <div class="pl-directory-links"><a class="atlas-home" href="#projects">${icon('left')} 프로젝트</a><a href="labs/plates.pdf">도판집 PDF ${ext}</a></div>
       </div>
     </aside>
     <div class="atlas-stage" aria-live="polite"></div>
@@ -286,41 +286,272 @@ const actions={
   'modu-brain':'원본 회의록 실험',
 };
 
+const CP_PLOTS = {
+  'datumguard': { title: '실별 면적 산정 합계', metric: '산정 합계' },
+  'context-bim': { title: '창 후보 합집합의 입면 점유율', metric: '입면 점유율', names: ['비교안', '검토안'] },
+  'hillu': { title: '모의요금 평균 절대오차', metric: '평균 절대오차', scope: report => report.trace?.[1]?.[0] },
+  'water-battery': { title: '예비량 유지일', metric: '예비량 유지', names: ['계획 인원', '예비량 유지 한도'] },
+  'archipanel-studio': { title: '요소 최소 간격', metric: '최소 간격' },
+  'architectural-line-lock': { title: '원본 선 손실', metric: '원본 선 손실', names: ['일부 보호', '전체 보호'] },
+  'greenmiles-mvp': { title: '운송 CO₂ 배출량', metric: '운송 CO₂', names: ['전 구간 트럭', '중간 구간 연계'] },
+  'modu-brain': { title: '인용·충돌 검사 결과', stack: ['검사 통과', '재검토'] }
+};
+
+// 표시 문자열은 원본을 유지하고, 위치 계산용 숫자와 단위만 분리한다.
+function cpRead(panel, name) {
+  const hit = (panel.metrics || []).find(metric => metric[0] === name);
+  const text = hit ? String(hit[1]).trim().replace(/^-(?=\s*\d)/, '−') : '값 없음';
+  const match = text.match(/^([−+]?)\s*(\d[\d,]*(?:\.\d+)?)\s*(.*)$/);
+  if (!match) return { text, value: null, unit: '' };
+  const size = Number(match[2].replace(/,/g, ''));
+  return { text, value: match[1] === '−' && size !== 0 ? -size : size, unit: match[3].trim() };
+}
+
+// 0을 항상 포함하는 선형 축. 세 조건의 모든 값이 같은 축을 쓴다.
+function cpScale(values) {
+  const known = values.filter(value => value !== null);
+  const low = Math.min(0, ...known);
+  let high = Math.max(0, ...known);
+  if (high === low) high = low + 5;
+  const raw = (high - low) / 5;
+  const base = 10 ** Math.floor(Math.log10(raw));
+  const step = base * [1, 2, 5, 10].find(n => n * base >= raw * (1 - 1e-9));
+  const from = Math.floor(low / step + 1e-9);
+  const to = Math.ceil(high / step - 1e-9);
+  const ticks = [];
+  for (let n = from; n <= to; n += 1) ticks.push(Number((n * step).toFixed(6)));
+  const min = ticks[0];
+  const span = ticks[ticks.length - 1] - min;
+  return { ticks, at: value => (value - min) / span * 100 };
+}
+
+function cpNumber(value) {
+  const digits = Math.abs(value).toLocaleString('en-US', { maximumFractionDigits: 6 });
+  return (value < 0 ? '−' : '') + digits;
+}
+
+function cpPercent(value) {
+  return value.toFixed(3) + '%';
+}
+
+function cpTicks(scale, labelled) {
+  return scale.ticks.map(value => {
+    const left = cpPercent(scale.at(value));
+    const zero = value === 0 ? ' cp-zero' : '';
+    const label = labelled
+      ? `<span class="cp-label${zero}" style="left:${left}">${cpNumber(value)}</span>`
+      : '';
+    return `<span class="cp-tick${zero}" style="left:${left}"></span>${label}`;
+  }).join('');
+}
+
+function cpPair(scale, first, second) {
+  const tie = first.value !== null && first.value === second.value;
+  const tieClass = tie ? ' cp-tie' : '';
+  let html = '';
+  if (first.value !== null && second.value !== null && !tie) {
+    const a = scale.at(first.value);
+    const b = scale.at(second.value);
+    html += `<span class="cp-link" style="left:${cpPercent(Math.min(a, b))};width:${cpPercent(Math.abs(a - b))}"></span>`;
+  }
+  if (first.value !== null) {
+    html += `<span class="cp-mark cp-sq${tieClass}" style="left:${cpPercent(scale.at(first.value))}"></span>`;
+  }
+  if (second.value !== null) {
+    html += `<span class="cp-mark cp-dot${tieClass}" style="left:${cpPercent(scale.at(second.value))}"></span>`;
+  }
+  return html;
+}
+
+function cpStack(scale, first, second) {
+  const a = first.value || 0;
+  const b = second.value || 0;
+  const segment = (start, size, shape) => size > 0
+    ? `<span class="cp-seg ${shape}" style="left:${cpPercent(scale.at(start))};width:${cpPercent(scale.at(start + size) - scale.at(start))}"></span>`
+    : '';
+  return segment(0, a, 'cp-full') + segment(a, b, 'cp-void');
+}
+
+function comparisonPlot(item, spec, k, interactive = false) {
+  const plot = CP_PLOTS[item.slug];
+  if (!plot) return '';
+
+  const current = Number(k);
+  const stacked = Boolean(plot.stack);
+  const shapes = stacked ? ['cp-full', 'cp-void'] : ['cp-sq', 'cp-dot'];
+  const rows = spec.choices.map((choice, i) => {
+    const report = plateReport(spec,i);
+    const pair = stacked
+      ? plot.stack.map(name => cpRead(report.right, name))
+      : [cpRead(report.left, plot.metric), cpRead(report.right, plot.metric)];
+    return { choice, report, pair };
+  });
+
+  // 패널명이 세 조건에서 같으면 열 제목으로, 다르면 각 행에 원문을 표시한다.
+  const series = [0, 1].map(s => {
+    if (stacked) return { head: plot.stack[s], subs: rows.map(() => '') };
+    const labels = rows.map(row => row.report[s === 0 ? 'left' : 'right'].label);
+    const same = labels.every(label => label === labels[0]);
+    return {
+      head: same ? labels[0] : (plot.names?.[s] || (s === 0 ? '왼쪽 그림' : '오른쪽 그림')),
+      subs: labels.map(label => same ? '' : label)
+    };
+  });
+
+  const scale = cpScale(stacked
+    ? rows.map(row => (row.pair[0].value || 0) + (row.pair[1].value || 0))
+    : rows.flatMap(row => row.pair.map(entry => entry.value)));
+  const unit = rows.flatMap(row => row.pair).find(entry => entry.unit)?.unit || '';
+  const title = plot.title + (unit ? ` (${unit})` : '');
+
+  const before = stacked
+    ? rows.map(({ report }) => `${report.left.label} · ${report.left.metrics.map(metric => metric.join(' ')).join(' · ')}`)
+    : [];
+  const sameBefore = before.every(text => text === before[0]);
+  const hasTie = !stacked && rows.some(({ pair }) => pair[0].value !== null && pair[0].value === pair[1].value);
+
+  const key = s => `<span class="cp-key ${shapes[s]}" aria-hidden="true"></span>`;
+  const side = s => s === 0 ? 'cp-a' : 'cp-b';
+  const sub = text => text ? `<span class="cp-sub">${esc(text)}</span>` : '';
+  const headCell = s => `<div class="cp-val ${side(s)}" role="columnheader"><span class="cp-series">${key(s)}<span>${esc(series[s].head)}</span></span></div>`;
+  const valueCell = (row, i, s) => `<div class="cp-val ${side(s)}" role="cell"><span class="cp-num">${key(s)}<span>${esc(row.pair[s].text)}</span></span>${sub(series[s].subs[i])}</div>`;
+
+  const body = rows.map((row, i) => {
+    const selected = i === current;
+    const detail = plot.scope ? plot.scope(row.report) : (stacked && !sameBefore ? `검사 전 · ${before[i]}` : '');
+    const marks = stacked ? cpStack(scale, ...row.pair) : cpPair(scale, ...row.pair);
+    const label = `<span class="cp-no">${i + 1}</span> ${esc(row.choice)}`;
+    const choice = interactive
+      ? `<button type="button" class="cp-choice" data-plot="${i}" aria-pressed="${selected}">${label}</button>`
+      : `<span class="cp-choice">${label}</span>`;
+    return `<div class="cp-row${selected ? ' cp-on' : ''}" role="row"${selected ? ' aria-current="true"' : ''}>
+      <div class="cp-name" role="rowheader">${choice}${sub(detail)}</div>
+      ${valueCell(row, i, 0)}
+      <div class="cp-plot" aria-hidden="true"><div class="cp-track">${cpTicks(scale, false)}${marks}</div></div>
+      ${valueCell(row, i, 1)}
+    </div>`;
+  }).join('');
+
+  const notes = [
+    hasTie ? '네모 안에 점이 있으면 두 값이 같습니다.' : '',
+    stacked && sameBefore && before.length ? `검사 전 · ${before[0]}` : ''
+  ].filter(Boolean).map(text => `<p class="cp-note">${esc(text)}</p>`).join('');
+
+  return `<figure class="cp-figure">
+    <figcaption class="cp-cap"><span class="cp-title">그림 2 · ${esc(title)}</span><span class="cp-now">${interactive ? '조건명으로 선택' : `선택 조건 ${current + 1}`}</span></figcaption>
+    <div class="cp-table" role="table" aria-label="${esc(title)}">
+      <div class="cp-row cp-head" role="row"><div class="cp-name" role="columnheader">조건</div>${headCell(0)}${headCell(1)}</div>
+      ${body}
+      <div class="cp-row cp-axis" aria-hidden="true"><div class="cp-plot"><div class="cp-track">${cpTicks(scale, true)}</div><div class="cp-unit">${unit ? `단위 ${esc(unit)} · ` : ''}세 조건 공통 축</div></div></div>
+    </div>
+    ${notes}
+  </figure>`;
+}
+
+const downIcon='<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>';
+
+const plateUnits={
+  datumguard:['개 · ㎡','mm · 개 · ㎡'],
+  'context-bim':['건 · %','% · px²'],
+  hillu:['원','개월 · 원'],
+  'water-battery':['일 · ㎥','명 · ㎥ · 일'],
+  'archipanel-studio':['mm','mm'],
+  'architectural-line-lock':['px · 곳','px'],
+  'greenmiles-mvp':['g CO₂ · P','km · g CO₂'],
+  'modu-brain':['건','자'],
+};
+
+function unitNote(slug,idx) {
+  return `<span class="pl-unit">단위 ${plateUnits[slug][idx]}</span>`;
+}
+
+// Results are deterministic for the three comparison inputs. Standalone editors use their own engines.
+const plateCache = new WeakMap();
+function plateReport(spec,i) {
+  if (!plateCache.has(spec)) plateCache.set(spec,[]);
+  const rows=plateCache.get(spec);
+  return rows[i] ??= spec.run(i);
+}
+
+function plateCaption(mark,text,unit) {
+  return `<figcaption class="pl-cap"><span><b>${mark}</b> ${esc(text)}</span>${unit}</figcaption>`;
+}
+
+// comparison()의 01, 02 표기를 조건 번호와 구분되도록 A, B로 바꾼다. 도해와 측정값은 그대로다.
+function plateSide(panel,i) {
+  return comparison(panel,i).replace(`<span>0${i}</span>`,`<span>${'AB'[i-1]}</span>`);
+}
+
+// 같은 실험에서 조건만 바꿀 때 펼쳐 둔 표제 그래픽을 유지한다.
+function graphicOpen(slug) {
+  const details=globalThis.document?.querySelector?.(`.atlas-stage[data-slug="${slug}"] .pl-graphic`);
+  return Boolean(details?.open);
+}
+
 function board(item,spec,k,researchLink=() => "") {
-  const result=spec.run(k);
+  const result=plateReport(spec,k);
   const {left,right,finding,delta,trace}=result;
   const {slug,name,number,tag}=item;
   const primary=slug==='datumguard';
+  const prev=studies[Number(number)-2], next=studies[Number(number)];
   const art=compositionOf(slug);
   const kv=visuals[slug].draw[art]({result,spec,k});
-  return `<div class="kv kv-${slug}" data-art="${art}" data-lay="${kv.lay}"${kv.vars?` style="${kv.vars}"`:''}>
-      <div class="sheet-head">
-        <div>${name} <span>/</span> ${tag}</div>
-        <div>${esc(spec.scope)}<span>/</span>${number} · 08</div>
+  return `<div class="pl-sheet">
+    <div class="pl-head">
+      <div class="pl-id">
+        <p class="pl-no"><b>E${number}</b> ${esc(name)} <span>${esc(tag)}</span></p>
+        <h2>${esc(spec.title)}</h2>
+        <p class="pl-scope">${esc(spec.scope)}</p>
       </div>
-      <div class="sheet-tools">
-        <div class="kv-board"><div class="kv-art" aria-hidden="true">${kv.art}</div><h2 class="kv-title">${kv.title}</h2></div>
-        <div class="kv-rail">
-          <p class="kv-topic">${esc(spec.title)}</p>
-          <div role="group" aria-label="비교할 조건" class="sheet-options">
-            ${spec.choices.map((c,i)=>`<button type="button" data-choice="${i}" aria-pressed="${i===k}">${esc(c)}</button>`).join('')}
-          </div>
-          <p class="kv-result" aria-hidden="true">${esc(delta)}</p>
-        </div>
+      <div class="pl-tools">
+        <p class="pl-now"><span>선택 조건</span> <b>${k+1}</b> <span>/ ${spec.choices.length}</span></p>
+        <a href="labs/${slug}/index.html?study=${k+1}" data-demo="top-${slug}">직접 실험 ${ext}</a>
       </div>
     </div>
-    <div class="study-pair">${comparison(left,1)}${comparison(right,2)}</div>
-    <div class="study-finding"><p>${esc(finding)}</p><strong>${esc(delta)}</strong></div>
-    ${primary?threshold(k):''}
-    <div class="study-links">${researchLink(slug)}<a class="direct" href="labs/${slug}/index.html?study=${k+1}" data-demo="run-${slug}">${actions[slug]} ${ext}</a>
+    <div role="group" aria-label="비교할 조건" class="sheet-options pl-options">
+      ${spec.choices.map((c,i)=>`<button type="button" data-choice="${i}" aria-pressed="${i===k}"><span aria-hidden="true">${i+1}</span> ${esc(c)}</button>`).join('')}
+    </div>
+    <details class="pl-graphic"${graphicOpen(slug)?' open':''}><summary>표제 그래픽</summary>
+      <div class="pl-graphic-body">
+        <div class="kv kv-${slug}" data-art="${art}" data-lay="${kv.lay}"${kv.vars?` style="${kv.vars}"`:''}>
+          <div class="kv-board"><div class="kv-art" aria-hidden="true">${kv.art}</div><div class="kv-title">${kv.title}</div></div>
+        </div>
+      </div>
+    </details>
+    <figure class="pl-plate">
+      <div class="study-pair">${plateSide(left,1)}${plateSide(right,2)}</div>
+      ${plateCaption('그림 1',`${spec.choices[k]} · A·B 비교`,unitNote(slug,0))}
+    </figure>
+    <div class="pl-slot">${comparisonPlot(item,spec,k,true)}</div>
+    <div class="pl-result">
+      <div class="study-finding"><p>${esc(finding)}</p><strong>${esc(delta)}</strong></div>
+      <figure class="pl-table">
+        ${plateCaption('표 1',`조건 ${k+1}의 계산 결과`,unitNote(slug,1))}
+        ${traceTable(trace)}
+      </figure>
+    </div>
+    ${primary?`<figure class="pl-plate pl-steps">${threshold(k)}
+      ${plateCaption('그림 3','외벽 틈 시험값별 산정 면적. 채운 막대는 연결된 경우, 빈 막대는 열린 경우입니다. 파란색이 선택한 조건입니다. 가로 간격은 실측 비례가 아닙니다.','<span class="pl-unit">단위 세로 ㎡ · 가로 mm</span>')}
+    </figure>`:''}
+    <dl class="pl-basis">
+      <div><dt>검증 방법</dt><dd>${esc(spec.method)}</dd></div>
+      <div><dt>유의점</dt><dd>${esc(spec.limit)}</dd></div>
+    </dl>
+    <div class="study-links"><a class="direct" href="labs/${slug}/index.html?study=${k+1}" data-demo="run-${slug}">${actions[slug]} ${ext}</a>
+      ${researchLink(slug)}
       ${link('https://github.com/tjwnsdhfz/tjwnsdhfz.github.io/blob/main/public/labs/'+slug+'/study.js','비교 코드')}
-      ${link('https://github.com/tjwnsdhfz/'+slug,'GitHub')}</div>
-    ${primary?'':traceTable(trace)}
-    <details class="study-notes"><summary>검증 방법과 한계 · 참고 사례 ${spec.refs.length}건</summary>
-      ${primary?traceTable(trace):''}
-      <dl>${[['사용 상황',spec.need],['검증 방법',spec.method],['적용 한계',spec.limit]].map(([h,b])=>`<div><dt>${h}</dt><dd>${esc(b)}</dd></div>`).join('')}
+      ${link('https://github.com/tjwnsdhfz/'+slug,'GitHub')}
+      <span class="pl-files"><a href="labs/data/${slug}.csv" download>세 조건 CSV ${downIcon}</a>
+        <a href="labs/plates.pdf" download>도판집 PDF · 8쪽 ${downIcon}</a></span></div>
+    <details class="study-notes"><summary>사용 상황 · 참고 사례 ${spec.refs.length}건</summary>
+      <dl><div><dt>사용 상황</dt><dd>${esc(spec.need)}</dd></div>
       <div><dt>참고 사례</dt><dd>${spec.refs.map(r=>`<p>${link(r.url,r.name)} <span>${esc(r.use)}</span></p>`).join('')}</dd></div></dl>
-    </details>`;
+    </details>
+    <nav class="pl-turn" aria-label="도판 이동">
+      ${prev?`<a href="#labs/${prev.slug}">← E${prev.number}　${esc(prev.label)}</a>`:''}
+      ${next?`<a href="#labs/${next.slug}" rel="next">E${next.number}　${esc(next.label)} →</a>`:''}
+    </nav>
+  </div>`;
 }
 
 export function bindGallery(root,researchLink) {
@@ -382,7 +613,7 @@ export function bindGallery(root,researchLink) {
   atlas.onclick=e=>{
     const el=e.target.closest('a,button');
     if(!el||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-    const {filter,slug,choice,retry}=el.dataset;
+    const {filter,slug,choice,retry,plot}=el.dataset;
     if(el===expand) disclosure(!atlas.classList.contains('expanded'));
     if(filter){
       group=filter;
@@ -395,6 +626,17 @@ export function bindGallery(root,researchLink) {
       disclosure(false);
       show(studies.find(t=>t.slug===slug),0);
       if(atlas.getBoundingClientRect().top<0)atlas.scrollIntoView({block:'start'});
+    }
+    if(plot!==undefined){
+      const top=el.getBoundingClientRect().top;
+      const active=chosen;
+      show(chosen,Number(plot)).then(()=>{
+        if(active!==chosen || !atlas.isConnected) return;
+        const next=stage.querySelector(`[data-plot="${plot}"]`);
+        if(!next)return;
+        next.focus({preventScroll:true});
+        window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'});
+      });
     }
     if(choice!==undefined)show(chosen,Number(choice),true,true);
     if(retry!==undefined)show(chosen,activeCase);
